@@ -1,0 +1,286 @@
+% ECE C115P Final Project Report -- Wesley Hon
+% Format rules (handout): <= 8 pages incl. extra credit, single column,
+% 11-pt Times New Roman, 1-inch margins; references not counted.
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}             % Times New Roman text + math
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}}       % figures live in the project's figures folder
+\sisetup{detect-all}
+\captionsetup{font=small,labelfont=bf}
+
+% Gray italic note marking text still to be written. Search for \todo before submitting.
+\newcommand{\todo}[1]{{\color{gray}\itshape[#1]}}
+% Empty table cell to fill in later
+\newcommand{\tbd}{\textcolor{gray}{--}}
+% Placeholder box for a figure that does not exist yet
+\newcommand{\figbox}[1]{\fbox{\parbox[c][1.6in][c]{0.8\linewidth}{\centering\todo{#1}}}}
+
+\title{\vspace{-0.6in}\textbf{ECE C115P Final Project}\\[2pt]
+\large 12\,V to 1\,V, 100\,A Point-of-Load Converter}
+\author{Wesley Hon \quad|\quad UID: \todo{UID} \quad|\quad \todo{email}@g.ucla.edu\\
+\small Contributions: sole author (design, simulation, analysis, writing)}
+\date{\vspace{-0.3in}}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Introduction and Requirements}
+\todo{2--3 sentences: 12\,V $\rightarrow$ 1.00 $\pm$ 0.01\,V at 10/25/50/75/100\,A,
+$<$ 10\,mV p-p ripple at 100\,A, FETs $<$ 40\,V, inductors $<$ $I_\mathrm{sat}$, cost $\le$ \$50.
+State headline results: $\eta$ at 100\,A, cost, passive volume.}
+
+% =====================================================================
+\section{Converter Architecture and Switching Scheme}
+
+\subsection{Topology Selection and Justification}
+\todo{Chosen topology (e.g.\ $N$-phase interleaved buck), phase count, $f_s$, and why:
+current sharing below $I_\mathrm{sat}$, ripple cancellation, cost limit. Mention alternatives considered.}
+
+\subsection{Labeled Schematic}
+\begin{figure}[H]
+  \centering
+  \figbox{Figure 1: PLECS schematic with every part labeled (part number, value, ESR/DCR).}
+  % \includegraphics[width=\linewidth]{schematic.pdf}
+  \caption{Labeled converter schematic.}
+  \label{fig:schematic}
+\end{figure}
+
+\subsection{Switching Sequence}
+\begin{figure}[H]
+  \centering
+  \figbox{Figure 2: gate timing for high-side/low-side of each phase, duty cycle,
+  $360^\circ/N$ phase offsets. Ideal complementary switching, no dead-time.}
+  % \includegraphics[width=\linewidth]{switching_sequence.pdf}
+  \caption{Switching sequence.}
+  \label{fig:switching}
+\end{figure}
+
+\subsection{Operating Settings at Each Load Point}
+\todo{Explain how $V_\mathrm{out}$ is held at 1.00 $\pm$ 0.01\,V at each load.}
+
+\begin{table}[H]
+  \centering
+  \caption{Operating settings at each load point (12\,V input).}
+  \label{tab:settings}
+  \begin{tabular}{ccccc}
+    \toprule
+    $I_o$ (A) & Duty cycle & Active phases & $\langle V_\mathrm{out}\rangle$ (V) & Within $\pm$10\,mV? \\
+    \midrule
+    10  & \tbd & \tbd & \tbd & \tbd \\
+    25  & \tbd & \tbd & \tbd & \tbd \\
+    50  & \tbd & \tbd & \tbd & \tbd \\
+    75  & \tbd & \tbd & \tbd & \tbd \\
+    100 & \tbd & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Component Selection}
+
+\subsection{GaN FET Comparison and Selection}
+\todo{EPC2066 vs EPC2067 at the same operating point, high side and low side.
+Chosen part per position and why.}
+
+\begin{table}[H]
+  \centering
+  \caption{FET comparison at the same operating point (\todo{state $I_o$, $f_s$}).}
+  \label{tab:fet}
+  \begin{tabular}{llccccc}
+    \toprule
+    Position & Part & $P_\mathrm{cond}$ (W) & $P_\mathrm{sw}$ (W) & $P_\mathrm{gate}$ (W) & Total (W) & Cost (\$) \\
+    \midrule
+    High side & EPC2066 & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    High side & EPC2067 & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Low side  & EPC2066 & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Low side  & EPC2067 & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{FET Rating Checks}
+\todo{Peak $V_\mathrm{DS}$ of every FET $<$ 40\,V; junction temperatures $\le$ 150\,$^\circ$C at all loads;
+currents within loss-table ranges.}
+
+\subsection{Passive Component Comparison and Selection}
+\todo{At least two inductor options (and capacitor options). Chosen parts, quantities,
+series/parallel arrangement.}
+
+\begin{table}[H]
+  \centering
+  \caption{Inductor comparison at 100\,A (\todo{state $N$, $f_s$}).}
+  \label{tab:inductor}
+  \begin{tabular}{lccccccc}
+    \toprule
+    Option & $\Delta I_\mathrm{pp}$ (A) & $I_\mathrm{pk}$ / $I_\mathrm{sat}$ (A) & $P_\mathrm{DCR}$ (W) & $P_\mathrm{ac}$ (W) & $P_\mathrm{core}$ (W) & Vol.\ (mm$^3$) & Cost (\$) \\
+    \midrule
+    \todo{Option A} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \todo{Option B} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Passive Rating Checks}
+\todo{Every inductor $I_\mathrm{pk} = I_\mathrm{DC} + \Delta I_\mathrm{pp}/2 < I_\mathrm{sat}$ at every load.
+Output ripple result. Capacitor voltage ratings.}
+
+% =====================================================================
+\section{Simulation Setup}
+All simulations were run in PLECS Standalone version 5.0.10 (64-bit), build 70561fb1 (18.11.2026),
+with a student license.
+
+\todo{EPC model/library version. HS and PCB thermal ports at 25\,$^\circ$C. Default
+$R_{g,\mathrm{ON}} = 1.7\,\Omega$, $R_{g,\mathrm{OFF}} = 0.4\,\Omega$. Averaging window
+$T_\mathrm{avg} = 100\,T_\mathrm{rep}$ (state $T_\mathrm{rep}$ and offset). Switch Loss Calculator settings.}
+
+% =====================================================================
+\section{Steady-State Results}
+\todo{Short captions with measured values.}
+
+\begin{figure}[H]
+  \centering
+  \figbox{Figure 3: output voltage.}
+  % \includegraphics[width=0.9\linewidth]{vout.pdf}
+  \caption{Output voltage at 100\,A.}
+  \label{fig:vout}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \figbox{Figure 4: output ripple at 100\,A ($<$ 10\,mV p-p).}
+  % \includegraphics[width=0.9\linewidth]{ripple.pdf}
+  \caption{Output voltage ripple at 100\,A.}
+  \label{fig:ripple}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \figbox{Figure 5: inductor currents.}
+  % \includegraphics[width=0.9\linewidth]{inductor_currents.pdf}
+  \caption{Inductor currents at 100\,A.}
+  \label{fig:il}
+\end{figure}
+
+% =====================================================================
+\section{Loss Analysis}
+
+\subsection{Analytical Loss Estimate}
+\todo{Equations and hand-calculated values for each loss category at 100\,A (and other loads).}
+
+Inductor losses follow the course-assigned model:
+\begin{align}
+  P_\mathrm{DCR} &= R_\mathrm{DC} I_\mathrm{rms}^2, &
+  P_\mathrm{ac} &= \Delta R_\mathrm{ac}\sqrt{\frac{f_s}{1\,\mathrm{MHz}}}\, I_\mathrm{ac}^2, &
+  P_\mathrm{core} &= P_0 \left(\frac{f_s}{1\,\mathrm{MHz}}\right)^{\alpha}\left(\frac{\Delta I_\mathrm{pp}}{10\,\mathrm{A}}\right)^{\beta}.
+\end{align}
+
+\subsection{Standard Loss-Calculation Procedure Results}
+
+\begin{table}[H]
+  \centering
+  \caption{Loss budget from the Standard Loss-Calculation Procedure (12\,V input).}
+  \label{tab:losses}
+  \begin{tabular}{lccccc}
+    \toprule
+    Quantity & 10\,A & 25\,A & 50\,A & 75\,A & 100\,A \\
+    \midrule
+    FET conduction (W)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    FET switching (W)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Gate (W)            & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Capacitor ESR (W)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Inductor DCR (W)    & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Inductor AC (W)     & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Inductor core (W)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \midrule
+    Total loss (W)      & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    $P_\mathrm{out}$ (W) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    $\eta$ (\%)         & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Max $T_j$ ($^\circ$C) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Efficiency is calculated from the complete loss budget,
+$\eta = \langle v_o i_o\rangle / (\langle v_o i_o\rangle + P_\mathrm{loss})$.
+
+\subsection{Comparison and Discussion}
+\todo{Side-by-side analytical vs procedure values; explain where and why they differ.}
+
+% =====================================================================
+\section{Efficiency, Volume and Cost}
+
+\subsection{Calculated Efficiency vs Load}
+\begin{figure}[H]
+  \centering
+  \figbox{Figure 6: $\eta = P_\mathrm{out}/(P_\mathrm{out} + P_\mathrm{loss})$ at 10, 25, 50, 75, 100\,A.}
+  % \includegraphics[width=0.8\linewidth]{efficiency.pdf}
+  \caption{Calculated efficiency versus load current.}
+  \label{fig:eff}
+\end{figure}
+\todo{State $\eta$ at 100\,A.}
+
+\subsection{Design Summary}
+\todo{Values must match the Google Form exactly (same units and rounding).}
+
+\begin{table}[H]
+  \centering
+  \caption{Bill of materials.}
+  \label{tab:bom}
+  \begin{tabular}{llcccc}
+    \toprule
+    Part & Role & Qty & Unit price (\$) & Unit vol.\ (mm$^3$) & Subtotal (\$) \\
+    \midrule
+    \todo{EPC20xx} & High-side FET & \tbd & \tbd & -- & \tbd \\
+    \todo{EPC20xx} & Low-side FET  & \tbd & \tbd & -- & \tbd \\
+    \todo{L\#}     & Inductor      & \tbd & \tbd & \tbd & \tbd \\
+    \todo{C\#}     & Output cap    & \tbd & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Design summary.}
+  \label{tab:summary}
+  \begin{tabular}{lc}
+    \toprule
+    Switching frequency $f_s$ & \tbd \\
+    Calculated efficiency at 100\,A & \tbd\,\% \\
+    Passive volume $V_\mathrm{passive}$ & \tbd\,mm$^3$ \\
+    Passive power density $\rho_\mathrm{passive}$ & \tbd\,W/cm$^3$ \\
+    Total component cost $C_\mathrm{total}$ & \$\tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Closed-Loop Control (Extra Credit)}
+\todo{Optional. Controller structure and gains. Figure: $V_\mathrm{out}$ during
+50 $\rightarrow$ 100 $\rightarrow$ 50\,A load step at 12\,V. Overshoot and settling time.}
+
+% =====================================================================
+\section{Conclusion}
+\todo{2--3 sentences summarizing performance against requirements.}
+
+% =====================================================================
+\begin{thebibliography}{9}
+\bibitem{epc2066} \todo{EPC2066 datasheet, Efficient Power Conversion.}
+\bibitem{epc2067} \todo{EPC2067 datasheet, Efficient Power Conversion.}
+\bibitem{coilcraft} \todo{Coilcraft XGL4015 and XGL4030 datasheets.}
+\bibitem{handout} \todo{ECE C115P/C215P Fall 2026 Final Project handout.}
+\bibitem{vicor} \todo{Vicor, data-center power distribution (background reading).}
+\end{thebibliography}
+
+\end{document}
