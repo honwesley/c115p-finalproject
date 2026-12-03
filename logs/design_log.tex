@@ -1,0 +1,153 @@
+% C115P Final Project -- running design log (Wesley Hon)
+% Record every setting and number here as you go. The report pulls from this file.
+% Not submitted; formatting rules do not apply.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep}
+\newcommand{\tbd}{\textcolor{gray}{--}}
+\newcommand{\note}[1]{{\color{gray}\itshape #1}}
+
+% One dated entry in the log
+\newcommand{\entry}[2]{\item[\textbf{#1}] #2}
+
+\title{C115P Final Project -- Design Log}
+\author{Wesley Hon}
+\date{}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Setup and Versions}
+\begin{tabular}{ll}
+  \toprule
+  PLECS & Standalone 5.0.10 (64-bit), build 70561fb1, 18.11.2026 \\
+  License & Student (Combo + Coder), host-locked to this MacBook, valid to 12-Oct-2027 \\
+  EPC library & \texttt{EPC-plecs-library.zip}, package version 1.0.0 \\
+  Library path & \texttt{Documents/C115P/Final Project/EPC-plecs-library} \\
+  EPC defaults & $R_{g,\mathrm{ON}} = 1.7\,\Omega$, $R_{g,\mathrm{OFF}} = 0.4\,\Omega$ \\
+  Group name / zip & honwesley \;/\; \texttt{honwesley\_C115P-C215P\_F26.zip} \\
+  Deadline & Tue Dec 8, 2026, 11:59 PM PT (BruinLearn zip + Gradescope PDF + Google Form) \\
+  \bottomrule
+\end{tabular}
+
+% =====================================================================
+\section{Requirements (from spec)}
+\begin{itemize}
+  \item 12\,V ideal input $\rightarrow$ 1.00 $\pm$ 0.01\,V at 10, 25, 50, 75, 100\,A.
+  \item Output ripple $<$ 10\,mV p-p at 100\,A, steady state, at load terminals.
+  \item Every FET $<$ 40\,V; every inductor $I_\mathrm{pk} = I_\mathrm{DC} + \Delta I_\mathrm{pp}/2 < I_\mathrm{sat}$; $T_j \le 150\,^\circ$C.
+  \item Total cost (FETs + caps + inductors) $\le$ \$50.
+  \item Inductor loss model valid for $0.2 \le f_s \le 2$\,MHz.
+  \item Averaging window $T_\mathrm{avg} = 100\,T_\mathrm{rep}$, same for every measurement.
+\end{itemize}
+
+% =====================================================================
+\section{Chronological Log}
+\note{Add one line per decision, setting change, or surprising result. Newest at the bottom.}
+\begin{description}
+  \entry{Dec 2}{Installed PLECS Standalone 5.0.10 (Apple Silicon build) + student license.}
+  \entry{Dec 2}{Project folder created: Documents/C115P/Final Project/ (calc, figures, plecs, report, submission, logs, datasheets).}
+  \entry{Dec 2}{Downloaded EPC PLECS library v1.0.0 and EPC2066/EPC2067 datasheets.}
+  \entry{Dec 2}{Report moved to LaTeX: report/main.tex.}
+  \entry{Dec 2}{Initial sweep (rough): 8 phases, L3, EPC2067/EPC2067, $\sim$1\,MHz $\approx$ 90--91\% at \$44 before caps. All $\ge$92\% options exceeded \$50. To verify with calculator.}
+\end{description}
+
+% =====================================================================
+\section{Design Decisions}
+\begin{tabular}{ll}
+  \toprule
+  Topology & \tbd \\
+  Phases $N$ & \tbd \\
+  $f_s$ & \tbd \\
+  High-side FET (qty per phase) & \tbd \\
+  Low-side FET (qty per phase) & \tbd \\
+  Inductor (config per phase) & \tbd \\
+  Output caps (type $\times$ count) & \tbd \\
+  Input caps & \tbd \\
+  Light-load strategy & \tbd \\
+  \bottomrule
+\end{tabular}
+
+\subsection*{Options considered / rejected}
+\begin{itemize}
+  \item \tbd
+\end{itemize}
+
+% =====================================================================
+\section{Simulation Settings}
+\begin{tabular}{ll}
+  \toprule
+  Model file & \tbd \\
+  Solver / max step / tolerances & \tbd \\
+  Stop time & \tbd \\
+  Initial conditions & \tbd \\
+  $T_\mathrm{rep}$ & \tbd \\
+  $T_\mathrm{avg} = 100\,T_\mathrm{rep}$ & \tbd \\
+  Window offset (start time) & \tbd \\
+  Switch Loss Calculator settings & \tbd \\
+  Thermal steady state reached at & \tbd \\
+  \bottomrule
+\end{tabular}
+
+% =====================================================================
+\section{Load-Point Settings}
+\begin{tabular}{cccccc}
+  \toprule
+  $I_o$ (A) & Duty & Active phases & $\langle V_\mathrm{out}\rangle$ (V) & Ripple p-p (mV) & OK? \\
+  \midrule
+  10  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  25  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  50  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  75  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  100 & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  \bottomrule
+\end{tabular}
+
+% =====================================================================
+\section{Raw Measurements (per load, over $T_\mathrm{avg}$)}
+\note{Copy straight from PLECS. Per physical inductor: $I_\mathrm{DC}$, $I_\mathrm{rms}$, $\Delta I_\mathrm{pp}$. Caps: $\langle i_C^2\rangle$ (or bank current with $n$).}
+
+\begin{tabular}{lccccc}
+  \toprule
+  Quantity & 10\,A & 25\,A & 50\,A & 75\,A & 100\,A \\
+  \midrule
+  FET conduction, all (W)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  FET switching, all (W)    & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  Max $T_j$ HS ($^\circ$C)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  Max $T_j$ LS ($^\circ$C)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  Peak $V_\mathrm{DS}$ (V)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  $I_\mathrm{DC}$ per inductor (A)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  $I_\mathrm{rms}$ per inductor (A)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  $\Delta I_\mathrm{pp}$ per inductor (A) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  $I_\mathrm{pk}$ per inductor (A)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  $\langle i_C^2\rangle$ bank (A$^2$) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  $\langle v_o i_o\rangle$ (W) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  \bottomrule
+\end{tabular}
+
+% =====================================================================
+\section{Final Numbers for Google Form}
+\note{Must match the report summary table exactly (same units and rounding).}
+
+\begin{tabular}{ll}
+  \toprule
+  Calculated efficiency at 100\,A (\%) & \tbd \\
+  Total component cost (USD) & \tbd \\
+  Capacitor + inductor volume (mm$^3$) & \tbd \\
+  \bottomrule
+\end{tabular}
+
+% =====================================================================
+\section{Open Questions / Issues}
+\begin{itemize}
+  \item Confirm with instructor/TA that a solo submission is OK (spec says teams of two).
+\end{itemize}
+
+\end{document}
