@@ -88,8 +88,8 @@ Plecs {
   IncompatibleInitialConditionMsg "2"
   Schematic {
     Location      [625, 106; 1360, 761]
-    ZoomFactor    2.01622
-    SliderPosition [247, 122]
+    ZoomFactor    0.94962
+    SliderPosition [0, 0]
     ShowBrowser   off
     BrowserWidth  100
     Component {
@@ -1177,7 +1177,7 @@ Plecs {
       Flipped       off
       LabelPosition south
       Frame         [-15, -25; 15, 25]
-      Location      [493, -940; 1140, -151]
+      Location      [493, 62; 1140, 851]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAAKwA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABmAP///wAAAAMAAAKHAAAAYfw"
@@ -1194,7 +1194,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "0"
+      Open          "1"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    ""
