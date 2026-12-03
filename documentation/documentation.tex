@@ -1,0 +1,443 @@
+% C115P Final Project -- design documentation (personal record, not the graded report)
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\captionsetup{font=small,labelfont={bf,color=accent}}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% ---------- colors and headings
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{soft}{HTML}{EEF3F8}
+\definecolor{warnbg}{HTML}{FFF4E5}
+\definecolor{warnfr}{HTML}{B26A00}
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.6em}{}[{\color{accent}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{accent}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+
+% ---------- header / footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}C115P Final Project -- Design Documentation}
+\fancyhead[R]{\small\color{gray}Wesley Hon}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- boxes
+\newtcolorbox{keybox}[1][Key result]{colback=soft,colframe=accent,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title=#1}
+\newtcolorbox{notebox}[1][Note]{colback=warnbg,colframe=warnfr,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title=#1}
+\newcommand{\blank}{\textcolor{gray}{\rule{1.2cm}{0.4pt}}}   % blank to fill in
+
+\begin{document}
+
+% =====================================================================
+\begin{center}
+  {\color{accent}\rule{\linewidth}{1pt}}\\[8pt]
+  {\LARGE\bfseries ECE C115P Final Project}\\[4pt]
+  {\Large Design Documentation}\\[6pt]
+  {\large 12\,V $\rightarrow$ 1\,V, 100\,A Point-of-Load Converter}\\[10pt]
+  Wesley Hon \quad|\quad UID 206\,657\,171 \quad|\quad honwesley@g.ucla.edu\\[6pt]
+  {\color{accent}\rule{\linewidth}{1pt}}
+\end{center}
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Project Overview}
+
+Design and simulate a 12\,V to 1\,V, 100\,A DC--DC converter in PLECS Standalone using the official
+EPC GaN FET loss/thermal models. The topology is free; the design is scored on report quality
+(55 pts) and on calculated full-load efficiency, passive volume and component cost (45 pts).
+
+\begin{table}[H]
+\centering
+\caption{Design requirements (from the project specification).}
+\begin{tabular}{ll}
+  \toprule
+  Input & Ideal 12\,V source, no ripple limit, input caps optional \\
+  Output & 1.00 $\pm$ 0.01\,V at 10, 25, 50, 75, 100\,A \\
+  Output ripple & $<$ 10\,mV p-p at 100\,A, steady state \\
+  FET rating & Every FET $<$ 40\,V; $T_j \le$ 150\,$^\circ$C \\
+  Inductor rating & $I_\mathrm{pk} = I_\mathrm{DC} + \Delta I_\mathrm{pp}/2 < I_\mathrm{sat}$ \\
+  Cost & Total FET + capacitor + inductor cost $\le$ \$50 \\
+  Efficiency & $\eta = P_\mathrm{out}/(P_\mathrm{out}+P_\mathrm{loss})$ from the full loss budget \\
+  Deadline & Tue Dec 8, 2026, 11:59 PM PT \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Environment Setup}
+
+\subsection{PLECS}
+The first install turned out to be \textbf{PLECS Blockset} (the MATLAB/Simulink add-on), which the
+project does not allow. PLECS Standalone was then downloaded (Apple Silicon build) and activated with a
+student license using the course code.
+
+\begin{table}[H]
+\centering
+\caption{Simulation software.}
+\begin{tabular}{ll}
+  \toprule
+  Software & PLECS Standalone 5.0.10 (64-bit), build 70561fb1, 18.11.2026 \\
+  Build & \texttt{plecs-standalone-5-0-10\_maca64.dmg} (Apple Silicon) \\
+  License & Student, Combo + Coder, valid to 12-Oct-2027, locked to this MacBook \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\linewidth]{plecs_about.png}
+  \caption{PLECS version confirmation.}
+\end{figure}
+
+\subsection{EPC GaN Library}
+The library is linked from page 3 of the specification (\texttt{EPC-plecs-library.zip}) and was
+unzipped to \texttt{Final Project/EPC-plecs-library/}. It contains \texttt{EPCComponent.plecs},
+\texttt{info.xml}, thermal descriptions for 27 EPC parts (including EPC2066 and EPC2067) and an example
+synchronous buck.
+
+\begin{enumerate}
+  \item PLECS Preferences $\rightarrow$ Thermal $\rightarrow$ added \texttt{EPC-plecs-library} (the folder
+        containing \texttt{info.xml}) to the thermal description search path.
+  \item Clicked Refresh; \emph{EPC FET Component $\rightarrow$ EPC GaN FET} appeared in the Library Browser.
+  \item Confirmed EPC2066 and EPC2067 are both selectable and the vendor defaults match the spec.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{EPC library and default device parameters (left at defaults, as required).}
+\begin{tabular}{ll}
+  \toprule
+  Library package version & 1.0.0 (\texttt{info.xml}) \\
+  Turn-on gate resistance $R_{g,\mathrm{ON}}$ & 1.7\,$\Omega$ \\
+  Turn-off gate resistance $R_{g,\mathrm{OFF}}$ & 0.4\,$\Omega$ \\
+  Typical $R_\mathrm{on}$ & 1.3\,m$\Omega$ (EPC2067), 0.8\,m$\Omega$ (EPC2066) \\
+  Initial junction temperature & 25\,$^\circ$C \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.42\linewidth}
+    \centering\includegraphics[width=\linewidth]{epc_library_browser.png}
+    \caption{Library Browser entry.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.52\linewidth}
+    \centering\includegraphics[width=\linewidth]{epc_fet_defaults.png}
+    \caption{EPC2067 default parameters.}
+  \end{subfigure}
+  \caption{EPC GaN FET component installed in PLECS.}
+\end{figure}
+
+\subsection{Device Data}
+Datasheets for both FETs are saved in \texttt{datasheets/}. Course values used in all comparisons:
+
+\begin{table}[H]
+\centering
+\caption{GaN FET options (course values).}
+\begin{tabular}{lccccc}
+  \toprule
+  Part & $R_\mathrm{DS(on)}$ typ / max (m$\Omega$) & $Q_G$ (nC) & $Q_\mathrm{OSS}$ (nC) & $V_\mathrm{DS}$ (V) & Price (\$) \\
+  \midrule
+  EPC2066 & 0.8 / 1.10 & 25.0 & 59 & 40 & 3.00 \\
+  EPC2067 & 1.3 / 1.55 & 17.1 & 37 & 40 & 2.30 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Project Organization}
+\begin{verbatim}
+Documents/C115P/Final Project/
+  finalProjectSpec.pdf      project specification
+  datasheets/               EPC2066, EPC2067 datasheets
+  EPC-plecs-library/        official EPC PLECS library (v1.0.0)
+  plecs/                    simulation models
+  calc/                     loss_calculator.py + outputs
+  logs/                     design_log.tex (running log)
+  report/                   main.tex (graded report)
+  figures/                  report figures
+  documentation/            this document
+  submission/               final zip contents
+\end{verbatim}
+Group name \texttt{honwesley}; submission zip \texttt{honwesley\_C115P-C215P\_F26.zip}.
+
+% =====================================================================
+\section{Single-Phase Sanity Test}
+
+\subsection{Purpose}
+Before building the real converter, confirm that the EPC model, thermal boundary conditions and loss
+measurement all work on a simple one-phase 12\,V $\rightarrow$ 1\,V buck.
+
+\subsection{Model Setup}
+The model was built from the EPC example (\texttt{EPC\_example\_synchronous\_buck.plecs}) and saved as
+\texttt{plecs/test1phase.plecs}. The library copy was left untouched.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{example_buck_original.png}
+  \caption{Original EPC example model (before modification).}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Changes from the EPC example.}
+\begin{tabular}{lll}
+  \toprule
+  Parameter & EPC example & Sanity test \\
+  \midrule
+  Input voltage $V_\mathrm{in}$ & 100\,V & 12\,V \\
+  Output voltage $V_\mathrm{out}$ & 25\,V & 1\,V \\
+  Output power $P_\mathrm{out}$ & 500\,W & 12.5\,W (12.5\,A, one phase) \\
+  Inductor $L$ & 5\,mH & 104\,nH (L3) + 1.8\,m$\Omega$ DCR \\
+  Output capacitor $C$ & 50\,$\mu$F & 75\,$\mu$F (C3) + 3\,m$\Omega$ ESR \\
+  Switching frequency & 100\,kHz & 1\,MHz \\
+  Dead time & 10\,ns & 0 (ideal complementary switching) \\
+  FETs & EPC2215 & EPC2067 (HS and LS) \\
+  Thermal & $R_{th}$ network to 75\,$^\circ$C & HS + PCB ports directly at 25\,$^\circ$C \\
+  Stop time / max step & 1\,s / $10^{-3}$\,s & 2\,ms / $10^{-8}$\,s \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\linewidth]{thermal_wiring.png}
+  \caption{Thermal boundary: the $R_{th}$ network was removed and the HS and PCB ports of both FETs tied
+  directly to the 25\,$^\circ$C source (\texttt{Tamb = 25}).}
+\end{figure}
+
+\subsection{Results}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{sanity_switching_zoom.png}
+  \caption{High-side gate, conductivity, voltage and current over seven switching periods.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering\includegraphics[width=\linewidth]{sanity_output.png}
+    \caption{Inductor current and output voltage.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering\includegraphics[width=\linewidth]{sanity_losses.png}
+    \caption{FET loss and junction temperature readouts.}
+  \end{subfigure}
+  \caption{Sanity-test outputs.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Sanity-test measurements (EPC2067, 1\,MHz, 12.5\,A).}
+\begin{tabular}{lcl}
+  \toprule
+  Quantity & PLECS & Check \\
+  \midrule
+  Switching period & 1\,$\mu$s & 1\,MHz \checkmark \\
+  High-side on-time & $\approx$ 85\,ns & $D = 1/12$ \checkmark \\
+  Inductor current & 7.6 -- 16.5\,A & $\Delta I \approx$ 8.9\,A, peak $<$ 19.5\,A \checkmark \\
+  $V_\mathrm{out}$ (average) & $\approx$ 0.956\,V & low: open-loop $D$, no drop compensation \\
+  $V_\mathrm{out}$ ripple & $\approx$ 29\,mV p-p & one cap: ESR-dominated \\
+  HS conduction / switching & 0.0165 / 0.6365\,W & $P_\mathrm{on}$ 0.477, $P_\mathrm{off}$ 0.159 \\
+  LS conduction / switching & 0.1802 / 0.3893\,W & \\
+  Total FET loss & 1.2226\,W & \\
+  $T_j$ (HS / LS) & 25.008 / 25.007\,$^\circ$C & not yet thermally settled at 2\,ms \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keybox}[Takeaways]
+\begin{itemize}[leftmargin=*]
+  \item Conduction loss matches $I_\mathrm{rms}^2 R_\mathrm{on} D$ by hand, so the model and setup agree.
+  \item Switching is $\approx$ 84\% of FET loss: switching frequency is the main efficiency lever.
+  \item Output ripple is set by capacitor ESR ($\Delta I \cdot \mathrm{ESR} \approx$ 27\,mV): the final
+        design needs interleaving and parallel capacitors.
+  \item Duty must be raised above $V_\mathrm{out}/V_\mathrm{in}$ to reach 1.00\,V.
+\end{itemize}
+\end{keybox}
+
+% =====================================================================
+\section{Analytical Loss Calculator}
+
+\subsection{Method}
+A Python calculator (\texttt{calc/loss\_calculator.py}) evaluates an $N$-phase interleaved buck. Per
+phase, with $I_\mathrm{ph} = I_o/N$:
+{\small
+\begin{align*}
+  D &= \frac{V_\mathrm{out} + I_\mathrm{ph}(R_{\mathrm{on},LS} + R_L)}{V_\mathrm{in} - I_\mathrm{ph}(R_{\mathrm{on},HS} - R_{\mathrm{on},LS})}
+  & \Delta I &= \frac{\left[V_\mathrm{in} - V_\mathrm{out} - I_\mathrm{ph}(R_{\mathrm{on},HS}+R_L)\right] D}{L f_s} \\[4pt]
+  P_\mathrm{cond} &= I_\mathrm{rms}^2\left[R_{\mathrm{on},HS} D + R_{\mathrm{on},LS}(1-D)\right]
+  & P_\mathrm{gate} &= Q_G \cdot 5\,\mathrm{V} \cdot f_s \quad \text{(per FET)} \\[4pt]
+  P_\mathrm{DCR} &= R_\mathrm{DC} I_\mathrm{rms}^2
+  & P_\mathrm{ac} &= \Delta R_\mathrm{ac}\sqrt{f_s/1\,\mathrm{MHz}}\;I_\mathrm{ac}^2 \\[4pt]
+  P_\mathrm{core} &= P_0 \left(\frac{f_s}{1\,\mathrm{MHz}}\right)^{\alpha}\left(\frac{\Delta I_\mathrm{pp}}{10\,\mathrm{A}}\right)^{\beta}
+  & P_\mathrm{cap} &= \frac{\mathrm{ESR}}{n}\,\langle i_C^2\rangle
+\end{align*}}
+Switching loss uses per-cycle energies measured in PLECS (high-side turn-on at the valley current,
+high-side turn-off and low-side switching at the peak current). Output ripple and capacitor current are
+computed numerically by summing $N$ phase-shifted triangular ripple currents.
+
+\subsection{Validation Against the Sanity Test}
+\begin{table}[H]
+\centering
+\caption{Calculator vs PLECS, single phase at 12.5\,A, 1\,MHz.}
+\begin{tabular}{lccc}
+  \toprule
+  Quantity & Calculator & PLECS & Difference \\
+  \midrule
+  FET conduction (W) & 0.212 & 0.197 & +7\% \\
+  FET switching (W) & 1.050 & 1.026 & +2\% \\
+  Inductor ripple $\Delta I$ (A) & 9.12 & $\approx$ 8.9 & +2\% \\
+  Output ripple (mV) & 31.0 & $\approx$ 29 & +7\% \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Design Sweep}
+Swept $N$ = 3--12 phases; inductors L1--L5 single, 2 in parallel, 2 in series; $f_s$ = 0.2--2\,MHz;
+EPC2066/EPC2067 in each position; 1 or 2 low-side FETs; capacitor type C1/C2/C3 with the count sized
+for 8\,mV ripple at 100\,A. Designs over \$50 or violating $I_\mathrm{sat}$ were rejected, leaving
+\textbf{6,976 feasible designs}.
+
+\begin{table}[H]
+\centering
+\caption{Selected sweep results (100\,A).}
+\small
+\begin{tabular}{lcccc}
+  \toprule
+  Design & $\eta$ (\%) & Cost (\$) & Volume (mm$^3$) & Eff.\ pts \\
+  \midrule
+  8 ph, L3, 1\,MHz, 2067/2067, 8$\times$C3 (initial guess) & 87.3 & 46.00 & 546 & 7.9 \\
+  5 ph, 2$\times$L4 par, 600\,kHz, 2067/2067, 5$\times$C2 & 90.4 & 32.30 & 594 & 12.5 \\
+  5 ph, 2$\times$L4 par, 500\,kHz, 2067/2067 (LS$\times$2), 5$\times$C3 & 91.7 & 44.75 & 628 & 14.6 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{notebox}[Caveats]
+Switching energies are extrapolated from the single 12.5\,A, 1\,MHz test; EPC2066 values are
+provisional (scaled from EPC2067 by $Q_\mathrm{OSS}$). The calibration tests in Section~6 replace these.
+\end{notebox}
+
+% =====================================================================
+\section{Candidate Design}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{topology_sketch.jpg}
+  \caption{Five-phase interleaved synchronous buck (hand sketch).}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Leading candidate (not yet final).}
+\begin{tabular}{ll}
+  \toprule
+  Topology & 5-phase interleaved synchronous buck, 72$^\circ$ phase shift \\
+  Per-phase current & 20\,A at 100\,A load \\
+  Switching frequency & 600\,kHz ($T_s$ = 1.67\,$\mu$s, HS on $\approx$ 146\,ns) \\
+  FETs & EPC2067 high side and low side \\
+  Inductor per phase & 2$\times$L4 in parallel (108\,nH, 1.2\,m$\Omega$, 28.8\,A) \\
+  Output capacitors & 5$\times$C2 (90\,$\mu$F total) \\
+  Predicted $\eta$ at 100\,A & $\approx$ 90.4\% \\
+  Predicted ripple & $\approx$ 7.4\,mV p-p \\
+  Inductor peak per part & $\approx$ 13.7\,A vs 14.4\,A $I_\mathrm{sat}$ (5\% margin) \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Bill of materials and cost.}
+\begin{tabular}{lccc}
+  \toprule
+  Part & Qty & Unit (\$) & Subtotal (\$) \\
+  \midrule
+  EPC2067 (high side) & 5 & 2.30 & 11.50 \\
+  EPC2067 (low side) & 5 & 2.30 & 11.50 \\
+  L4 inductor & 10 & 0.90 & 9.00 \\
+  C2 capacitor & 5 & 0.06 & 0.30 \\
+  \midrule
+  \textbf{Total} & & & \textbf{32.30} \\
+  \bottomrule
+\end{tabular}
+\end{table}
+Passive volume: 10 $\times$ 57.3 + 5 $\times$ 4.2 = 594\,mm$^3$ (power density $\approx$ 168\,W/cm$^3$).
+
+% =====================================================================
+\section{Calibration Tests (in progress)}
+
+\subsection{Goal}
+Replace the calculator's extrapolated switching losses with PLECS results at the candidate's real
+per-phase operating point, obtain real EPC2066 data for the FET comparison, and confirm the inductor
+peak current. A single phase is sufficient: each interleaved phase sees 12\,V and 20\,A independently,
+so per-phase losses times five give the converter's FET losses.
+
+\subsection{Setup}
+Model \texttt{plecs/calib\_600k.plecs}, copied from \texttt{test1phase.plecs}:
+\begin{table}[H]
+\centering
+\begin{tabular}{ll}
+  \toprule
+  \texttt{fsw} & 600e3 \\
+  \texttt{L} & 108e-9 (2$\times$L4 in parallel) \\
+  Inductor DCR & 1.2e-3\,$\Omega$ \\
+  \texttt{Pout} & 20 (Runs A, B) / 10 (Run C) \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Results}
+\begin{table}[H]
+\centering
+\caption{Calibration results (fill in from PLECS).}
+\small
+\begin{tabular}{lccc}
+  \toprule
+  Quantity & Run A & Run B & Run C \\
+  & EPC2067, 20\,A & EPC2066, 20\,A & EPC2067, 10\,A \\
+  \midrule
+  HS conduction $P_c$ (W) & \blank & \blank & \blank \\
+  HS turn-on $P_\mathrm{on}$ (W) & \blank & \blank & \blank \\
+  HS turn-off $P_\mathrm{off}$ (W) & \blank & \blank & \blank \\
+  LS conduction $P_c$ (W) & \blank & \blank & \blank \\
+  LS switching $P_\mathrm{sw}$ (W) & \blank & \blank & \blank \\
+  Total FET loss (W) & \blank & \blank & \blank \\
+  Inductor valley / peak (A) & \blank & \blank & \blank \\
+  $V_\mathrm{out}$ average (V) & \blank & \blank & \blank \\
+  $T_j$ HS / LS ($^\circ$C) & \blank & \blank & \blank \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Observations}
+% Write what the calibration runs show here.
+
+\end{document}
