@@ -1,5 +1,5 @@
 Plecs {
-  Name          "EPC_example_synchronous_buck"
+  Name          "test1phase"
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
@@ -1194,7 +1194,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    ""
