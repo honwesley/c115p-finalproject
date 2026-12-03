@@ -3,10 +3,10 @@ Plecs {
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
-  TimeSpan      "1"
+  TimeSpan      "2e-3"
   Timeout       ""
   Solver        "auto"
-  MaxStep       "1e-3"
+  MaxStep       "1e-8"
   InitStep      "-1"
   FixedStep     "1e-3"
   Refine        "3"
@@ -28,24 +28,24 @@ Plecs {
   AlgebraicLoopWithStateMachineMsg "2"
   AssertionAction "1"
   FixedPointDatatypeOverride "1"
-  InitializationCommands "% Circuit Parameters\nVin = 100;\t\t\t% Input voltag"
-"e (V)\nVout = 25;\t\t\t% Output voltage (V)\nPout = 500;\t\t\t% Output power "
-"(W)\nL = 5e-3;\t\t\t% Inductance (H)\nC = 50e-6;\t\t\t% Load capacitance (F)"
+  InitializationCommands "% Circuit Parameters\nVin = 12;\t\t\t% Input voltage"
+" (V)\nVout = 1;\t\t\t% Output voltage (V)\nPout = 12.5;\t\t\t% Output power ("
+"W)\nL = 104e-9;\t\t\t% Inductance (H)\nC = 75e-6;\t\t\t% Load capacitance (F)"
 "\n\n% Initializations\nD = Vout/Vin;\t\t% Duty cycle - do not change\nRload ="
 " Vout^2/Pout; % Load resistance (Ohms) - do not change\n\n% Modulation\nfsw ="
-" 100000; \t\t% Switching frequency (Hz)\ndt = 10; \t\t\t% Deadtime (ns)\n\n% "
-"Thermal\nRth_ch = 0.1;\t\t% Case-to-heatsink thermal resistance (TIM) (K/W) ["
-"0:20]\nRth_ha = 0.5;\t\t% Heatsink-to-ambient thermal resistance (K/W) [0:20]"
-"\nRth_pcb = 0.5;\t\t% Heatsink-to-ambient thermal resistance (K/W) [0:20]\n%t"
-"ao_ha = 1;\t\t% Heatsink time constant (s) [0:100]\n%Cth = tao_ha/Rth_ha; % H"
-"eatsink thermal capacitance (J/K)\nTamb = 75;\t\t\t% Ambient temperature (C) "
-"[-50:150]\n\nsimtype = 2;   \t% 1 for transient simulation (with optional swi"
-"tched load), 2 for steady-state analysis\n\nif (simtype == 1)\n\tload = 1;\t"
-"\t% 1 = fixed load only\n\tiLinit = 0; % Initial inductor current - do not ch"
-"ange\n\tvloadinit = 0; % Initial load voltage - do not change\nelse\n\tload ="
-" 2;\t\t% fixed load only - do not change\n\tiLinit = Vout/Rload; % Initial in"
-"ductor current - do not change\n\tvloadinit = Vout; % Initial load voltage - "
-"do not change\nend"
+" 1e6; \t\t% Switching frequency (Hz)\ndt = 0; \t\t\t% Deadtime (ns)\n\n% Ther"
+"mal\nRth_ch = 0.1;\t\t% Case-to-heatsink thermal resistance (TIM) (K/W) [0:20"
+"]\nRth_ha = 0.5;\t\t% Heatsink-to-ambient thermal resistance (K/W) [0:20]\nRt"
+"h_pcb = 0.5;\t\t% Heatsink-to-ambient thermal resistance (K/W) [0:20]\n%tao_h"
+"a = 1;\t\t% Heatsink time constant (s) [0:100]\n%Cth = tao_ha/Rth_ha; % Heats"
+"ink thermal capacitance (J/K)\nTamb = 25;\t\t\t% Ambient temperature (C) [-50"
+":150]\n\nsimtype = 2;   \t% 1 for transient simulation (with optional switche"
+"d load), 2 for steady-state analysis\n\nif (simtype == 1)\n\tload = 1;\t\t% 1"
+" = fixed load only\n\tiLinit = 0; % Initial inductor current - do not change"
+"\n\tvloadinit = 0; % Initial load voltage - do not change\nelse\n\tload = 2;"
+"\t\t% fixed load only - do not change\n\tiLinit = Vout/Rload; % Initial induc"
+"tor current - do not change\n\tvloadinit = Vout; % Initial load voltage - do "
+"not change\nend"
   InitialState  "1"
   SystemState   ""
   JacobianComputation "2"
@@ -87,9 +87,9 @@ Plecs {
   InvalidNetlistFunctionEvaluationMsg "1"
   IncompatibleInitialConditionMsg "2"
   Schematic {
-    Location      [506, 62; 1241, 717]
-    ZoomFactor    1
-    SliderPosition [0, 0]
+    Location      [625, 106; 1360, 761]
+    ZoomFactor    2.01622
+    SliderPosition [247, 122]
     ShowBrowser   off
     BrowserWidth  100
     Component {
@@ -110,7 +110,7 @@ Plecs {
       Type          Inductor
       Name          "L1"
       Show          off
-      Position      [270, 165]
+      Position      [230, 165]
       Direction     left
       Flipped       off
       LabelPosition north
@@ -129,7 +129,7 @@ Plecs {
       Type          Capacitor
       Name          "Cout"
       Show          off
-      Position      [350, 220]
+      Position      [350, 255]
       Direction     down
       Flipped       on
       LabelPosition west
@@ -179,7 +179,7 @@ Plecs {
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
-      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":147,\"Labels\":[],"
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":144,\"Labels\":[],"
 "\"VisualIdxs\":[]}"
       PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA"
 "AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
@@ -187,7 +187,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time (s)"
@@ -227,7 +227,7 @@ Plecs {
           AutoScale     1
           MinValue      0
           MaxValue      1
-          Signals       {}
+          Signals       {"Load Current"}
           Untangle      0
           KeepBaseline  off
           BaselineValue 0
@@ -237,7 +237,7 @@ Plecs {
           AutoScale     1
           MinValue      0
           MaxValue      1
-          Signals       {}
+          Signals       {"Load Voltage"}
           Untangle      0
           KeepBaseline  off
           BaselineValue 0
@@ -631,7 +631,7 @@ Plecs {
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
-      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":311,\"Labels\":[],"
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":309,\"Labels\":[],"
 "\"VisualIdxs\":[]}"
       PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA"
 "AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
@@ -639,7 +639,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time (s)"
@@ -1138,20 +1138,6 @@ Plecs {
       }
     }
     Component {
-      Type          ThermalResistor
-      Name          "Rth_ha"
-      Show          on
-      Position      [290, 90]
-      Direction     right
-      Flipped       on
-      LabelPosition south
-      Parameter {
-        Variable      "Rth"
-        Value         "Rth_ha"
-        Show          off
-      }
-    }
-    Component {
       Type          PlecsProbe
       Name          "Q1/Q2"
       Show          on
@@ -1191,7 +1177,7 @@ Plecs {
       Flipped       off
       LabelPosition south
       Frame         [-15, -25; 15, 25]
-      Location      [793, 62; 1440, 851]
+      Location      [493, -940; 1140, -151]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAAKwA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABmAP///wAAAAMAAAKHAAAAYfw"
@@ -1199,7 +1185,7 @@ Plecs {
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
-      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":359,\"Labels\":[],"
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":358,\"Labels\":[],"
 "\"VisualIdxs\":[]}"
       PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA"
 "AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
@@ -1208,7 +1194,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    ""
@@ -1389,7 +1375,7 @@ Plecs {
       Flipped       off
       LabelPosition south
       Frame         [-15, -25; 15, 25]
-      Location      [793, 62; 1440, 851]
+      Location      [-164, -934; 483, -145]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAAKwA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABmAP///wAAAAMAAAKHAAAAYfw"
@@ -1397,7 +1383,7 @@ Plecs {
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
-      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":360,\"Labels\":[],"
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":359,\"Labels\":[],"
 "\"VisualIdxs\":[]}"
       PlotPalettes  "AAAAAQAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAA"
 "AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
@@ -1406,7 +1392,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    ""
@@ -1672,34 +1658,6 @@ Plecs {
       }
     }
     Component {
-      Type          ThermalResistor
-      Name          "Rth_ch"
-      Show          on
-      Position      [240, 90]
-      Direction     right
-      Flipped       on
-      LabelPosition south
-      Parameter {
-        Variable      "Rth"
-        Value         "Rth_ch"
-        Show          off
-      }
-    }
-    Component {
-      Type          ThermalResistor
-      Name          "Rth_pcb"
-      Show          on
-      Position      [290, 135]
-      Direction     left
-      Flipped       off
-      LabelPosition north
-      Parameter {
-        Variable      "Rth"
-        Value         "Rth_pcb"
-        Show          off
-      }
-    }
-    Component {
       Type          Display
       Name          "Total\nLosses (W)"
       Show          on
@@ -1731,7 +1689,7 @@ Plecs {
       Frame         [-15, -15; 15, 15]
       Parameter {
         Variable      "device"
-        Value         "file:EPC/EPC2215"
+        Value         "file:EPC/EPC2067"
         Show          off
         CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
       }
@@ -1783,7 +1741,7 @@ Plecs {
       Frame         [-15, -15; 15, 15]
       Parameter {
         Variable      "device"
-        Value         "file:EPC/EPC2215"
+        Value         "file:EPC/EPC2067"
         Show          off
         CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
       }
@@ -1821,6 +1779,34 @@ Plecs {
         Type          HeatPort
         Position      [20, 10]
         Direction     right
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "Ind. DCR"
+      Show          on
+      Position      [275, 165]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "R"
+        Value         "1.8e-3"
+        Show          off
+      }
+    }
+    Component {
+      Type          Resistor
+      Name          "Cap. ESR"
+      Show          on
+      Position      [350, 200]
+      Direction     down
+      Flipped       off
+      LabelPosition west
+      Parameter {
+        Variable      "R"
+        Value         "3e-3"
+        Show          off
       }
     }
     Connection {
@@ -1862,20 +1848,19 @@ Plecs {
     }
     Connection {
       Type          Wire
-      SrcComponent  "Am1"
-      SrcTerminal   2
-      Points        [350, 165]
+      SrcComponent  "Vm1"
+      SrcTerminal   1
+      Points        [520, 165; 440, 165]
       Branch {
         Points        [385, 165]
         Branch {
-          Points        [440, 165]
+          Points        [350, 165]
           Branch {
-            Points        [520, 165]
-            DstComponent  "Vm1"
-            DstTerminal   1
+            DstComponent  "Am1"
+            DstTerminal   2
           }
           Branch {
-            DstComponent  "switched\nload"
+            DstComponent  "Cap. ESR"
             DstTerminal   2
           }
         }
@@ -1885,16 +1870,9 @@ Plecs {
         }
       }
       Branch {
-        DstComponent  "Cout"
-        DstTerminal   1
+        DstComponent  "switched\nload"
+        DstTerminal   2
       }
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "Am1"
-      SrcTerminal   1
-      DstComponent  "L1"
-      DstTerminal   2
     }
     Connection {
       Type          Wire
@@ -2372,9 +2350,23 @@ Plecs {
       SrcTerminal   4
       Points        [210, 115]
       Branch {
-        Points        [210, 90]
-        DstComponent  "Rth_ch"
-        DstTerminal   1
+        Points        [210, 90; 320, 90]
+        Branch {
+          DstComponent  "Wm"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [320, 135; 220, 135]
+          Branch {
+            Points        [220, 215]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   5
+          }
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   5
+          }
+        }
       }
       Branch {
         Points        [210, 195]
@@ -2383,40 +2375,25 @@ Plecs {
       }
     }
     Connection {
-      Type          HeatPipe
-      SrcComponent  "Rth_ch"
-      SrcTerminal   2
-      DstComponent  "Rth_ha"
+      Type          Wire
+      SrcComponent  "Ind. DCR"
+      SrcTerminal   1
+      DstComponent  "Am1"
       DstTerminal   1
     }
     Connection {
-      Type          HeatPipe
-      SrcComponent  "EPC GaN FET2"
-      SrcTerminal   5
-      Points        [220, 215; 220, 135]
-      Branch {
-        DstComponent  "EPC GaN FET1"
-        DstTerminal   5
-      }
-      Branch {
-        DstComponent  "Rth_pcb"
-        DstTerminal   1
-      }
+      Type          Wire
+      SrcComponent  "L1"
+      SrcTerminal   2
+      DstComponent  "Ind. DCR"
+      DstTerminal   2
     }
     Connection {
-      Type          HeatPipe
-      SrcComponent  "Rth_ha"
-      SrcTerminal   2
-      Points        [320, 90]
-      Branch {
-        DstComponent  "Wm"
-        DstTerminal   1
-      }
-      Branch {
-        Points        [320, 135]
-        DstComponent  "Rth_pcb"
-        DstTerminal   2
-      }
+      Type          Wire
+      SrcComponent  "Cap. ESR"
+      SrcTerminal   1
+      DstComponent  "Cout"
+      DstTerminal   1
     }
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Synchronous buck conver"
