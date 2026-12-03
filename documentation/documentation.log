@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.13)  2 DEC 2026 20:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.13)  3 DEC 2026 12:21
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -948,23 +948,29 @@ File: figures//topology_sketch.jpg Graphic file (type jpg)
 <use figures//topology_sketch.jpg>
 Package pdftex.def Info: figures//topology_sketch.jpg  used on input line 354.
 (pdftex.def)             Requested size: 375.80544pt x 214.7851pt.
- [10 <./figures//topology_sketch.jpg>] [11] (./documentation.aux)
+ [10 <./figures//topology_sketch.jpg>]
+<figures//calib_runA_output.png, id=244, 458.71375pt x 559.08875pt>
+File: figures//calib_runA_output.png Graphic file (type png)
+<use figures//calib_runA_output.png>
+Package pdftex.def Info: figures//calib_runA_output.png  used on input line 442.
+(pdftex.def)             Requested size: 258.36668pt x 314.9132pt.
+ [11] [12 <./figures//calib_runA_output.png>] [13] (./documentation.aux)
 Package rerunfilecheck Info: File `documentation.out' has not changed.
-(rerunfilecheck)             Checksum: 2BD4B705AE83EEF3C6C8B33F829D372D;2563.
+(rerunfilecheck)             Checksum: D75917D217DC86A2C99B6DC866A977ED;2481.
  ) 
 Here is how much of TeX's memory you used:
- 35151 strings out of 478268
- 734251 string characters out of 5846347
+ 35183 strings out of 478268
+ 734847 string characters out of 5846347
  1036204 words of memory out of 5000000
- 52615 multiletter control sequences out of 15000+600000
- 551194 words of font info for 145 fonts, out of 8000000 for 9000
+ 52630 multiletter control sequences out of 15000+600000
+ 551703 words of font info for 151 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,12n,99p,1073b,883s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,12n,99p,1073b,924s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}</usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on documentation.pdf (11 pages, 1130065 bytes).
+Output written on documentation.pdf (13 pages, 1226635 bytes).
 PDF statistics:
- 350 PDF objects out of 1000 (max. 8388607)
- 255 compressed objects within 3 object streams
- 54 named destinations out of 1000 (max. 500000)
- 48490 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 364 PDF objects out of 1000 (max. 8388607)
+ 265 compressed objects within 3 object streams
+ 58 named destinations out of 1000 (max. 500000)
+ 48495 words of extra memory for PDF output out of 51595 (max. 10000000)
 

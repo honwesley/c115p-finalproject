@@ -1280,6 +1280,11 @@ INPUT ./figures//topology_sketch.jpg
 INPUT figures//topology_sketch.jpg
 INPUT ./figures//topology_sketch.jpg
 INPUT ./figures//topology_sketch.jpg
+INPUT ./figures//calib_runA_output.png
+INPUT ./figures//calib_runA_output.png
+INPUT figures//calib_runA_output.png
+INPUT ./figures//calib_runA_output.png
+INPUT ./figures//calib_runA_output.png
 INPUT documentation.aux
 INPUT ./documentation.out
 INPUT ./documentation.out

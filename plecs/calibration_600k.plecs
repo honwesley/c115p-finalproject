@@ -1689,7 +1689,7 @@ Plecs {
       Frame         [-15, -15; 15, 15]
       Parameter {
         Variable      "device"
-        Value         "file:EPC/EPC2067"
+        Value         "file:EPC/EPC2066"
         Show          off
         CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
       }
@@ -1741,7 +1741,7 @@ Plecs {
       Frame         [-15, -15; 15, 15]
       Parameter {
         Variable      "device"
-        Value         "file:EPC/EPC2067"
+        Value         "file:EPC/EPC2066"
         Show          off
         CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
       }

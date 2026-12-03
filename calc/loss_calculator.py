@@ -63,18 +63,28 @@ INDS = {
 CAL = {
     "EPC2067": {
         # test1phase.plecs: 1 MHz, 12.5 A/phase, L3: valley ~7.6 A, peak ~16.5 A
-        # calibration_600k.plecs Run A: 600 kHz, Pout 20, 108 nH: valley ~12.0 A, peak ~26.2 A
-        #   (currents estimated from open-loop Vout ~0.95 V; refine from the scope)
-        #   HS Pon 0.3177 W, HS Poff 0.1507 W, LS Psw 0.2332 W  -> /600e3 per cycle
-        "hs_on":  [(7.6, 0.4774e-6), (12.0, 0.3177 / 600e3)],
-        "hs_off": [(16.5, 0.1591e-6), (26.2, 0.1507 / 600e3)],
-        "ls":     [(16.5, 0.3893e-6), (26.2, 0.2332 / 600e3)],
+        # calibration_600k.plecs Run A: 600 kHz, Pout 20, 108 nH: valley 12.0 A, peak 26.2 A (scope)
+        #   HS Pon 0.3177 W, HS Poff 0.1507 W, LS Psw 0.2332 W
+        # calibration_600k.plecs Run C: 600 kHz, Pout 10, 108 nH: valley ~2.7 A, peak ~16.8 A
+        #   (open-loop estimate; the same estimate matched Run A's scope within 0.1 A)
+        #   HS Pon 0.2529 W, HS Poff 0.0980 W, LS Psw 0.2336 W
+        "hs_on":  [(7.6, 0.4774e-6), (12.0, 0.3177 / 600e3), (2.7, 0.2529 / 600e3)],
+        "hs_off": [(16.5, 0.1591e-6), (26.2, 0.1507 / 600e3), (16.8, 0.0980 / 600e3)],
+        "ls":     [(16.5, 0.3893e-6), (26.2, 0.2332 / 600e3), (16.8, 0.2336 / 600e3)],
     },
-    # No PLECS data yet. Provisional: EPC2067 values scaled by output charge
-    # ratio (59/37). Replace with a PLECS run (same test model, select EPC2066).
-    "EPC2066": None,   # Run B pending
+    # EPC2066: one PLECS point (calibration_600k.plecs Run B: both FETs EPC2066, 600 kHz,
+    # Pout 20, 108 nH; valley ~12.2 A, peak ~26.3 A). Each term uses the EPC2067 curve
+    # shape scaled to match this point (energies per cycle = W / 600e3).
+    #   HS Pon 0.5295 W, HS Poff 0.2325 W, LS Psw 0.3825 W
+    # NOTE: only same-part pairs were simulated; mixed pairs (e.g. 2067 HS + 2066 LS)
+    # are approximate because each device's switching energy also depends on the
+    # output charge of the opposite device.
+    "EPC2066": {"scale_of": "EPC2067",
+                "hs_on":  (12.2, 0.5295 / 600e3),
+                "hs_off": (26.3, 0.2325 / 600e3),
+                "ls":     (26.3, 0.3825 / 600e3)},
 }
-PROVISIONAL = {k for k, v in CAL.items() if v is None}
+PROVISIONAL = set()
 
 
 def _fit(points):
@@ -89,12 +99,18 @@ def _fit(points):
 
 def _energy_models():
     models = {}
-    base = CAL["EPC2067"]
     for part, cal in CAL.items():
-        if cal is None:
-            r = FETS[part]["qoss"] / FETS["EPC2067"]["qoss"]
-            cal = {k: [(i, e * r) for i, e in v] for k, v in base.items()}
-        models[part] = {k: _fit(v) for k, v in cal.items()}
+        if "scale_of" not in cal:
+            models[part] = {k: _fit(v) for k, v in cal.items()}
+    for part, cal in CAL.items():
+        if "scale_of" in cal:
+            base = models[cal["scale_of"]]
+            m = {}
+            for k in ("hs_on", "hs_off", "ls"):
+                i0, e0 = cal[k]
+                r = e0 / base[k](i0)
+                m[k] = (lambda f, r: (lambda i: r * f(i)))(base[k], r)
+            models[part] = m
     return models
 
 
