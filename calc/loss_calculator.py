@@ -62,17 +62,17 @@ INDS = {
 # straight line is fitted. ADD MORE POINTS from PLECS runs to tighten the model.
 CAL = {
     "EPC2067": {
-        # test1phase.plecs: 1 MHz, 12.5 A, L3, valley ~7.6 A, peak ~16.5 A
-        # (0, ...) on hs_on is an ASSUMED zero-current point, not a PLECS result:
-        # hard turn-on still dumps output-capacitance charge, ~ Q_oss(12 V) * Vin
-        # with Q_oss(12 V) ~ 37 nC * sqrt(12/20). Replace with PLECS points.
-        "hs_on":  [(0.0, 0.343e-6), (7.6, 0.4774e-6)],
-        "hs_off": [(16.5, 0.1591e-6)],
-        "ls":     [(16.5, 0.3893e-6)],
+        # test1phase.plecs: 1 MHz, 12.5 A/phase, L3: valley ~7.6 A, peak ~16.5 A
+        # calibration_600k.plecs Run A: 600 kHz, Pout 20, 108 nH: valley ~12.0 A, peak ~26.2 A
+        #   (currents estimated from open-loop Vout ~0.95 V; refine from the scope)
+        #   HS Pon 0.3177 W, HS Poff 0.1507 W, LS Psw 0.2332 W  -> /600e3 per cycle
+        "hs_on":  [(7.6, 0.4774e-6), (12.0, 0.3177 / 600e3)],
+        "hs_off": [(16.5, 0.1591e-6), (26.2, 0.1507 / 600e3)],
+        "ls":     [(16.5, 0.3893e-6), (26.2, 0.2332 / 600e3)],
     },
     # No PLECS data yet. Provisional: EPC2067 values scaled by output charge
     # ratio (59/37). Replace with a PLECS run (same test model, select EPC2066).
-    "EPC2066": None,
+    "EPC2066": None,   # Run B pending
 }
 PROVISIONAL = {k for k, v in CAL.items() if v is None}
 

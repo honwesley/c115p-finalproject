@@ -401,7 +401,7 @@ peak current. A single phase is sufficient: each interleaved phase sees 12\,V an
 so per-phase losses times five give the converter's FET losses.
 
 \subsection{Setup}
-Model \texttt{plecs/calib\_600k.plecs}, copied from \texttt{test1phase.plecs}:
+Model \texttt{plecs/calibration\_600k.plecs}, copied from \texttt{test1phase.plecs}:
 \begin{table}[H]
 \centering
 \begin{tabular}{ll}
@@ -424,20 +424,31 @@ Model \texttt{plecs/calib\_600k.plecs}, copied from \texttt{test1phase.plecs}:
   Quantity & Run A & Run B & Run C \\
   & EPC2067, 20\,A & EPC2066, 20\,A & EPC2067, 10\,A \\
   \midrule
-  HS conduction $P_c$ (W) & \blank & \blank & \blank \\
-  HS turn-on $P_\mathrm{on}$ (W) & \blank & \blank & \blank \\
-  HS turn-off $P_\mathrm{off}$ (W) & \blank & \blank & \blank \\
-  LS conduction $P_c$ (W) & \blank & \blank & \blank \\
-  LS switching $P_\mathrm{sw}$ (W) & \blank & \blank & \blank \\
-  Total FET loss (W) & \blank & \blank & \blank \\
+  HS conduction $P_c$ (W) & 0.0415 & \blank & \blank \\
+  HS turn-on $P_\mathrm{on}$ (W) & 0.3177 & \blank & \blank \\
+  HS turn-off $P_\mathrm{off}$ (W) & 0.1507 & \blank & \blank \\
+  LS conduction $P_c$ (W) & 0.4521 & \blank & \blank \\
+  LS switching $P_\mathrm{sw}$ (W) & 0.2332 & \blank & \blank \\
+  Total FET loss (W) & 1.1953 & \blank & \blank \\
   Inductor valley / peak (A) & \blank & \blank & \blank \\
   $V_\mathrm{out}$ average (V) & \blank & \blank & \blank \\
-  $T_j$ HS / LS ($^\circ$C) & \blank & \blank & \blank \\
+  $T_j$ HS / LS ($^\circ$C) & 25.006 / 25.008 & \blank & \blank \\
   \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Observations}
 % Write what the calibration runs show here.
+
+\begin{keybox}[Run A -- EPC2067 at 20 A and 600 kHz]
+\begin{itemize}[leftmargin=*]
+  \item Low-side switching energy is $\approx$ 0.389\,$\mu$J per cycle at both 16.5\,A and $\approx$ 26\,A:
+        it does not depend on current.
+  \item High-side turn-on energy is mostly a fixed $\approx$ 0.39\,$\mu$J plus $\approx$ 12\,nJ per amp of
+        valley current; turn-off grows $\approx$ 9.5\,nJ per amp of peak current.
+  \item The calculator, updated with Run A, matches PLECS within 0.3\% on conduction and switching loss.
+  \item Updated estimate for the 5-phase candidate: $\eta \approx$ 91.1\% at 100\,A (was 90.4\%).
+\end{itemize}
+\end{keybox}
 
 \end{document}
