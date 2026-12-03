@@ -1,5 +1,5 @@
 Plecs {
-  Name          "calibration_600k"
+  Name          "final5phase"
   Version       "5.0"
   CircuitModel  "ContStateSpace"
   StartTime     "0.0"
@@ -29,9 +29,9 @@ Plecs {
   AssertionAction "1"
   FixedPointDatatypeOverride "1"
   InitializationCommands "% Circuit Parameters\nVin = 12;\t\t\t% Input voltage"
-" (V)\nVout = 1;\t\t\t% Output voltage (V)\nPout = 20;\t\t\t% Output power (W)"
-"\nL = 108e-9;\t\t\t% Inductance (H)\nC = 75e-6;\t\t\t% Load capacitance (F)\n"
-"\n% Initializations\nD = Vout/Vin;\t\t% Duty cycle - do not change\nRload = V"
+" (V)\nVout = 1;\t\t\t% Output voltage (V)\nPout = 100;\t\t\t% Output power (W"
+")\nL = 108e-9;\t\t\t% Inductance (H)\nC = 90e-6;\t\t\t% Load capacitance (F)"
+"\n\n% Initializations\nD = 0.0876;\t\t% Duty cycle - do not change\nRload = V"
 "out^2/Pout; % Load resistance (Ohms) - do not change\n\n% Modulation\nfsw = 6"
 "00e3; \t\t% Switching frequency (Hz)\ndt = 0; \t\t\t% Deadtime (ns)\n\n% Ther"
 "mal\nRth_ch = 0.1;\t\t% Case-to-heatsink thermal resistance (TIM) (K/W) [0:20"
@@ -43,9 +43,9 @@ Plecs {
 "d load), 2 for steady-state analysis\n\nif (simtype == 1)\n\tload = 1;\t\t% 1"
 " = fixed load only\n\tiLinit = 0; % Initial inductor current - do not change"
 "\n\tvloadinit = 0; % Initial load voltage - do not change\nelse\n\tload = 2;"
-"\t\t% fixed load only - do not change\n\tiLinit = Vout/Rload; % Initial induc"
-"tor current - do not change\n\tvloadinit = Vout; % Initial load voltage - do "
-"not change\nend"
+"\t\t% fixed load only - do not change\n\tiLinit = Vout/Rload/5; % Initial ind"
+"uctor current - do not change\n\tvloadinit = Vout; % Initial load voltage - d"
+"o not change\nend"
   InitialState  "1"
   SystemState   ""
   JacobianComputation "2"
@@ -88,8 +88,8 @@ Plecs {
   IncompatibleInitialConditionMsg "2"
   Schematic {
     Location      [625, 106; 1360, 761]
-    ZoomFactor    0.94962
-    SliderPosition [0, 0]
+    ZoomFactor    1.1599
+    SliderPosition [-1, 629]
     ShowBrowser   off
     BrowserWidth  100
     Component {
@@ -103,25 +103,6 @@ Plecs {
       Parameter {
         Variable      "R"
         Value         "Rload"
-        Show          off
-      }
-    }
-    Component {
-      Type          Inductor
-      Name          "L1"
-      Show          off
-      Position      [230, 165]
-      Direction     left
-      Flipped       off
-      LabelPosition north
-      Parameter {
-        Variable      "L"
-        Value         "L"
-        Show          off
-      }
-      Parameter {
-        Variable      "i_init"
-        Value         "iLinit"
         Show          off
       }
     }
@@ -248,7 +229,7 @@ Plecs {
       Type          DCVoltageSource
       Name          "Vin"
       Show          on
-      Position      [60, 180]
+      Position      [60, 585]
       Direction     down
       Flipped       on
       LabelPosition east
@@ -263,7 +244,7 @@ Plecs {
       SrcComponent  "Components/Control/Modulators/Symmetrical PWM"
       Name          "Symmetrical PWM"
       Show          on
-      Position      [105, 375]
+      Position      [40, 810]
       Direction     left
       Flipped       off
       LabelPosition east
@@ -349,12 +330,12 @@ Plecs {
       LabelPosition south
       Probe {
         Component     "EPC GaN FET1"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET junction temperature (C)"}
       }
       Probe {
         Component     "EPC GaN FET2"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET junction temperature (C)"}
       }
     }
@@ -362,13 +343,13 @@ Plecs {
       Type          PlecsProbe
       Name          "LS Losses"
       Show          on
-      Position      [70, 565]
+      Position      [485, 1020]
       Direction     right
       Flipped       off
       LabelPosition south
       Probe {
         Component     "EPC GaN FET2"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET conduction loss (W)", "FET switching loss (J)"}
       }
     }
@@ -376,13 +357,13 @@ Plecs {
       Type          PlecsProbe
       Name          "HS Losses"
       Show          on
-      Position      [70, 490]
+      Position      [485, 945]
       Direction     right
       Flipped       off
       LabelPosition south
       Probe {
         Component     "EPC GaN FET1"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET conduction loss (W)", "FET switching loss (J)"}
       }
     }
@@ -390,7 +371,7 @@ Plecs {
       Type          SignalDemux
       Name          "CDemux3"
       Show          off
-      Position      [115, 490]
+      Position      [530, 945]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -405,7 +386,7 @@ Plecs {
       Type          SignalDemux
       Name          "CDemux4"
       Show          off
-      Position      [115, 565]
+      Position      [530, 1020]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -420,7 +401,7 @@ Plecs {
       Type          PeriodicImpulseAverage
       Name          "Periodic Impulse Average 1"
       Show          off
-      Position      [160, 510]
+      Position      [575, 965]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -434,7 +415,7 @@ Plecs {
       Type          Sum
       Name          "Sum2"
       Show          off
-      Position      [220, 490]
+      Position      [635, 945]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -463,7 +444,7 @@ Plecs {
       Type          Sum
       Name          "Sum3"
       Show          off
-      Position      [280, 530]
+      Position      [695, 985]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -492,7 +473,7 @@ Plecs {
       Type          PeriodicImpulseAverage
       Name          "Periodic Impulse Average 2"
       Show          off
-      Position      [160, 585]
+      Position      [575, 1040]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -506,7 +487,7 @@ Plecs {
       Type          Sum
       Name          "Sum4"
       Show          off
-      Position      [220, 565]
+      Position      [635, 1020]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -535,7 +516,7 @@ Plecs {
       Type          PlecsProbe
       Name          "Source Power"
       Show          on
-      Position      [70, 620]
+      Position      [485, 1075]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -549,7 +530,7 @@ Plecs {
       Type          SignalMux
       Name          "Mux3"
       Show          off
-      Position      [335, 615]
+      Position      [750, 1070]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -564,7 +545,7 @@ Plecs {
       Type          Function
       Name          "1-Psw/Pin"
       Show          on
-      Position      [450, 615]
+      Position      [865, 1070]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -579,7 +560,7 @@ Plecs {
       Type          Display
       Name          "Efficiency (%)"
       Show          off
-      Position      [560, 590]
+      Position      [975, 1045]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -599,7 +580,7 @@ Plecs {
       Type          Saturation
       Name          "Saturation"
       Show          on
-      Position      [375, 615]
+      Position      [790, 1070]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -715,7 +696,7 @@ Plecs {
       Type          PeriodicAverage
       Name          "Periodic Average 3"
       Show          off
-      Position      [160, 620]
+      Position      [575, 1075]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -729,7 +710,7 @@ Plecs {
       Type          PeriodicAverage
       Name          "Periodic Average 1"
       Show          off
-      Position      [160, 470]
+      Position      [575, 925]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -743,7 +724,7 @@ Plecs {
       Type          PeriodicAverage
       Name          "Periodic Average 2"
       Show          off
-      Position      [160, 545]
+      Position      [575, 1000]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1015,7 +996,7 @@ Plecs {
       Type          Constant
       Name          "D*"
       Show          on
-      Position      [105, 425]
+      Position      [40, 1050]
       Direction     up
       Flipped       off
       LabelPosition east
@@ -1035,7 +1016,7 @@ Plecs {
       Type          Display
       Name          "LS Switch"
       Show          on
-      Position      [625, 420]
+      Position      [1040, 875]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1055,7 +1036,7 @@ Plecs {
       Type          Display
       Name          "HS Switch"
       Show          on
-      Position      [370, 420]
+      Position      [785, 875]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1072,51 +1053,11 @@ Plecs {
       }
     }
     Component {
-      Type          ConstantRelationalOperator
-      Name          "Compare to\nConstant"
-      Show          off
-      Position      [105, 240]
-      Direction     up
-      Flipped       off
-      LabelPosition east
-      Frame         [-10, -20; 10, 20]
-      Parameter {
-        Variable      "Operator"
-        Value         "6"
-        Show          off
-      }
-      Parameter {
-        Variable      "Threshold"
-        Value         "0"
-        Show          off
-      }
-    }
-    Component {
-      Type          ConstantRelationalOperator
-      Name          "Compare to\nConstant1"
-      Show          off
-      Position      [130, 240]
-      Direction     up
-      Flipped       off
-      LabelPosition east
-      Frame         [-10, -20; 10, 20]
-      Parameter {
-        Variable      "Operator"
-        Value         "3"
-        Show          off
-      }
-      Parameter {
-        Variable      "Threshold"
-        Value         "0"
-        Show          off
-      }
-    }
-    Component {
       Type          Reference
       SrcComponent  "Components/Control/Modulators/Blanking Time"
       Name          "Dead Time"
       Show          on
-      Position      [105, 315]
+      Position      [40, 750]
       Direction     left
       Flipped       off
       LabelPosition east
@@ -1147,23 +1088,23 @@ Plecs {
       LabelPosition south
       Probe {
         Component     "EPC GaN FET1"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET gate input", "FET conductivity"}
       }
       Probe {
         Component     "EPC GaN FET1"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET voltage (V)", "FET current (A) (per paralleled dev"
 "ice)"}
       }
       Probe {
         Component     "EPC GaN FET2"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET gate input", "FET conductivity"}
       }
       Probe {
         Component     "EPC GaN FET2"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET voltage (V)", "FET current (A) (per paralleled dev"
 "ice)"}
       }
@@ -1310,7 +1251,7 @@ Plecs {
       Type          SignalDemux
       Name          "Demux2"
       Show          off
-      Position      [475, 580]
+      Position      [890, 1035]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -1325,7 +1266,7 @@ Plecs {
       Type          SignalMux
       Name          "Mux"
       Show          off
-      Position      [505, 590]
+      Position      [920, 1045]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -1493,7 +1434,7 @@ Plecs {
       Type          SignalDemux
       Name          "Demux5"
       Show          off
-      Position      [250, 420]
+      Position      [665, 875]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -1508,7 +1449,7 @@ Plecs {
       Type          PeriodicAverage
       Name          "Periodic Average 4"
       Show          off
-      Position      [285, 420]
+      Position      [700, 875]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1522,7 +1463,7 @@ Plecs {
       Type          PeriodicImpulseAverage
       Name          "Periodic Impulse Average 3"
       Show          off
-      Position      [285, 450]
+      Position      [700, 905]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1536,7 +1477,7 @@ Plecs {
       Type          SignalMux
       Name          "Mux1"
       Show          off
-      Position      [320, 420]
+      Position      [735, 875]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -1551,7 +1492,7 @@ Plecs {
       Type          SignalDemux
       Name          "Demux6"
       Show          off
-      Position      [505, 420]
+      Position      [920, 875]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -1566,7 +1507,7 @@ Plecs {
       Type          PeriodicAverage
       Name          "Periodic Average 5"
       Show          off
-      Position      [540, 420]
+      Position      [955, 875]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1580,7 +1521,7 @@ Plecs {
       Type          PeriodicImpulseAverage
       Name          "Periodic Impulse Average 4"
       Show          off
-      Position      [540, 450]
+      Position      [955, 905]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1594,7 +1535,7 @@ Plecs {
       Type          SignalMux
       Name          "Mux4"
       Show          off
-      Position      [575, 420]
+      Position      [990, 875]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -1609,25 +1550,25 @@ Plecs {
       Type          PlecsProbe
       Name          "HS"
       Show          on
-      Position      [210, 420]
+      Position      [625, 875]
       Direction     right
       Flipped       off
       LabelPosition south
       Probe {
         Component     "EPC GaN FET1"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET junction temperature (C)", "FET gate-on conduction"
 " loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
       }
       Probe {
         Component     "EPC GaN FET1"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
 "FET turn-off (Eoff) loss (J)"}
       }
       Probe {
         Component     "EPC GaN FET1"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET switching loss (J)"}
       }
     }
@@ -1635,25 +1576,25 @@ Plecs {
       Type          PlecsProbe
       Name          "LS"
       Show          on
-      Position      [465, 420]
+      Position      [880, 875]
       Direction     right
       Flipped       off
       LabelPosition south
       Probe {
         Component     "EPC GaN FET2"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET junction temperature (C)", "FET gate-on conduction"
 " loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
       }
       Probe {
         Component     "EPC GaN FET2"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
 "FET turn-off (Eoff) loss (J)"}
       }
       Probe {
         Component     "EPC GaN FET2"
-        Path          ""
+        Path          "P1(0)"
         Signals       {"FET switching loss (J)"}
       }
     }
@@ -1661,7 +1602,7 @@ Plecs {
       Type          Display
       Name          "Total\nLosses (W)"
       Show          on
-      Position      [370, 530]
+      Position      [785, 985]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1678,152 +1619,2571 @@ Plecs {
       }
     }
     Component {
-      Type          Reference
-      SrcComponent  "EPCComponent/EPC GaN FET1"
-      Name          "EPC GaN FET1"
-      Show          off
-      Position      [185, 125]
-      Direction     up
-      Flipped       off
-      LabelPosition east
-      Frame         [-15, -15; 15, 15]
-      Parameter {
-        Variable      "device"
-        Value         "file:EPC/EPC2066"
-        Show          off
-        CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
-      }
-      Parameter {
-        Variable      "num_par"
-        Value         "1"
-        Show          off
-      }
-      Parameter {
-        Variable      "T_init"
-        Value         "25"
-        Show          off
-      }
-      Terminal {
-        Type          Port
-        Position      [5, 20]
-        Direction     down
-      }
-      Terminal {
-        Type          Input
-        Position      [-15, 5]
-        Direction     left
-      }
-      Terminal {
-        Type          Port
-        Position      [5, -20]
-        Direction     up
-      }
-      Terminal {
-        Type          HeatPort
-        Position      [20, -10]
-        Direction     right
-      }
-      Terminal {
-        Type          HeatPort
-        Position      [20, 10]
-        Direction     right
-      }
-    }
-    Component {
-      Type          Reference
-      SrcComponent  "EPCComponent/EPC GaN FET1"
-      Name          "EPC GaN FET2"
-      Show          off
-      Position      [185, 205]
-      Direction     up
-      Flipped       off
-      LabelPosition east
-      Frame         [-15, -15; 15, 15]
-      Parameter {
-        Variable      "device"
-        Value         "file:EPC/EPC2066"
-        Show          off
-        CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
-      }
-      Parameter {
-        Variable      "num_par"
-        Value         "1"
-        Show          off
-      }
-      Parameter {
-        Variable      "T_init"
-        Value         "25"
-        Show          off
-      }
-      Terminal {
-        Type          Port
-        Position      [5, 20]
-        Direction     down
-      }
-      Terminal {
-        Type          Input
-        Position      [-15, 5]
-        Direction     left
-      }
-      Terminal {
-        Type          Port
-        Position      [5, -20]
-        Direction     up
-      }
-      Terminal {
-        Type          HeatPort
-        Position      [20, -10]
-        Direction     right
-      }
-      Terminal {
-        Type          HeatPort
-        Position      [20, 10]
-        Direction     right
-      }
-    }
-    Component {
-      Type          Resistor
-      Name          "Ind. DCR"
-      Show          on
-      Position      [275, 165]
-      Direction     right
-      Flipped       off
-      LabelPosition south
-      Parameter {
-        Variable      "R"
-        Value         "1.2e-3"
-        Show          off
-      }
-    }
-    Component {
       Type          Resistor
       Name          "Cap. ESR"
       Show          on
-      Position      [350, 200]
+      Position      [350, 215]
       Direction     down
       Flipped       off
       LabelPosition west
       Parameter {
         Variable      "R"
-        Value         "3e-3"
+        Value         "0.8e-3"
         Show          off
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "P1(0)"
+      Show          on
+      Position      [175, 165]
+      Direction     up
+      Flipped       off
+      LabelPosition none
+      Frame         [-45, -30; 45, 30]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      Terminal {
+        Type          HeatPort
+        Position      [50, -20]
+        Direction     right
+      }
+      Terminal {
+        Type          HeatPort
+        Position      [50, -10]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [50, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [25, 35]
+        Direction     down
+      }
+      Terminal {
+        Type          Input
+        Position      [15, 30]
+        Direction     down
+      }
+      Terminal {
+        Type          Port
+        Position      [15, -35]
+        Direction     up
+      }
+      Schematic {
+        Location      [400, 201; 735, 480]
+        ZoomFactor    0.905842
+        SliderPosition [0, 0]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Inductor
+          Name          "L1"
+          Show          off
+          Position      [190, 110]
+          Direction     left
+          Flipped       off
+          LabelPosition north
+          Parameter {
+            Variable      "L"
+            Value         "L"
+            Show          off
+          }
+          Parameter {
+            Variable      "i_init"
+            Value         "iLinit"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant"
+          Show          off
+          Position      [65, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "6"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant1"
+          Show          off
+          Position      [90, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET1"
+          Show          off
+          Position      [145, 70]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET2"
+          Show          off
+          Position      [145, 150]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Resistor
+          Name          "Ind. DCR"
+          Show          on
+          Position      [235, 110]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "R"
+            Value         "1.2e-3"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "1"
+          Show          on
+          Position      [235, 60]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "2"
+          Show          on
+          Position      [235, 80]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "3"
+          Show          on
+          Position      [275, 110]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "5"
+          Show          on
+          Position      [150, 230]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "6"
+          Show          on
+          Position      [90, 240]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "10"
+          Show          on
+          Position      [150, 30]
+          Direction     up
+          Flipped       on
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "6"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant"
+          SrcTerminal   2
+          Points        [65, 75]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant1"
+          SrcTerminal   2
+          Points        [90, 155]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "L1"
+          SrcTerminal   2
+          DstComponent  "Ind. DCR"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Ind. DCR"
+          SrcTerminal   1
+          Points        [255, 110]
+          DstComponent  "3"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "5"
+          SrcTerminal   1
+          Points        [150, 210; 150, 170]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "10"
+          SrcTerminal   1
+          Points        [150, 50]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "6"
+          SrcTerminal   1
+          Points        [90, 220]
+          Branch {
+            DstComponent  "Compare to\nConstant1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Compare to\nConstant"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "EPC GaN FET1"
+          SrcTerminal   1
+          Points        [150, 110]
+          Branch {
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   3
+          }
+          Branch {
+            DstComponent  "L1"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "1"
+          SrcTerminal   1
+          Points        [170, 60]
+          Branch {
+            Points        [170, 140]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   4
+          }
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   4
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "EPC GaN FET1"
+          SrcTerminal   5
+          Points        [180, 80]
+          Branch {
+            DstComponent  "2"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [180, 160]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   5
+          }
+        }
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "P2 (72)"
+      Show          on
+      Position      [175, 265]
+      Direction     up
+      Flipped       off
+      LabelPosition none
+      Frame         [-45, -30; 45, 30]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      Terminal {
+        Type          HeatPort
+        Position      [50, -20]
+        Direction     right
+      }
+      Terminal {
+        Type          HeatPort
+        Position      [50, -10]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [50, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [25, 35]
+        Direction     down
+      }
+      Terminal {
+        Type          Input
+        Position      [15, 30]
+        Direction     down
+      }
+      Terminal {
+        Type          Port
+        Position      [15, -35]
+        Direction     up
+      }
+      Schematic {
+        Location      [400, 201; 735, 480]
+        ZoomFactor    2.23583
+        SliderPosition [234, 115]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Inductor
+          Name          "L1"
+          Show          off
+          Position      [190, 110]
+          Direction     left
+          Flipped       off
+          LabelPosition north
+          Parameter {
+            Variable      "L"
+            Value         "L"
+            Show          off
+          }
+          Parameter {
+            Variable      "i_init"
+            Value         "iLinit"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant"
+          Show          off
+          Position      [65, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "6"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant1"
+          Show          off
+          Position      [90, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET1"
+          Show          off
+          Position      [145, 70]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET2"
+          Show          off
+          Position      [145, 150]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Resistor
+          Name          "Ind. DCR"
+          Show          on
+          Position      [235, 110]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "R"
+            Value         "1.2e-3"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "1"
+          Show          on
+          Position      [235, 60]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "2"
+          Show          on
+          Position      [235, 80]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "3"
+          Show          on
+          Position      [275, 110]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "5"
+          Show          on
+          Position      [150, 230]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "6"
+          Show          on
+          Position      [90, 240]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "10"
+          Show          on
+          Position      [150, 30]
+          Direction     up
+          Flipped       on
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "6"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant"
+          SrcTerminal   2
+          Points        [65, 75]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant1"
+          SrcTerminal   2
+          Points        [90, 155]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "L1"
+          SrcTerminal   2
+          DstComponent  "Ind. DCR"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Ind. DCR"
+          SrcTerminal   1
+          Points        [255, 110]
+          DstComponent  "3"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "5"
+          SrcTerminal   1
+          Points        [150, 210; 150, 170]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "10"
+          SrcTerminal   1
+          Points        [150, 50]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "6"
+          SrcTerminal   1
+          Points        [90, 220]
+          Branch {
+            DstComponent  "Compare to\nConstant1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Compare to\nConstant"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "EPC GaN FET2"
+          SrcTerminal   4
+          Points        [170, 140; 170, 60]
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   4
+          }
+          Branch {
+            DstComponent  "1"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "EPC GaN FET1"
+          SrcTerminal   1
+          Points        [150, 110]
+          Branch {
+            DstComponent  "L1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   3
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "EPC GaN FET1"
+          SrcTerminal   5
+          Points        [180, 80]
+          Branch {
+            DstComponent  "2"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [180, 160]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   5
+          }
+        }
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "P3 (144)"
+      Show          on
+      Position      [175, 375]
+      Direction     up
+      Flipped       off
+      LabelPosition none
+      Frame         [-45, -30; 45, 30]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      Terminal {
+        Type          HeatPort
+        Position      [50, -20]
+        Direction     right
+      }
+      Terminal {
+        Type          HeatPort
+        Position      [50, -10]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [50, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [25, 35]
+        Direction     down
+      }
+      Terminal {
+        Type          Input
+        Position      [15, 30]
+        Direction     down
+      }
+      Terminal {
+        Type          Port
+        Position      [15, -35]
+        Direction     up
+      }
+      Schematic {
+        Location      [400, 201; 735, 480]
+        ZoomFactor    3.29097
+        SliderPosition [394, 171]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Inductor
+          Name          "L1"
+          Show          off
+          Position      [190, 110]
+          Direction     left
+          Flipped       off
+          LabelPosition north
+          Parameter {
+            Variable      "L"
+            Value         "L"
+            Show          off
+          }
+          Parameter {
+            Variable      "i_init"
+            Value         "iLinit"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant"
+          Show          off
+          Position      [65, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "6"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant1"
+          Show          off
+          Position      [90, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET1"
+          Show          off
+          Position      [145, 70]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET2"
+          Show          off
+          Position      [145, 150]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Resistor
+          Name          "Ind. DCR"
+          Show          on
+          Position      [235, 110]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "R"
+            Value         "1.2e-3"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "1"
+          Show          on
+          Position      [235, 60]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "2"
+          Show          on
+          Position      [235, 80]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "3"
+          Show          on
+          Position      [275, 110]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "5"
+          Show          on
+          Position      [150, 230]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "6"
+          Show          on
+          Position      [90, 240]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "10"
+          Show          on
+          Position      [150, 30]
+          Direction     up
+          Flipped       on
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "6"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant"
+          SrcTerminal   2
+          Points        [65, 75]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant1"
+          SrcTerminal   2
+          Points        [90, 155]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "L1"
+          SrcTerminal   2
+          DstComponent  "Ind. DCR"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Ind. DCR"
+          SrcTerminal   1
+          Points        [255, 110]
+          DstComponent  "3"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "5"
+          SrcTerminal   1
+          Points        [150, 210; 150, 170]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "10"
+          SrcTerminal   1
+          Points        [150, 50]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "6"
+          SrcTerminal   1
+          Points        [90, 220]
+          Branch {
+            DstComponent  "Compare to\nConstant1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Compare to\nConstant"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "L1"
+          SrcTerminal   1
+          Points        [150, 110]
+          Branch {
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   3
+          }
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "2"
+          SrcTerminal   1
+          Points        [180, 80]
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   5
+          }
+          Branch {
+            Points        [180, 160]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   5
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "EPC GaN FET1"
+          SrcTerminal   4
+          Points        [170, 60]
+          Branch {
+            DstComponent  "1"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [170, 140]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   4
+          }
+        }
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "P4 (216)"
+      Show          on
+      Position      [175, 480]
+      Direction     up
+      Flipped       off
+      LabelPosition none
+      Frame         [-45, -30; 45, 30]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      Terminal {
+        Type          HeatPort
+        Position      [50, -20]
+        Direction     right
+      }
+      Terminal {
+        Type          HeatPort
+        Position      [50, -10]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [50, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [25, 35]
+        Direction     down
+      }
+      Terminal {
+        Type          Input
+        Position      [15, 30]
+        Direction     down
+      }
+      Terminal {
+        Type          Port
+        Position      [15, -35]
+        Direction     up
+      }
+      Schematic {
+        Location      [400, 201; 735, 480]
+        ZoomFactor    1.1265
+        SliderPosition [12, 15]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Inductor
+          Name          "L1"
+          Show          off
+          Position      [190, 110]
+          Direction     left
+          Flipped       off
+          LabelPosition north
+          Parameter {
+            Variable      "L"
+            Value         "L"
+            Show          off
+          }
+          Parameter {
+            Variable      "i_init"
+            Value         "iLinit"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant"
+          Show          off
+          Position      [65, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "6"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant1"
+          Show          off
+          Position      [90, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET1"
+          Show          off
+          Position      [145, 70]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET2"
+          Show          off
+          Position      [145, 150]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Resistor
+          Name          "Ind. DCR"
+          Show          on
+          Position      [235, 110]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "R"
+            Value         "1.2e-3"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "1"
+          Show          on
+          Position      [235, 60]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "2"
+          Show          on
+          Position      [235, 80]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "3"
+          Show          on
+          Position      [275, 110]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "5"
+          Show          on
+          Position      [150, 230]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "6"
+          Show          on
+          Position      [90, 240]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "10"
+          Show          on
+          Position      [150, 30]
+          Direction     up
+          Flipped       on
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "6"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant"
+          SrcTerminal   2
+          Points        [65, 75]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant1"
+          SrcTerminal   2
+          Points        [90, 155]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "L1"
+          SrcTerminal   2
+          DstComponent  "Ind. DCR"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Ind. DCR"
+          SrcTerminal   1
+          Points        [255, 110]
+          DstComponent  "3"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "5"
+          SrcTerminal   1
+          Points        [150, 210; 150, 170]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "10"
+          SrcTerminal   1
+          Points        [150, 50]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "6"
+          SrcTerminal   1
+          Points        [90, 220]
+          Branch {
+            DstComponent  "Compare to\nConstant1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Compare to\nConstant"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "2"
+          SrcTerminal   1
+          Points        [180, 80]
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   5
+          }
+          Branch {
+            Points        [180, 160]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   5
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "EPC GaN FET1"
+          SrcTerminal   4
+          Points        [170, 60]
+          Branch {
+            DstComponent  "1"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [170, 140]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   4
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "EPC GaN FET2"
+          SrcTerminal   3
+          Points        [150, 110]
+          Branch {
+            DstComponent  "L1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   1
+          }
+        }
+      }
+    }
+    Component {
+      Type          Subsystem
+      Name          "P5 (288)"
+      Show          on
+      Position      [175, 585]
+      Direction     up
+      Flipped       off
+      LabelPosition none
+      Frame         [-45, -30; 45, 30]
+      SampleTime    "-1"
+      CodeGenDiscretizationMethod "2"
+      CodeGenTarget "Generic"
+      MaskDisplayLang "2"
+      MaskIconFrame on
+      MaskIconOpaque off
+      MaskIconRotates on
+      Terminal {
+        Type          HeatPort
+        Position      [50, -20]
+        Direction     right
+      }
+      Terminal {
+        Type          HeatPort
+        Position      [50, -10]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [50, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Port
+        Position      [25, 35]
+        Direction     down
+      }
+      Terminal {
+        Type          Input
+        Position      [15, 30]
+        Direction     down
+      }
+      Terminal {
+        Type          Port
+        Position      [15, -35]
+        Direction     up
+      }
+      Schematic {
+        Location      [400, 201; 735, 480]
+        ZoomFactor    1.1265
+        SliderPosition [12, 15]
+        ShowBrowser   off
+        BrowserWidth  100
+        Component {
+          Type          Inductor
+          Name          "L1"
+          Show          off
+          Position      [190, 110]
+          Direction     left
+          Flipped       off
+          LabelPosition north
+          Parameter {
+            Variable      "L"
+            Value         "L"
+            Show          off
+          }
+          Parameter {
+            Variable      "i_init"
+            Value         "iLinit"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant"
+          Show          off
+          Position      [65, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "6"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          ConstantRelationalOperator
+          Name          "Compare to\nConstant1"
+          Show          off
+          Position      [90, 185]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-10, -20; 10, 20]
+          Parameter {
+            Variable      "Operator"
+            Value         "3"
+            Show          off
+          }
+          Parameter {
+            Variable      "Threshold"
+            Value         "0"
+            Show          off
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET1"
+          Show          off
+          Position      [145, 70]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Reference
+          SrcComponent  "EPCComponent/EPC GaN FET1"
+          Name          "EPC GaN FET2"
+          Show          off
+          Position      [145, 150]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Frame         [-15, -15; 15, 15]
+          Parameter {
+            Variable      "device"
+            Value         "file:EPC/EPC2067"
+            Show          off
+            CustomVariables "struct('RgON', [], 'RgOFF', [], 'Ron', [])"
+          }
+          Parameter {
+            Variable      "num_par"
+            Value         "1"
+            Show          off
+          }
+          Parameter {
+            Variable      "T_init"
+            Value         "25"
+            Show          off
+          }
+          Terminal {
+            Type          Port
+            Position      [5, 20]
+            Direction     down
+          }
+          Terminal {
+            Type          Input
+            Position      [-15, 5]
+            Direction     left
+          }
+          Terminal {
+            Type          Port
+            Position      [5, -20]
+            Direction     up
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, -10]
+            Direction     right
+          }
+          Terminal {
+            Type          HeatPort
+            Position      [20, 10]
+            Direction     right
+          }
+        }
+        Component {
+          Type          Resistor
+          Name          "Ind. DCR"
+          Show          on
+          Position      [235, 110]
+          Direction     right
+          Flipped       off
+          LabelPosition south
+          Parameter {
+            Variable      "R"
+            Value         "1.2e-3"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "1"
+          Show          on
+          Position      [235, 60]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "1"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          HeatPort
+          Name          "2"
+          Show          on
+          Position      [235, 80]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "2"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "3"
+          Show          on
+          Position      [275, 110]
+          Direction     right
+          Flipped       on
+          LabelPosition south
+          Parameter {
+            Variable      "Index"
+            Value         "3"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "5"
+          Show          on
+          Position      [150, 230]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "4"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Input
+          Name          "6"
+          Show          on
+          Position      [90, 240]
+          Direction     up
+          Flipped       off
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "5"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Component {
+          Type          Port
+          Name          "10"
+          Show          on
+          Position      [150, 30]
+          Direction     up
+          Flipped       on
+          LabelPosition east
+          Parameter {
+            Variable      "Index"
+            Value         "6"
+            Show          on
+          }
+          Parameter {
+            Variable      "Width"
+            Value         "-1"
+            Show          off
+          }
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant"
+          SrcTerminal   2
+          Points        [65, 75]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "Compare to\nConstant1"
+          SrcTerminal   2
+          Points        [90, 155]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "L1"
+          SrcTerminal   2
+          DstComponent  "Ind. DCR"
+          DstTerminal   2
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "Ind. DCR"
+          SrcTerminal   1
+          Points        [255, 110]
+          DstComponent  "3"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "5"
+          SrcTerminal   1
+          Points        [150, 210; 150, 170]
+          DstComponent  "EPC GaN FET2"
+          DstTerminal   1
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "10"
+          SrcTerminal   1
+          Points        [150, 50]
+          DstComponent  "EPC GaN FET1"
+          DstTerminal   3
+        }
+        Connection {
+          Type          Signal
+          SrcComponent  "6"
+          SrcTerminal   1
+          Points        [90, 220]
+          Branch {
+            DstComponent  "Compare to\nConstant1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "Compare to\nConstant"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          Wire
+          SrcComponent  "EPC GaN FET2"
+          SrcTerminal   3
+          Points        [150, 110]
+          Branch {
+            DstComponent  "L1"
+            DstTerminal   1
+          }
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   1
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "2"
+          SrcTerminal   1
+          Points        [180, 80]
+          Branch {
+            DstComponent  "EPC GaN FET1"
+            DstTerminal   5
+          }
+          Branch {
+            Points        [180, 160]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   5
+          }
+        }
+        Connection {
+          Type          HeatPipe
+          SrcComponent  "EPC GaN FET1"
+          SrcTerminal   4
+          Points        [170, 60]
+          Branch {
+            DstComponent  "1"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [170, 140]
+            DstComponent  "EPC GaN FET2"
+            DstTerminal   4
+          }
+        }
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Symmetrical PWM"
+      Name          "Symmetrical PWM1"
+      Show          on
+      Position      [70, 970]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "sampling"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "fc"
+        Value         "fsw"
+        Show          off
+      }
+      Parameter {
+        Variable      "carrier_phaseshift"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "carrier_limits"
+        Value         "[0 1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "output_values"
+        Value         "[-1 1]"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 0]
+        Direction     left
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Blanking Time"
+      Name          "Dead Time1"
+      Show          on
+      Position      [70, 910]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "tb"
+        Value         "dt*1e-9"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 0]
+        Direction     left
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Symmetrical PWM"
+      Name          "Symmetrical PWM2"
+      Show          on
+      Position      [130, 810]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "sampling"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "fc"
+        Value         "fsw"
+        Show          off
+      }
+      Parameter {
+        Variable      "carrier_phaseshift"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "carrier_limits"
+        Value         "[0 1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "output_values"
+        Value         "[-1 1]"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 0]
+        Direction     left
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Blanking Time"
+      Name          "Dead Time2"
+      Show          on
+      Position      [130, 750]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "tb"
+        Value         "dt*1e-9"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 0]
+        Direction     left
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Symmetrical PWM"
+      Name          "Symmetrical PWM3"
+      Show          on
+      Position      [170, 970]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "sampling"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "fc"
+        Value         "fsw"
+        Show          off
+      }
+      Parameter {
+        Variable      "carrier_phaseshift"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "carrier_limits"
+        Value         "[0 1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "output_values"
+        Value         "[-1 1]"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 0]
+        Direction     left
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Blanking Time"
+      Name          "Dead Time3"
+      Show          on
+      Position      [170, 910]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "tb"
+        Value         "dt*1e-9"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 0]
+        Direction     left
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Symmetrical PWM"
+      Name          "Symmetrical PWM4"
+      Show          on
+      Position      [225, 810]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "sampling"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "fc"
+        Value         "fsw"
+        Show          off
+      }
+      Parameter {
+        Variable      "carrier_phaseshift"
+        Value         "0"
+        Show          off
+      }
+      Parameter {
+        Variable      "carrier_limits"
+        Value         "[0 1]"
+        Show          off
+      }
+      Parameter {
+        Variable      "output_values"
+        Value         "[-1 1]"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 0]
+        Direction     left
+      }
+    }
+    Component {
+      Type          Reference
+      SrcComponent  "Components/Control/Modulators/Blanking Time"
+      Name          "Dead Time4"
+      Show          on
+      Position      [225, 750]
+      Direction     left
+      Flipped       off
+      LabelPosition east
+      Frame         [-20, -20; 20, 20]
+      Parameter {
+        Variable      "tb"
+        Value         "dt*1e-9"
+        Show          off
+      }
+      Terminal {
+        Type          Output
+        Position      [24, 0]
+        Direction     right
+      }
+      Terminal {
+        Type          Input
+        Position      [-20, 0]
+        Direction     left
       }
     }
     Connection {
       Type          Wire
       SrcComponent  "Cout"
       SrcTerminal   2
-      Points        [350, 285]
+      Points        [350, 670]
       Branch {
-        Points        [385, 285]
+        Points        [385, 670]
         Branch {
           DstComponent  "Fixed\nLoad"
           DstTerminal   2
         }
         Branch {
-          Points        [440, 285]
+          Points        [440, 670]
           Branch {
-            Points        [520, 285]
+            Points        [520, 670]
             DstComponent  "Vm1"
             DstTerminal   2
           }
@@ -1834,15 +4194,48 @@ Plecs {
         }
       }
       Branch {
-        Points        [190, 285]
+        Points        [245, 670]
         Branch {
-          Points        [60, 285]
+          Points        [60, 670]
           DstComponent  "Vin"
           DstTerminal   2
         }
         Branch {
-          DstComponent  "EPC GaN FET2"
-          DstTerminal   1
+          Points        [245, 630]
+          Branch {
+            Points        [245, 520]
+            Branch {
+              Points        [245, 420]
+              Branch {
+                Points        [245, 310]
+                Branch {
+                  Points        [245, 200]
+                  DstComponent  "P1(0)"
+                  DstTerminal   4
+                }
+                Branch {
+                  Points        [200, 310]
+                  DstComponent  "P2 (72)"
+                  DstTerminal   4
+                }
+              }
+              Branch {
+                Points        [200, 420]
+                DstComponent  "P3 (144)"
+                DstTerminal   4
+              }
+            }
+            Branch {
+              Points        [200, 520]
+              DstComponent  "P4 (216)"
+              DstTerminal   4
+            }
+          }
+          Branch {
+            Points        [200, 630]
+            DstComponent  "P5 (288)"
+            DstTerminal   4
+          }
         }
       }
     }
@@ -1875,41 +4268,12 @@ Plecs {
       }
     }
     Connection {
-      Type          Wire
-      SrcComponent  "L1"
-      SrcTerminal   1
-      Points        [190, 165]
-      Branch {
-        DstComponent  "EPC GaN FET1"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "EPC GaN FET2"
-        DstTerminal   3
-      }
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "Vin"
-      SrcTerminal   1
-      Points        [60, 80; 190, 80]
-      DstComponent  "EPC GaN FET1"
-      DstTerminal   3
-    }
-    Connection {
       Type          Signal
       SrcComponent  "Am1"
       SrcTerminal   3
       Points        [315, 145; 540, 145; 540, 190]
       DstComponent  "Output"
       DstTerminal   1
-    }
-    Connection {
-      Type          Signal
-      SrcComponent  "D*"
-      SrcTerminal   1
-      DstComponent  "Symmetrical PWM"
-      DstTerminal   2
     }
     Connection {
       Type          Signal
@@ -1951,13 +4315,13 @@ Plecs {
       Type          Signal
       SrcComponent  "Sum3"
       SrcTerminal   1
-      Points        [315, 530]
+      Points        [730, 985]
       Branch {
         DstComponent  "Total\nLosses (W)"
         DstTerminal   1
       }
       Branch {
-        Points        [315, 610]
+        Points        [730, 1065]
         DstComponent  "Mux3"
         DstTerminal   2
       }
@@ -2006,20 +4370,6 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "Dead Time"
-      SrcTerminal   1
-      Points        [105, 275]
-      Branch {
-        DstComponent  "Compare to\nConstant"
-        DstTerminal   1
-      }
-      Branch {
-        DstComponent  "Compare to\nConstant1"
-        DstTerminal   1
-      }
-    }
-    Connection {
-      Type          Signal
       SrcComponent  "Symmetrical PWM"
       SrcTerminal   1
       DstComponent  "Dead Time"
@@ -2027,25 +4377,9 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "Compare to\nConstant"
-      SrcTerminal   2
-      Points        [105, 130]
-      DstComponent  "EPC GaN FET1"
-      DstTerminal   2
-    }
-    Connection {
-      Type          Signal
-      SrcComponent  "Compare to\nConstant1"
-      SrcTerminal   2
-      Points        [130, 210]
-      DstComponent  "EPC GaN FET2"
-      DstTerminal   2
-    }
-    Connection {
-      Type          Signal
       SrcComponent  "CDemux3"
       SrcTerminal   2
-      Points        [125, 485; 125, 470]
+      Points        [540, 940; 540, 925]
       DstComponent  "Periodic Average 1"
       DstTerminal   2
     }
@@ -2053,7 +4387,7 @@ Plecs {
       Type          Signal
       SrcComponent  "CDemux3"
       SrcTerminal   3
-      Points        [125, 495; 125, 510]
+      Points        [540, 950; 540, 965]
       DstComponent  "Periodic Impulse Average 1"
       DstTerminal   2
     }
@@ -2061,7 +4395,7 @@ Plecs {
       Type          Signal
       SrcComponent  "CDemux4"
       SrcTerminal   2
-      Points        [125, 560; 125, 545]
+      Points        [540, 1015; 540, 1000]
       DstComponent  "Periodic Average 2"
       DstTerminal   2
     }
@@ -2069,7 +4403,7 @@ Plecs {
       Type          Signal
       SrcComponent  "CDemux4"
       SrcTerminal   3
-      Points        [125, 570; 125, 585]
+      Points        [540, 1025; 540, 1040]
       DstComponent  "Periodic Impulse Average 2"
       DstTerminal   2
     }
@@ -2084,7 +4418,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Periodic Average 1"
       SrcTerminal   1
-      Points        [185, 470; 185, 485]
+      Points        [600, 925; 600, 940]
       DstComponent  "Sum2"
       DstTerminal   2
     }
@@ -2092,7 +4426,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Periodic Impulse Average 1"
       SrcTerminal   1
-      Points        [185, 510; 185, 495]
+      Points        [600, 965; 600, 950]
       DstComponent  "Sum2"
       DstTerminal   3
     }
@@ -2100,7 +4434,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Periodic Average 2"
       SrcTerminal   1
-      Points        [185, 545; 185, 560]
+      Points        [600, 1000; 600, 1015]
       DstComponent  "Sum4"
       DstTerminal   2
     }
@@ -2108,7 +4442,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Periodic Impulse Average 2"
       SrcTerminal   1
-      Points        [185, 585; 185, 570]
+      Points        [600, 1040; 600, 1025]
       DstComponent  "Sum4"
       DstTerminal   3
     }
@@ -2116,13 +4450,13 @@ Plecs {
       Type          Signal
       SrcComponent  "Saturation"
       SrcTerminal   2
-      Points        [410, 615]
+      Points        [825, 1070]
       Branch {
         DstComponent  "1-Psw/Pin"
         DstTerminal   1
       }
       Branch {
-        Points        [410, 580]
+        Points        [825, 1035]
         DstComponent  "Demux2"
         DstTerminal   1
       }
@@ -2131,7 +4465,7 @@ Plecs {
       Type          Signal
       SrcComponent  "1-Psw/Pin"
       SrcTerminal   2
-      Points        [485, 615; 485, 595]
+      Points        [900, 1070; 900, 1050]
       DstComponent  "Mux"
       DstTerminal   3
     }
@@ -2302,7 +4636,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Demux5"
       SrcTerminal   2
-      Points        [255, 390; 305, 390]
+      Points        [670, 845; 720, 845]
       DstComponent  "Mux1"
       DstTerminal   2
     }
@@ -2324,7 +4658,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Demux6"
       SrcTerminal   2
-      Points        [510, 390; 560, 390]
+      Points        [925, 845; 975, 845]
       DstComponent  "Mux4"
       DstTerminal   2
     }
@@ -2332,7 +4666,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Sum2"
       SrcTerminal   1
-      Points        [245, 490; 245, 525]
+      Points        [660, 945; 660, 980]
       DstComponent  "Sum3"
       DstTerminal   2
     }
@@ -2340,53 +4674,9 @@ Plecs {
       Type          Signal
       SrcComponent  "Sum4"
       SrcTerminal   1
-      Points        [245, 565; 245, 535]
+      Points        [660, 1020; 660, 990]
       DstComponent  "Sum3"
       DstTerminal   3
-    }
-    Connection {
-      Type          HeatPipe
-      SrcComponent  "EPC GaN FET1"
-      SrcTerminal   4
-      Points        [210, 115]
-      Branch {
-        Points        [210, 90; 320, 90]
-        Branch {
-          DstComponent  "Wm"
-          DstTerminal   1
-        }
-        Branch {
-          Points        [320, 135; 220, 135]
-          Branch {
-            Points        [220, 215]
-            DstComponent  "EPC GaN FET2"
-            DstTerminal   5
-          }
-          Branch {
-            DstComponent  "EPC GaN FET1"
-            DstTerminal   5
-          }
-        }
-      }
-      Branch {
-        Points        [210, 195]
-        DstComponent  "EPC GaN FET2"
-        DstTerminal   4
-      }
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "Ind. DCR"
-      SrcTerminal   1
-      DstComponent  "Am1"
-      DstTerminal   1
-    }
-    Connection {
-      Type          Wire
-      SrcComponent  "L1"
-      SrcTerminal   2
-      DstComponent  "Ind. DCR"
-      DstTerminal   2
     }
     Connection {
       Type          Wire
@@ -2395,6 +4685,257 @@ Plecs {
       DstComponent  "Cout"
       DstTerminal   1
     }
+    Connection {
+      Type          HeatPipe
+      SrcComponent  "Wm"
+      SrcTerminal   1
+      Points        [320, 90]
+      Branch {
+        Points        [225, 90; 225, 145]
+        Branch {
+          DstComponent  "P1(0)"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [225, 245]
+          Branch {
+            DstComponent  "P2 (72)"
+            DstTerminal   1
+          }
+          Branch {
+            Points        [225, 355]
+            Branch {
+              DstComponent  "P3 (144)"
+              DstTerminal   1
+            }
+            Branch {
+              Points        [225, 460]
+              Branch {
+                DstComponent  "P4 (216)"
+                DstTerminal   1
+              }
+              Branch {
+                DstComponent  "P5 (288)"
+                DstTerminal   1
+              }
+            }
+          }
+        }
+      }
+      Branch {
+        Points        [320, 110; 250, 110; 250, 155; 230, 155]
+        Branch {
+          DstComponent  "P1(0)"
+          DstTerminal   2
+        }
+        Branch {
+          Points        [230, 255]
+          Branch {
+            DstComponent  "P2 (72)"
+            DstTerminal   2
+          }
+          Branch {
+            Points        [230, 365]
+            Branch {
+              DstComponent  "P3 (144)"
+              DstTerminal   2
+            }
+            Branch {
+              Points        [230, 470]
+              Branch {
+                DstComponent  "P4 (216)"
+                DstTerminal   2
+              }
+              Branch {
+                Points        [230, 575]
+                DstComponent  "P5 (288)"
+                DstTerminal   2
+              }
+            }
+          }
+        }
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "P1(0)"
+      SrcTerminal   6
+      Points        [190, 90; 60, 90; 60, 225]
+      Branch {
+        Points        [60, 330]
+        Branch {
+          Points        [60, 435]
+          Branch {
+            Points        [60, 535]
+            Branch {
+              DstComponent  "Vin"
+              DstTerminal   1
+            }
+            Branch {
+              Points        [190, 535]
+              DstComponent  "P5 (288)"
+              DstTerminal   6
+            }
+          }
+          Branch {
+            Points        [190, 435]
+            DstComponent  "P4 (216)"
+            DstTerminal   6
+          }
+        }
+        Branch {
+          Points        [190, 330]
+          DstComponent  "P3 (144)"
+          DstTerminal   6
+        }
+      }
+      Branch {
+        Points        [190, 225]
+        DstComponent  "P2 (72)"
+        DstTerminal   6
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "P1(0)"
+      SrcTerminal   3
+      Points        [265, 165]
+      Branch {
+        DstComponent  "Am1"
+        DstTerminal   1
+      }
+      Branch {
+        Points        [265, 265]
+        Branch {
+          DstComponent  "P2 (72)"
+          DstTerminal   3
+        }
+        Branch {
+          Points        [265, 375]
+          Branch {
+            DstComponent  "P3 (144)"
+            DstTerminal   3
+          }
+          Branch {
+            Points        [265, 480]
+            Branch {
+              DstComponent  "P4 (216)"
+              DstTerminal   3
+            }
+            Branch {
+              Points        [265, 585]
+              DstComponent  "P5 (288)"
+              DstTerminal   3
+            }
+          }
+        }
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Dead Time"
+      SrcTerminal   1
+      Points        [40, 210]
+      DstComponent  "P1(0)"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Symmetrical PWM1"
+      SrcTerminal   1
+      DstComponent  "Dead Time1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Symmetrical PWM2"
+      SrcTerminal   1
+      DstComponent  "Dead Time2"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Symmetrical PWM3"
+      SrcTerminal   1
+      DstComponent  "Dead Time3"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Symmetrical PWM4"
+      SrcTerminal   1
+      DstComponent  "Dead Time4"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Dead Time4"
+      SrcTerminal   1
+      Points        [225, 680; 190, 680]
+      DstComponent  "P5 (288)"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Dead Time3"
+      SrcTerminal   1
+      Points        [170, 525]
+      DstComponent  "P4 (216)"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Dead Time2"
+      SrcTerminal   1
+      Points        [130, 425; 190, 425]
+      DstComponent  "P3 (144)"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Dead Time1"
+      SrcTerminal   1
+      Points        [70, 310]
+      DstComponent  "P2 (72)"
+      DstTerminal   5
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "D*"
+      SrcTerminal   1
+      Points        [40, 1010]
+      Branch {
+        Points        [40, 865]
+        Branch {
+          DstComponent  "Symmetrical PWM"
+          DstTerminal   2
+        }
+        Branch {
+          Points        [130, 865]
+          Branch {
+            DstComponent  "Symmetrical PWM2"
+            DstTerminal   2
+          }
+          Branch {
+            Points        [225, 865]
+            DstComponent  "Symmetrical PWM4"
+            DstTerminal   2
+          }
+        }
+      }
+      Branch {
+        Points        [70, 1010]
+        Branch {
+          Points        [170, 1010]
+          DstComponent  "Symmetrical PWM3"
+          DstTerminal   2
+        }
+        Branch {
+          DstComponent  "Symmetrical PWM1"
+          DstTerminal   2
+        }
+      }
+    }
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Synchronous buck conver"
 "ter</p>\n<p align=\"center\">test model for EPC GaN FETs</p></body></html>"
@@ -2402,36 +4943,36 @@ Plecs {
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
-      Position      [420, 440]
+      Position      [835, 895]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
-      Position      [420, 460]
+      Position      [835, 915]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
 "l>"
-      Position      [425, 480]
+      Position      [840, 935]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
 ">"
-      Position      [420, 360]
+      Position      [835, 815]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">These measurements are "
 "embedded</p>\n<p align=\"center\">in the FET subsystems:</p></body></html>"
-      Position      [315, 315]
+      Position      [730, 770]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Efficiency (%)</p></bod"
 "y></html>"
-      Position      [635, 600]
+      Position      [1050, 1055]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Input Power (W)</p></bo"
 "dy></html>"
-      Position      [640, 580]
+      Position      [1055, 1035]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Model initialization co"
@@ -2442,7 +4983,7 @@ Plecs {
       Position      [450, 40]
     } 
     ArrowAnnotation {
-      Position  [295, 345]
+      Position  [710, 800]
       Width     60
       Height    20
       LineStyle 0
@@ -2455,46 +4996,46 @@ Plecs {
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
 ">"
-      Position      [425, 420]
+      Position      [840, 875]
     } 
     Annotation {
       Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
-      Position      [435, 380]
+      Position      [850, 835]
     } 
     Annotation {
       Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
-      Position      [425, 400]
+      Position      [840, 855]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
-      Position      [675, 440]
+      Position      [1090, 895]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
-      Position      [675, 460]
+      Position      [1090, 915]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
 "l>"
-      Position      [680, 480]
+      Position      [1095, 935]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
 ">"
-      Position      [675, 360]
+      Position      [1090, 815]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
 ">"
-      Position      [680, 420]
+      Position      [1095, 875]
     } 
     Annotation {
       Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
-      Position      [690, 380]
+      Position      [1105, 835]
     } 
     Annotation {
       Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
-      Position      [680, 400]
+      Position      [1095, 855]
     } 
   }
   Analysis {

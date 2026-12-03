@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.13)  3 DEC 2026 12:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.13)  3 DEC 2026 13:45
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -875,7 +875,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
  [1{/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map}
 
-]
+] [2]
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 106.
  (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -884,34 +884,34 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<figures//plecs_about.png, id=153, 332.24126pt x 306.14375pt>
+<figures//plecs_about.png, id=172, 332.24126pt x 306.14375pt>
 File: figures//plecs_about.png Graphic file (type png)
 <use figures//plecs_about.png>
 Package pdftex.def Info: figures//plecs_about.png  used on input line 114.
 (pdftex.def)             Requested size: 211.38832pt x 194.78683pt.
- [2]
+ [3]
 Overfull \hbox (0.86612pt too wide) in paragraph at lines 125--127
 []\T1/lmr/m/n/10.95 (-20) PLECS Pref-er-ences $\OMS/lmsy/m/n/10.95 !$ \T1/lmr/m/n/10.95 (-20) Ther-mal $\OMS/lmsy/m/n/10.95 !$ \T1/lmr/m/n/10.95 (-20) added \T1/lmtt/m/n/10.95 EPC-plecs-library \T1/lmr/m/n/10.95 (-20) (the folder con-tain-ing \T1/lmtt/m/n/10.95 info.xml\T1/lmr/m/n/10.95 (-20) )
  []
 
-<figures//epc_library_browser.png, id=167, 213.79875pt x 98.3675pt>
+<figures//epc_library_browser.png, id=186, 213.79875pt x 98.3675pt>
 File: figures//epc_library_browser.png Graphic file (type png)
 <use figures//epc_library_browser.png>
 Package pdftex.def Info: figures//epc_library_browser.png  used on input line 148.
 (pdftex.def)             Requested size: 197.29623pt x 90.77385pt.
-<figures//epc_fet_defaults.png, id=168, 311.1625pt x 222.8325pt>
+<figures//epc_fet_defaults.png, id=187, 311.1625pt x 222.8325pt>
 File: figures//epc_fet_defaults.png Graphic file (type png)
 <use figures//epc_fet_defaults.png>
 Package pdftex.def Info: figures//epc_fet_defaults.png  used on input line 152.
 (pdftex.def)             Requested size: 244.27461pt x 174.9341pt.
-[3 <./figures//plecs_about.png>] [4 <./figures//epc_library_browser.png> <./figures//epc_fet_defaults.png>]
-<figures//example_buck_original.png, id=191, 723.70375pt x 704.6325pt>
+[4 <./figures//plecs_about.png>] [5 <./figures//epc_library_browser.png> <./figures//epc_fet_defaults.png>]
+<figures//example_buck_original.png, id=210, 723.70375pt x 704.6325pt>
 File: figures//example_buck_original.png Graphic file (type png)
 <use figures//example_buck_original.png>
 Package pdftex.def Info: figures//example_buck_original.png  used on input line 203.
 (pdftex.def)             Requested size: 328.82707pt x 320.16747pt.
- [5 <./figures//example_buck_original.png>]
-<figures//thermal_wiring.png, id=198, 621.32124pt x 407.5225pt>
+ [6 <./figures//example_buck_original.png>]
+<figures//thermal_wiring.png, id=217, 621.32124pt x 407.5225pt>
 File: figures//thermal_wiring.png Graphic file (type png)
 <use figures//thermal_wiring.png>
 Package pdftex.def Info: figures//thermal_wiring.png  used on input line 230.
@@ -922,55 +922,61 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 232.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 232.
-<figures//sanity_switching_zoom.png, id=199, 653.44125pt x 824.07875pt>
+<figures//sanity_switching_zoom.png, id=218, 653.44125pt x 824.07875pt>
 File: figures//sanity_switching_zoom.png Graphic file (type png)
 <use figures//sanity_switching_zoom.png>
 Package pdftex.def Info: figures//sanity_switching_zoom.png  used on input line 239.
 (pdftex.def)             Requested size: 291.2458pt x 367.2986pt.
- [6 <./figures//thermal_wiring.png>]
-<figures//sanity_output.png, id=209, 460.72125pt x 560.0925pt>
+ [7 <./figures//thermal_wiring.png>]
+<figures//sanity_output.png, id=229, 460.72125pt x 560.0925pt>
 File: figures//sanity_output.png Graphic file (type png)
 <use figures//sanity_output.png>
 Package pdftex.def Info: figures//sanity_output.png  used on input line 246.
 (pdftex.def)             Requested size: 225.4804pt x 274.10587pt.
-<figures//sanity_losses.png, id=210, 487.8225pt x 273.02pt>
+<figures//sanity_losses.png, id=230, 487.8225pt x 273.02pt>
 File: figures//sanity_losses.png Graphic file (type png)
 <use figures//sanity_losses.png>
 Package pdftex.def Info: figures//sanity_losses.png  used on input line 250.
 (pdftex.def)             Requested size: 225.4804pt x 126.19478pt.
- [7 <./figures//sanity_switching_zoom.png>]
+ [8 <./figures//sanity_switching_zoom.png>]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 277.
  (/usr/local/texlive/2022/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [8 <./figures//sanity_output.png> <./figures//sanity_losses.png>] [9]
-<figures//topology_sketch.jpg, id=236, 2012.51875pt x 1150.2975pt>
+) [9 <./figures//sanity_output.png> <./figures//sanity_losses.png>] [10]
+<figures//topology_sketch.jpg, id=255, 2012.51875pt x 1150.2975pt>
 File: figures//topology_sketch.jpg Graphic file (type jpg)
 <use figures//topology_sketch.jpg>
 Package pdftex.def Info: figures//topology_sketch.jpg  used on input line 354.
 (pdftex.def)             Requested size: 375.80544pt x 214.7851pt.
- [10 <./figures//topology_sketch.jpg>]
-<figures//calib_runA_output.png, id=244, 458.71375pt x 559.08875pt>
+ [11 <./figures//topology_sketch.jpg>]
+<figures//calib_runA_output.png, id=263, 458.71375pt x 559.08875pt>
 File: figures//calib_runA_output.png Graphic file (type png)
 <use figures//calib_runA_output.png>
 Package pdftex.def Info: figures//calib_runA_output.png  used on input line 442.
 (pdftex.def)             Requested size: 258.36668pt x 314.9132pt.
- [11] [12 <./figures//calib_runA_output.png>] [13] (./documentation.aux)
+ [12] [13 <./figures//calib_runA_output.png>] [14]
+<figures//fivephase_output_openloop.png, id=282, 463.7325pt x 590.205pt>
+File: figures//fivephase_output_openloop.png Graphic file (type png)
+<use figures//fivephase_output_openloop.png>
+Package pdftex.def Info: figures//fivephase_output_openloop.png  used on input line 538.
+(pdftex.def)             Requested size: 258.36668pt x 328.83746pt.
+ [15 <./figures//fivephase_output_openloop.png>] [16] (./documentation.aux)
 Package rerunfilecheck Info: File `documentation.out' has not changed.
-(rerunfilecheck)             Checksum: D75917D217DC86A2C99B6DC866A977ED;2481.
+(rerunfilecheck)             Checksum: 564B330EF4B3272070622CF92AE1ED8B;2819.
  ) 
 Here is how much of TeX's memory you used:
- 35183 strings out of 478268
- 734847 string characters out of 5846347
+ 35212 strings out of 478268
+ 735448 string characters out of 5846347
  1036204 words of memory out of 5000000
- 52630 multiletter control sequences out of 15000+600000
- 551703 words of font info for 151 fonts, out of 8000000 for 9000
+ 52644 multiletter control sequences out of 15000+600000
+ 551974 words of font info for 154 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  90i,12n,99p,1073b,924s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}</usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on documentation.pdf (13 pages, 1226635 bytes).
+Output written on documentation.pdf (16 pages, 1391092 bytes).
 PDF statistics:
- 364 PDF objects out of 1000 (max. 8388607)
- 265 compressed objects within 3 object streams
- 58 named destinations out of 1000 (max. 500000)
- 48495 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 396 PDF objects out of 1000 (max. 8388607)
+ 292 compressed objects within 3 object streams
+ 66 named destinations out of 1000 (max. 500000)
+ 48524 words of extra memory for PDF output out of 51595 (max. 10000000)
 

@@ -501,4 +501,63 @@ device. A 2067 high side with a 2066 low side would save only $\approx$ 0.1\,W a
 and mixed pairs were not simulated.
 \end{keybox}
 
+
+% =====================================================================
+\section{Five-Phase Model}
+
+\subsection{Construction}
+The full converter (\texttt{plecs/final5phase.plecs}) was built from the calibration model.
+
+\begin{itemize}
+  \item \textbf{Phases:} the half-bridge (two EPC2067), inductor (108\,nH) and DCR (1.2\,m$\Omega$) were
+        grouped into a subsystem and copied five times (P1--P5). All phases share the 12\,V rail, ground,
+        output node and the 25\,$^\circ$C thermal source.
+  \item \textbf{Interleaving:} one Symmetrical PWM and Dead Time block (dead time 0) drive P1 directly;
+        P2--P5 receive the same gate signal through Transport Delays of $k/(5 f_s)$, i.e.\ 333\,ns steps
+        (72$^\circ$) at 600\,kHz.
+  \item \textbf{Output bank:} modeled as one capacitor of 90\,$\mu$F with 0.8\,m$\Omega$ ESR, equivalent to
+        five balanced C2 parts in parallel.
+  \item \textbf{Initialization:} $P_\mathrm{out}$ = 100\,W, each inductor starts at 20\,A
+        (\texttt{iLinit = Vout/Rload/5}), output starts at 1\,V.
+\end{itemize}
+
+\begin{notebox}[Build issues fixed]
+\begin{itemize}[leftmargin=*]
+  \item The copied model still had EPC2066 selected from calibration Run B; all ten FETs were changed to EPC2067.
+  \item Creating the subsystems broke three connections in each phase (switch node, and the low-side FET's
+        two thermal ports). PLECS reported "unconnected terminals overlapped by other elements"; all were rewired.
+\end{itemize}
+\end{notebox}
+
+\subsection{Results}
+% Fill in: output voltage, ripple, inductor currents, duty tuning at each load.
+
+\subsubsection*{Open-loop check ($D$ = 1/12)}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\linewidth]{fivephase_output_openloop.png}
+  \caption{Five-phase model, open loop: total inductor current and output voltage.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+  \toprule
+  Quantity & PLECS & Calculator \\
+  \midrule
+  Total inductor current & 90.6 -- 99.8\,A & -- \\
+  Output ripple frequency & 3\,MHz ($5 \times f_s$) & 3\,MHz \\
+  $V_\mathrm{out}$ average & $\approx$ 0.952\,V & -- \\
+  $V_\mathrm{out}$ ripple & $\approx$ 7.2\,mV p-p & 7.4\,mV p-p \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keybox}[Interleaving works]
+The output ripple runs at 3\,MHz, five times the switching frequency, and the summed inductor ripple is
+only $\approx$ 9\,A p-p against $\approx$ 14\,A in each phase. Output ripple is $\approx$ 7.2\,mV p-p, under the
+10\,mV limit and within 0.2\,mV of the calculator. $V_\mathrm{out}$ is 48\,mV low because the duty cycle is
+still the ideal $V_\mathrm{out}/V_\mathrm{in}$; it must rise to $\approx$ 0.0876.
+\end{keybox}
+
 \end{document}

@@ -1285,6 +1285,11 @@ INPUT ./figures//calib_runA_output.png
 INPUT figures//calib_runA_output.png
 INPUT ./figures//calib_runA_output.png
 INPUT ./figures//calib_runA_output.png
+INPUT ./figures//fivephase_output_openloop.png
+INPUT ./figures//fivephase_output_openloop.png
+INPUT figures//fivephase_output_openloop.png
+INPUT ./figures//fivephase_output_openloop.png
+INPUT ./figures//fivephase_output_openloop.png
 INPUT documentation.aux
 INPUT ./documentation.out
 INPUT ./documentation.out

@@ -1,6 +1,6 @@
 # Fdb version 3
-["pdflatex"] 1796329315 "/Users/wesleyhon/Documents/C115P/Final Project/documentation/documentation.tex" "documentation.pdf" "documentation" 1796329317
-  "/Users/wesleyhon/Documents/C115P/Final Project/documentation/documentation.tex" 1796329311 20611 ffd4029910129e716fd59f5f3158c65d ""
+["pdflatex"] 1796334351 "/Users/wesleyhon/Documents/C115P/Final Project/documentation/documentation.tex" "documentation.pdf" "documentation" 1796334353
+  "/Users/wesleyhon/Documents/C115P/Final Project/documentation/documentation.tex" 1796334348 23302 d479101992568157c0d56c4182d2a024 ""
   "/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -247,14 +247,15 @@
   "/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1647878959 4410336 7d30a02e9fa9a16d7d1f8d037ba69641 ""
   "/usr/local/texlive/2022/texmf-var/web2c/pdftex/pdflatex.fmt" 1663128935 2826441 79408cedd297a2f161bb716ced87a352 ""
   "/usr/local/texlive/2022/texmf.cnf" 1647878952 577 209b46be99c9075fd74d4c0369380e8c ""
-  "documentation.aux" 1796329316 6627 1b098d762c99fefbdcef4467c8550eb6 "pdflatex"
-  "documentation.out" 1796329316 2481 d75917d217dc86a2c99b6dc866a977ed "pdflatex"
-  "documentation.tex" 1796329311 20611 ffd4029910129e716fd59f5f3158c65d ""
-  "documentation.toc" 1796329316 1538 f257f7dd67bbfb6515fea9f9baf5cb04 "pdflatex"
+  "documentation.aux" 1796334353 7181 f80cf189a5788d500c5e56565229246c "pdflatex"
+  "documentation.out" 1796334353 2819 564b330ef4b3272070622cf92ae1ed8b "pdflatex"
+  "documentation.tex" 1796334348 23302 d479101992568157c0d56c4182d2a024 ""
+  "documentation.toc" 1796334353 1768 c81716f1270179153e03279923f26988 "pdflatex"
   "figures//calib_runA_output.png" 1796328628 183635 f93edda560469cccd6d9a6251b088abf ""
   "figures//epc_fet_defaults.png" 1796269064 50936 3a3b54d06036cb987bcda250b6e62ee3 ""
   "figures//epc_library_browser.png" 1796269063 31362 2e4e1d1676d0ab5037b115a35a8a0e12 ""
   "figures//example_buck_original.png" 1796269064 330725 59d74faf1f074194b7c2043b246a8b6a ""
+  "figures//fivephase_output_openloop.png" 1796334348 233405 ad32f12d6a1e707b0480caae5d71d4e4 ""
   "figures//plecs_about.png" 1796269063 84098 06d97842e970723bf7dd80e964bc57fc ""
   "figures//sanity_losses.png" 1796269065 96274 fd10e64a98e5c5acd2aff0f2700bec9a ""
   "figures//sanity_output.png" 1796269065 154555 28d1c034ed2fb72c8ae05cc0b514d45c ""
