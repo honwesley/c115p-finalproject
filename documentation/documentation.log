@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.13)  3 DEC 2026 13:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.13)  3 DEC 2026 16:17
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -960,23 +960,52 @@ File: figures//fivephase_output_openloop.png Graphic file (type png)
 <use figures//fivephase_output_openloop.png>
 Package pdftex.def Info: figures//fivephase_output_openloop.png  used on input line 538.
 (pdftex.def)             Requested size: 258.36668pt x 328.83746pt.
- [15 <./figures//fivephase_output_openloop.png>] [16] (./documentation.aux)
+ [15 <./figures//fivephase_output_openloop.png>]
+<figures//fivephase_100A_output.png, id=289, 473.77pt x 558.085pt>
+File: figures//fivephase_100A_output.png Graphic file (type png)
+<use figures//fivephase_100A_output.png>
+Package pdftex.def Info: figures//fivephase_100A_output.png  used on input line 580.
+(pdftex.def)             Requested size: 225.4804pt x 265.60408pt.
+<figures//fivephase_100A_ripple.png, id=290, 452.69125pt x 568.1225pt>
+File: figures//fivephase_100A_ripple.png Graphic file (type png)
+<use figures//fivephase_100A_ripple.png>
+Package pdftex.def Info: figures//fivephase_100A_ripple.png  used on input line 584.
+(pdftex.def)             Requested size: 225.4804pt x 282.97693pt.
+ [16]
+<figures//fivephase_phase_currents.png, id=296, 391.4625pt x 255.95625pt>
+File: figures//fivephase_phase_currents.png Graphic file (type png)
+<use figures//fivephase_phase_currents.png>
+Package pdftex.def Info: figures//fivephase_phase_currents.png  used on input line 618.
+(pdftex.def)             Requested size: 281.85587pt x 184.30006pt.
+ [17 <./figures//fivephase_100A_output.png> <./figures//fivephase_100A_ripple.png>]
+<figures//fivephase_Q1_signals.png, id=305, 653.44125pt x 818.05624pt>
+File: figures//fivephase_Q1_signals.png Graphic file (type png)
+<use figures//fivephase_Q1_signals.png>
+Package pdftex.def Info: figures//fivephase_Q1_signals.png  used on input line 660.
+(pdftex.def)             Requested size: 258.36668pt x 323.44698pt.
+ [18 <./figures//fivephase_phase_currents.png>] [19 <./figures//fivephase_Q1_signals.png>]
+<figures//fivephase_ssa_output.png, id=320, 470.75874pt x 552.0625pt>
+File: figures//fivephase_ssa_output.png Graphic file (type png)
+<use figures//fivephase_ssa_output.png>
+Package pdftex.def Info: figures//fivephase_ssa_output.png  used on input line 717.
+(pdftex.def)             Requested size: 234.8775pt x 275.4409pt.
+ [20 <./figures//fivephase_ssa_output.png>] (./documentation.aux)
 Package rerunfilecheck Info: File `documentation.out' has not changed.
 (rerunfilecheck)             Checksum: 564B330EF4B3272070622CF92AE1ED8B;2819.
  ) 
 Here is how much of TeX's memory you used:
- 35212 strings out of 478268
- 735448 string characters out of 5846347
+ 35281 strings out of 478268
+ 737284 string characters out of 5846347
  1036204 words of memory out of 5000000
- 52644 multiletter control sequences out of 15000+600000
- 551974 words of font info for 154 fonts, out of 8000000 for 9000
+ 52682 multiletter control sequences out of 15000+600000
+ 552638 words of font info for 162 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  90i,12n,99p,1073b,924s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}</usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on documentation.pdf (16 pages, 1391092 bytes).
+Output written on documentation.pdf (20 pages, 1814426 bytes).
 PDF statistics:
- 396 PDF objects out of 1000 (max. 8388607)
- 292 compressed objects within 3 object streams
- 66 named destinations out of 1000 (max. 500000)
- 48524 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 433 PDF objects out of 1000 (max. 8388607)
+ 314 compressed objects within 4 object streams
+ 76 named destinations out of 1000 (max. 500000)
+ 48549 words of extra memory for PDF output out of 51595 (max. 10000000)
 

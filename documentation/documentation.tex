@@ -512,9 +512,9 @@ The full converter (\texttt{plecs/final5phase.plecs}) was built from the calibra
   \item \textbf{Phases:} the half-bridge (two EPC2067), inductor (108\,nH) and DCR (1.2\,m$\Omega$) were
         grouped into a subsystem and copied five times (P1--P5). All phases share the 12\,V rail, ground,
         output node and the 25\,$^\circ$C thermal source.
-  \item \textbf{Interleaving:} one Symmetrical PWM and Dead Time block (dead time 0) drive P1 directly;
-        P2--P5 receive the same gate signal through Transport Delays of $k/(5 f_s)$, i.e.\ 333\,ns steps
-        (72$^\circ$) at 600\,kHz.
+  \item \textbf{Interleaving:} five Symmetrical PWM blocks (one per phase, natural sampling) with carrier
+        phase shifts of 0, 0.2, 0.4, 0.6, 0.8 p.u., i.e.\ 333\,ns steps (72$^\circ$) at 600\,kHz, each followed by
+        a Dead Time block set to 0. (A first version using Transport Delays caused current imbalance; see below.)
   \item \textbf{Output bank:} modeled as one capacitor of 90\,$\mu$F with 0.8\,m$\Omega$ ESR, equivalent to
         five balanced C2 parts in parallel.
   \item \textbf{Initialization:} $P_\mathrm{out}$ = 100\,W, each inductor starts at 20\,A
@@ -559,5 +559,164 @@ only $\approx$ 9\,A p-p against $\approx$ 14\,A in each phase. Output ripple is 
 10\,mV limit and within 0.2\,mV of the calculator. $V_\mathrm{out}$ is 48\,mV low because the duty cycle is
 still the ideal $V_\mathrm{out}/V_\mathrm{in}$; it must rise to $\approx$ 0.0876.
 \end{keybox}
+
+\subsubsection*{Current imbalance with Transport Delays}
+The first interleaving method sent one PWM signal through Transport Delays of $k/(5 f_s)$. With $D$ = 0.0876,
+$V_\mathrm{out}$ read 1.017\,V and the loss probe on P1 showed only $\approx$ 13.7\,A in that phase, so the other
+four averaged $\approx$ 22\,A and their L4 inductors would exceed $I_\mathrm{sat}$. Each phase has only
+$\approx$ 2.5\,m$\Omega$ of resistance, so a pulse-width error of 1\,ns shifts $\approx$ 4\,A of current; the
+delays moved the gate edges by a few ns.
+
+\begin{notebox}[Fix]
+The delays were replaced by five Symmetrical PWM blocks (natural sampling), each with its own Dead Time
+block and a carrier phase shift of 0, 0.2, 0.4, 0.6 and 0.8 p.u., so every phase computes exact switching
+instants.
+\end{notebox}
+
+\subsubsection*{Full load, phase-shifted carriers ($D$ = 0.0876)}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering\includegraphics[width=\linewidth]{fivephase_100A_output.png}
+    \caption{Full run.}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.48\linewidth}
+    \centering\includegraphics[width=\linewidth]{fivephase_100A_ripple.png}
+    \caption{Steady-state ripple.}
+  \end{subfigure}
+  \caption{Five-phase converter at 100\,A: total inductor current and output voltage.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Five-phase results at 100\,A (PLECS vs calculator).}
+\begin{tabular}{lcc}
+  \toprule
+  Quantity & PLECS & Calculator \\
+  \midrule
+  $V_\mathrm{out}$ average & $\approx$ 1.001\,V & 1.000\,V at $D$ = 0.0875 \\
+  $V_\mathrm{out}$ ripple & $\approx$ 7.0\,mV p-p & 7.4\,mV p-p \\
+  Total inductor current & 95.6 -- 104.7\,A & -- \\
+  P1 DC current & $\approx$ 20.0\,A & 20.0\,A \\
+  P1 HS / LS conduction & 0.048 / 0.497\,W & -- \\
+  P1 HS on / off / LS switching & 0.322 / 0.158 / 0.233\,W & -- \\
+  FET loss, all 5 phases & 6.29\,W (5 $\times$ P1) & 6.28\,W \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keybox}[Full-load operating point met]
+$V_\mathrm{out}$ = 1.001\,V (limit 0.990--1.010\,V) and ripple 7.0\,mV p-p (limit 10\,mV) at 100\,A. Phase P1
+carries its 20\,A share, and the measured FET losses match the calculator within 0.2\%.
+\end{keybox}
+
+\subsubsection*{Current sharing}
+An ammeter in series with each phase output feeds a five-input scope.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\linewidth]{fivephase_phase_currents.png}
+  \caption{Phase currents P1--P5 at 100\,A, staggered by $T_s/5$ = 333\,ns.}
+\end{figure}
+
+All five phases carry identical $\approx$ 12.7--27.5\,A sawtooth currents averaging 20\,A. Each L4 carries half
+of its phase current, so its peak is $\approx$ 13.75\,A against the 14.4\,A $I_\mathrm{sat}$ (4.5\% margin).
+A brief start-up spread (one phase reaching $\approx$ 35\,A) settles within $\approx$ 0.25\,ms, well before the
+measurement window.
+
+\subsubsection*{Load-point settings}
+The duty cycle is set separately at each load so the average output is 1.00\,V. Starting values come from
+the calculator; each is adjusted as $D_\mathrm{new} = D \cdot 1.000\,\mathrm{V}/V_\mathrm{out}$ if needed.
+In the model, the initialization code holds the five tuned values in a table; setting \texttt{Io} to 10, 25,
+50, 75 or 100 selects the load ($P_\mathrm{out} = V_\mathrm{out} I_o$) and its duty cycle
+(\texttt{D = Dtab(loads == Io)}), so each load point is reproduced by changing one number.
+
+\begin{table}[H]
+\centering
+\caption{Duty cycle and output at each load point (all five phases active).}
+\begin{tabular}{cccccc}
+  \toprule
+  $I_o$ (A) & $D$ & $\langle V_\mathrm{out}\rangle$ (V) & Ripple (mV p-p) & Phase current (A) & L4 peak (A) \\
+  \midrule
+  100 & 0.0876 & 1.001 & 7.0 & 12.7 -- 27.5 & 13.75 \\
+  75  & 0.0866 & 1.001 & 7.1 & 7.7 -- 22.4 & 11.2 \\
+  50  & 0.0855 & 1.001 & 7.1 & 2.8 -- 17.3 & 8.7 \\
+  25  & 0.0844 & 1.000 & 7.3 & $-$2.1 -- 12.2 & 6.1 \\
+  10  & 0.0837 & 0.999 & 7.4 & $-$5.1 -- 9.2 & 4.6 \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{keybox}[All load points met]
+Every load from 10 to 100\,A gives $\langle V_\mathrm{out}\rangle$ within $\pm$1\,mV of 1.000\,V and ripple
+7.0--7.4\,mV p-p, using the calculator's duty values directly. Phase currents stay balanced; below
+$\approx$ 30\,A each phase current goes negative for part of the cycle (the low-side FET conducts in reverse),
+which is normal for a synchronous buck.
+\end{keybox}
+
+\subsubsection*{Rating checks}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\linewidth]{fivephase_Q1_signals.png}
+  \caption{P1 high-side FET at 100\,A: gate, conductivity, drain-source voltage and current.}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{FET voltage:} $V_\mathrm{DS}$ switches between 0 and 12\,V; the ideal model has no parasitic
+        inductance, so the peak is $V_\mathrm{in}$ = 12\,V for both FETs, far below the 40\,V rating.
+  \item \textbf{Inductor saturation:} L4 peaks are 13.75, 11.2, 8.7, 6.1 and 4.6\,A at 100, 75, 50, 25 and
+        10\,A, all below $I_\mathrm{sat}$ = 14.4\,A.
+  \item \textbf{Junction temperature:} the EPC2067 thermal network has $R_{th}$ = 0.392\,K/W to the top (heat
+        sink) and 1.373\,K/W to the PCB, both held at 25\,$^\circ$C. Its slowest time constant is
+        $\approx$ 9.5\,ms, so 2\,ms runs are not thermally settled; the steady-state analysis below gives
+        $T_j$ = 25.13\,$^\circ$C (HS) and 25.18\,$^\circ$C (LS), far below 150\,$^\circ$C.
+\end{itemize}
+
+\subsubsection*{Thermal and electrical steady state}
+The loss procedure needs the converter settled both electrically and thermally. A transient run long
+enough for the $\approx$ 9.5\,ms thermal time constant would be slow at a $10^{-8}$\,s max step, so PLECS
+Steady-State Analysis (Simulation $\to$ Analysis Tools) is used instead. It searches for a periodic
+solution with period $1/f_s$ by the shooting method and includes the thermal capacitor states.
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+  \toprule
+  Setting & Value \\
+  \midrule
+  Analysis type / system period & periodic, $1/f_s$ = 1.667\,$\mu$s \\
+  Initialization cycles & 50 \\
+  Relative tolerance / max iterations & $10^{-4}$ / 20 \\
+  Jacobian calculation & fast, perturbation $10^{-2}$ \\
+  Final cycles shown & 100 ($= T_\mathrm{avg}$ = 166.7\,$\mu$s) \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+At 100\,A the analysis converged in two iterations (max relative error $2.9\times10^{-11}$, 23 states).
+
+\begin{center}
+\small
+\begin{tabular}{lcc}
+  \toprule
+  Quantity (P1, 100\,A) & High side & Low side \\
+  \midrule
+  $T_j$ ($^\circ$C) & 25.133 & 25.184 \\
+  Conduction loss (W) & 0.0480 & 0.4975 \\
+  Switching loss (W) & 0.4799 (on 0.3221, off 0.1578) & 0.2332 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+The losses are the same as in the 2\,ms run because $R_\mathrm{on}$ hardly changes for a 0.2\,K rise.
+The junction rise (0.133 and 0.184\,K) corresponds to $\approx$ 0.25\,K/W, slightly below the 0.305\,K/W
+hand estimate from the two thermal paths.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{fivephase_ssa_output.png}
+  \caption{Load current and voltage at 100\,A after the steady-state analysis: $V_\mathrm{out}$
+  0.9973--1.0044\,V ($\approx$ 7.1\,mV p-p, average $\approx$ 1.001\,V).}
+\end{figure}
 
 \end{document}

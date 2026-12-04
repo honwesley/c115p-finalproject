@@ -6,6 +6,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
 \usepackage{booktabs}
+\usepackage{amssymb}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
@@ -67,6 +68,15 @@
   \entry{Dec 3}{Built plecs/final5phase.plecs from calibration\_600k: five phase subsystems P1--P5 (EPC2067 HS/LS, 108\,nH + 1.2\,m$\Omega$ each), shared 12\,V, ground, output and 25\,$^\circ$C thermal nodes. Interleaving: one Symmetrical PWM + Dead Time (dt = 0), Transport Delays $k/(5 f_s)$ for P2--P5. Output bank modeled as one capacitor, $C$ = 90\,$\mu$F (5$\times$C2), ESR 0.8\,m$\Omega$ (balanced sharing). Init: Pout = 100, iLinit = Vout/Rload/5. Fixes during build: 10 FETs were still EPC2066 from Run B (changed to EPC2067); switch node and LS thermal wires broke when creating the subsystems (rewired in all five). First run: per-phase FET losses match Run A within a few \%. Loss displays/probes still reference one phase only.}
   \entry{Dec 3}{First 5-phase run, open loop ($D$ = 1/12, Pout = 100 setting): total inductor current 90.6--99.8\,A ($\approx$ 9.2\,A p-p) at 3\,MHz (= 5 $\times$ 600\,kHz, interleaving works); $V_\mathrm{out}$ 0.948--0.955\,V, avg $\approx$ 0.952\,V, \textbf{ripple $\approx$ 7.2\,mV p-p} (calculator predicted 7.4\,mV). Load $\approx$ 95\,A because $V_\mathrm{out}$ is low. Next: raise $D$ to $\approx$ 0.0876 (calculator: 0.0875 at 100\,A) to reach 1.000\,V.}
   \entry{Dec 3}{$D$ = 0.0876: $V_\mathrm{out}$ 1.013--1.021\,V, avg $\approx$ 1.017\,V (\textbf{too high}, limit 1.010\,V); ripple $\approx$ 7.3\,mV p-p; total current 97.1--106.3\,A (avg $\approx$ 101.7\,A). \textbf{Current imbalance found:} the HS/LS loss probes (pointed at P1) give $I_\mathrm{rms}^2 \approx$ 204\,A$^2$ $\Rightarrow$ P1 carries only $\approx$ 13.7\,A, so P2--P5 average $\approx$ 22\,A $\Rightarrow$ L4 peak $\approx$ 14.7\,A $>$ 14.4\,A $I_\mathrm{sat}$. Likely cause: Transport Delay shifts gate edges by a few ns; with only $\approx$ 2.5\,m$\Omega$ per phase, 1\,ns of pulse-width error moves $\approx$ 4\,A. Plan: replace delays with five Symmetrical PWM blocks using carrier phase shift, probe all five inductor currents, then retune $D$.}
+  \entry{Dec 3}{Replaced Transport Delays with five Symmetrical PWM blocks (Natural sampling, carrier phase shift 0 / 0.2 / 0.4 / 0.6 / 0.8 p.u.), each with its own Dead Time (dt = 0) driving P1--P5. $D$ = 0.0876, Pout = 100: \textbf{$V_\mathrm{out}$ 0.9974--1.0044\,V, avg $\approx$ 1.001\,V} (within $\pm$10\,mV); \textbf{ripple $\approx$ 7.0\,mV p-p} at 3\,MHz; total current 95.6--104.7\,A (avg $\approx$ 100\,A). \textbf{Balance restored:} P1 HS cond 0.0479\,W, LS cond 0.4970\,W $\Rightarrow$ $I_\mathrm{rms}^2 \approx$ 420\,A$^2$, $I_\mathrm{DC} \approx$ 20.0\,A. P1 switching: $P_\mathrm{on}$ 0.3221, $P_\mathrm{off}$ 0.1578, LS 0.2332\,W (0.537 / 0.263 / 0.389\,$\mu$J; model 0.536 / 0.258 / 0.390). P1 FET total 1.258\,W; $\times$5 = 6.29\,W vs calculator 6.28\,W. Predicted L4 peak 13.7\,A ($<$ 14.4\,A).}
+  \entry{Dec 3}{Added an ammeter in series with each phase output (P1--P5) $\to$ 5-input Mux $\to$ ``Phase Currents'' scope. At 100\,A all five phases are identical sawtooths, $\approx$ 12.7--27.5\,A (avg $\approx$ 20\,A), staggered by $T_s/5$. Per L4 (half the phase current) peak $\approx$ 13.75\,A $<$ 14.4\,A $I_\mathrm{sat}$ (\checkmark, 4.5\% margin). Start-up spread (one phase up to $\approx$ 35\,A briefly) settles by $\approx$ 0.25\,ms. Current sharing confirmed.}
+  \entry{Dec 3}{75\,A (Pout = 75, $D$ = 0.0866): $V_\mathrm{out}$ 0.9978--1.0049\,V, avg $\approx$ 1.001\,V (\checkmark); ripple $\approx$ 7.1\,mV p-p; total current 70.6--79.7\,A; each phase 7.7--22.4\,A (avg 15\,A, balanced); L4 peak $\approx$ 11.2\,A.}
+  \entry{Dec 3}{50\,A (Pout = 50, $D$ = 0.0855): $V_\mathrm{out}$ 0.9972--1.0043\,V, avg $\approx$ 1.001\,V (\checkmark); ripple $\approx$ 7.1\,mV p-p; total current 45.5--54.6\,A; each phase 2.8--17.3\,A (avg 10\,A, balanced); L4 peak $\approx$ 8.7\,A.}
+  \entry{Dec 3}{25\,A (Pout = 25, $D$ = 0.0844 assumed; model not saved at this setting): $V_\mathrm{out}$ 0.9963--1.0036\,V, avg $\approx$ 1.000\,V (\checkmark); ripple $\approx$ 7.3\,mV p-p; total current 20.5--29.6\,A; each phase $-$2.1 to 12.2\,A (avg 5\,A, balanced; current goes negative each cycle, low-side FET conducts in reverse); L4 peak $\approx$ 6.1\,A.}
+  \entry{Dec 3}{10\,A (Pout = 10, $D$ = 0.0837): $V_\mathrm{out}$ 0.9953--1.0027\,V, avg $\approx$ 0.999\,V (\checkmark); ripple $\approx$ 7.4\,mV p-p; total current 5.5--14.5\,A; each phase $-$5.1 to 9.2\,A (avg 2\,A, balanced); L4 peak $\approx$ 4.6\,A. \textbf{All five load points meet $V_\mathrm{out}$ = 1.00 $\pm$ 0.01\,V} with the calculator's duty values (no retuning needed), all five phases active. Suggested init code: \texttt{Io} selects the load and \texttt{D = Dtab(loads == Io)}.}
+  \entry{Dec 3}{Init code rewritten: \texttt{Io} (10/25/50/75/100) selects the load point; \texttt{Pout = Vout*Io}, \texttt{D = Dtab(loads == Io)} with Dtab = [0.0837 0.0844 0.0855 0.0866 0.0876]; unused $R_{th}$ variables removed. Rerun at Io = 100 reproduces 95.6--104.7\,A and $V_\mathrm{out}$ 0.997--1.004\,V. Saved with Io = 100.}
+  \entry{Dec 3}{FET voltage check at 100\,A (Q1 Electrical Signals, P1 high side): $V_\mathrm{DS}$ switches 0--12\,V, period 1.67\,$\mu$s; peak 12\,V $\ll$ 40\,V (\checkmark). Ideal model has no parasitic inductance, so no ringing; low side also sees at most $V_\mathrm{in}$ = 12\,V. Phase current peak $\approx$ 27.5\,A. Thermal: EPC2067 network (Cauer chains in EPCComponent.plecs) $R_{th,J\mbox{-}top}$ = 0.311 + 0.0615 + 0.0196 = 0.392\,K/W, $R_{th,J\mbox{-}PCB}$ = 1.25 + 0.101 + 0.0218 = 1.373\,K/W; both ends at 25\,$^\circ$C $\Rightarrow$ 0.305\,K/W, so steady $T_j \approx$ 25.2\,$^\circ$C (HS) / 25.2\,$^\circ$C (LS). Largest time constant $\approx$ 1.25\,K/W $\times$ 7.6\,mJ/K $\approx$ 9.5\,ms $\Rightarrow$ 2\,ms runs are not thermally settled. Loss-table current axis starts at $-$1\,A: at 10 and 25\,A loads the inductor valley ($-$5.1 / $-$2.1\,A) is below the table (check 7.4).}
+  \entry{Dec 3}{Thermal + electrical steady state at 100\,A with PLECS Steady-State Analysis (Simulation $\to$ Analysis Tools; periodic, system period $1/f_s$, 50 init cycles, rel.\ tol.\ $10^{-4}$, max 20 iterations, Jacobian $10^{-2}$ fast, show final 100 cycles). Converged in 2 iterations: max rel.\ change $1.9\times10^{-5}$, max rel.\ error $2.9\times10^{-11}$; 23 Jacobian states (electrical + thermal capacitors). Results: $T_j$ HS 25.133\,$^\circ$C, LS 25.184\,$^\circ$C ($\ll$ 150\,$^\circ$C, \checkmark); rise 0.133 / 0.184\,K for 0.528 / 0.731\,W $\Rightarrow$ $\approx$ 0.25\,K/W effective, a little below the 0.305\,K/W hand estimate. P1 losses unchanged vs 2\,ms run (HS cond 0.0480, $P_\mathrm{on}$ 0.3221, $P_\mathrm{off}$ 0.1578; LS cond 0.4975, LS sw 0.2332; P1 total 1.2585\,W) since $R_\mathrm{on}$ barely moves at 25.2\,$^\circ$C. Output over final cycles: $V_\mathrm{out}$ 0.9973--1.0044\,V (avg $\approx$ 1.001\,V, ripple $\approx$ 7.1\,mV p-p), load current 95.5--104.7\,A. This setup gives the steady-state window for the loss procedure ($T_\mathrm{avg}$ = 100\,$T_\mathrm{rep}$).}
 \end{description}
 
 % =====================================================================
@@ -95,14 +105,14 @@
 \begin{tabular}{ll}
   \toprule
   Model file & plecs/final5phase.plecs \\
-  Solver / max step / tolerances & \tbd \\
-  Stop time & \tbd \\
-  Initial conditions & \tbd \\
-  $T_\mathrm{rep}$ & \tbd \\
-  $T_\mathrm{avg} = 100\,T_\mathrm{rep}$ & \tbd \\
+  Solver / max step / tolerances & variable step, max step $10^{-8}$\,s \\ Steady-State Analysis & periodic, $1/f_s$, 50 init cycles, tol.\ $10^{-4}$ \\
+  Stop time & 2\,ms (transient); SSA shows final 100 cycles \\
+  Initial conditions & iLinit = Vout/Rload/5, $v_o$ = 1\,V \\
+  $T_\mathrm{rep}$ & $1/f_s$ = 1.667\,$\mu$s \\
+  $T_\mathrm{avg} = 100\,T_\mathrm{rep}$ & 166.7\,$\mu$s \\
   Window offset (start time) & \tbd \\
   Switch Loss Calculator settings & \tbd \\
-  Thermal steady state reached at & \tbd \\
+  Thermal steady state reached at & SSA converged, 2 iterations (100\,A) \\
   \bottomrule
 \end{tabular}
 
@@ -112,11 +122,11 @@
   \toprule
   $I_o$ (A) & Duty & Active phases & $\langle V_\mathrm{out}\rangle$ (V) & Ripple p-p (mV) & OK? \\
   \midrule
-  10  & \tbd & \tbd & \tbd & \tbd & \tbd \\
-  25  & \tbd & \tbd & \tbd & \tbd & \tbd \\
-  50  & \tbd & \tbd & \tbd & \tbd & \tbd \\
-  75  & \tbd & \tbd & \tbd & \tbd & \tbd \\
-  100 & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  10  & 0.0837 & 5 & 0.999 & 7.4 & yes \\
+  25  & 0.0844 & 5 & 1.000 & 7.3 & yes \\
+  50  & 0.0855 & 5 & 1.001 & 7.1 & yes \\
+  75  & 0.0866 & 5 & 1.001 & 7.1 & yes \\
+  100 & 0.0876 & 5 & 1.001 & 7.0 & yes \\
   \bottomrule
 \end{tabular}
 
@@ -130,8 +140,8 @@
   \midrule
   FET conduction, all (W)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
   FET switching, all (W)    & \tbd & \tbd & \tbd & \tbd & \tbd \\
-  Max $T_j$ HS ($^\circ$C)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
-  Max $T_j$ LS ($^\circ$C)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
+  Max $T_j$ HS ($^\circ$C)  & \tbd & \tbd & \tbd & \tbd & 25.13 \\
+  Max $T_j$ LS ($^\circ$C)  & \tbd & \tbd & \tbd & \tbd & 25.18 \\
   Peak $V_\mathrm{DS}$ (V)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
   $I_\mathrm{DC}$ per inductor (A)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
   $I_\mathrm{rms}$ per inductor (A)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
