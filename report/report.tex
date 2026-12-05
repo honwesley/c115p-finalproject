@@ -109,7 +109,7 @@ load. Every load point lands within the $\pm$10\,mV band (Table~\ref{tab:setting
     25  & 0.0844 & 5 & 1.000 & 7.3 & yes \\
     50  & 0.0855 & 5 & 1.001 & 7.1 & yes \\
     75  & 0.0866 & 5 & 1.001 & 7.1 & yes \\
-    100 & 0.0876 & 5 & 1.001 & 7.0 & yes \\
+    100 & 0.0876 & 5 & 1.001 & 7.1 & yes \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -124,7 +124,7 @@ Gate loss is $Q_G \cdot 5\,\mathrm{V} \cdot f_s$.
 
 \begin{table}[!htbp]
   \centering
-  \caption{FET comparison at the same operating point (one phase, 20\,A, 600\,kHz, 12\,V).}
+  \caption{FET comparison at the same operating point (one phase, $\approx$ 20\,A, 600\,kHz, 12\,V).}
   \label{tab:fet}
   \begin{tabular}{llccccc}
     \toprule
@@ -147,7 +147,8 @@ total (\$23.00).
 \subsection{FET Rating Checks}
 In the ideal PLECS model $V_\mathrm{DS}$ switches cleanly between 0 and 12\,V, so the peak stress on every FET is
 12\,V, 30\,\% of the 40\,V rating. The steady-state junction temperatures are at most 25.18\,$^\circ$C
-(Table~ef{tab:losses}), far below 150\,$^\circ$C, because both thermal ports are held at 25\,$^\circ$C and each
+(Table~
+ef{tab:losses}), far below 150\,$^\circ$C, because both thermal ports are held at 25\,$^\circ$C and each
 FET dissipates under 0.75\,W. Phase currents range from $-5$ to 27.5\,A, inside the EPC loss tables except at 10
 and 25\,A. There the inductor valley current ($-5.1$ and $-2.1$\,A) falls below the tables' $-1$\,A lower edge, and
 PLECS extrapolates the low-side turn-off energy.
@@ -176,7 +177,7 @@ higher AC and core loss, and 0.7 points lower efficiency at the same cost and vo
 
 For the output capacitors (Table~\ref{tab:cap}), interleaving makes the ripple mostly resistive (ESR) at 3\,MHz, so
 the bank needs low total ESR more than large capacitance. Four C2 just meet the limit, but with little margin. I use
-\textbf{five C2} (90\,$\mu$F, 0.8\,m$\Omega$ bank). That gives 7.0\,mV in simulation, a 30\,\% margin, for \$0.30 and
+\textbf{five C2} (90\,$\mu$F, 0.8\,m$\Omega$ bank). That gives 7.1\,mV in simulation, a 29\,\% margin, for \$0.30 and
 21\,mm$^3$. No input capacitors are used because the source is ideal.
 
 \begin{table}[!htbp]
@@ -190,7 +191,7 @@ the bank needs low total ESR more than large capacitance. Four C2 just meet the 
     11$\times$C1 & 44 & 0.73 & 9.9 & 5.0 & 15.4 & 0.33 \\
     4$\times$C2 & 72 & 1.00 & 9.3 & 6.9 & 16.8 & 0.24 \\
     3$\times$C3 & 225 & 1.00 & 9.1 & 6.9 & 33.0 & 0.75 \\
-    \textbf{5$\times$C2} & 90 & 0.80 & 7.0 (PLECS) & 4.7 & 21.0 & 0.30 \\
+    \textbf{5$\times$C2} & 90 & 0.80 & 7.1 (PLECS) & 4.7 & 21.0 & 0.30 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -198,7 +199,7 @@ the bank needs low total ESR more than large capacitance. Four C2 just meet the 
 \subsection{Passive Rating Checks}
 The peak current in each L4 is $I_\mathrm{DC} + \Delta I_\mathrm{pp}/2$ = 4.55, 6.08, 8.63, 11.17 and 13.71\,A at 10,
 25, 50, 75 and 100\,A, all below $I_\mathrm{sat}$ = 14.4\,A (4.8\,\% margin at full load). The output ripple at
-100\,A is 7.0--7.1\,mV p-p (Fig.~\ref{fig:waves}), below 10\,mV. The capacitors see 1\,V against a 6.3\,V rating.
+100\,A is 7.1\,mV p-p (Fig.~\ref{fig:waves}), below 10\,mV. The capacitors see 1\,V against a 6.3\,V rating.
 
 % =====================================================================
 \section{Simulation Setup}
@@ -277,7 +278,7 @@ gives $E_\mathrm{on}$ = 0.46\,$\mu$J and $E_\mathrm{off}$ = 0.19\,$\mu$J per cyc
     FET switching (W)   & 2.757 & 2.757 & 2.935 & 3.247 & 3.566 \\
     Gate (W)            & 0.513 & 0.513 & 0.513 & 0.513 & 0.513 \\
     Capacitor ESR (W)   & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 \\
-    Inductor DCR (W)    & 0.125 & 0.253 & 0.706 & 1.462 & 2.515 \\
+    Inductor DCR (W)    & 0.125 & 0.252 & 0.706 & 1.462 & 2.515 \\
     Inductor AC (W)     & 0.114 & 0.116 & 0.118 & 0.121 & 0.124 \\
     Inductor core (W)   & 0.333 & 0.339 & 0.348 & 0.358 & 0.367 \\
     \midrule
@@ -306,7 +307,7 @@ $\eta = \langle v_o i_o\rangle / (\langle v_o i_o\rangle + P_\mathrm{loss})$.
     Loss at 100\,A (W) & Analytical & Procedure & Diff. & Load & $\eta_\mathrm{ana}$ (\%) & $\eta_\mathrm{proc}$ (\%) \\
     \midrule
     FET conduction & 2.718 & 2.728 & $-$0.009 & 10\,A & 81.05 & 71.50 \\
-    FET switching & 1.970 & 3.565 & $-$1.596 & 25\,A & 90.33 & 85.46 \\
+    FET switching & 1.970 & 3.566 & $-$1.596 & 25\,A & 90.33 & 85.46 \\
     Gate drive & 0.513 & 0.513 & 0.000 & 50\,A & 92.87 & 90.28 \\
     Inductor DCR & 2.509 & 2.515 & $-$0.006 & 75\,A & 92.93 & 91.17 \\
     Inductor AC & 0.123 & 0.124 & 0.000 & 100\,A & 92.42 & 91.08 \\
@@ -424,7 +425,7 @@ cost and volume, which are scored, so the open-loop design was left unchanged.
 % =====================================================================
 \section{Conclusion}
 The five-phase, 600\,kHz interleaved GaN buck meets every requirement: $1.00 \pm 0.01$\,V at all five loads,
-7.0\,mV ripple at 100\,A, 12\,V peak FET stress, 13.7\,A peak inductor current against 14.4\,A, and junction
+7.1\,mV ripple at 100\,A, 12\,V peak FET stress, 13.7\,A peak inductor current against 14.4\,A, and junction
 temperatures near 25\,$^\circ$C. The Standard Loss-Calculation Procedure gives a calculated efficiency of 91.08\,\% at
 100\,A, for \$32.30 and 594\,mm$^3$ of passives. The main remaining loss is switching. Adding dead-time-aware
 soft switching on the low side, or shedding phases at light load, would be the next improvements.

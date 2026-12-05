@@ -7,6 +7,7 @@ of the PLECS-fitted energies.
 
 Usage:  python3 analytical_datasheet.py     (run in calc/, next to loss_calculator.py and procedure_budget.py)
 """
+from decimal import Decimal, ROUND_HALF_UP
 import loss_calculator as lc
 from procedure_budget import MEAS, budget, ORDER, LABEL
 
@@ -64,8 +65,16 @@ def analytical(io):
     return out
 
 
+def r3(x, places="0.001"):
+    """Round half-up (matches the hand-rounded report tables)."""
+    return str(Decimal(str(round(x, 9))).quantize(Decimal(places), ROUND_HALF_UP))
+
+
 def fmtd(x):
-    return "0.000" if abs(x) < 5e-4 else f"{x:+.3f}"
+    if abs(x) < 5e-4:
+        return "0.000"
+    v = r3(x)
+    return v if v.startswith("-") else "+" + v
 
 
 if __name__ == "__main__":
@@ -89,6 +98,6 @@ if __name__ == "__main__":
         f.write("\\begin{tabular}{lrrr}\n\\toprule\nLoss at 100\\,A (W) & Analytical & Procedure & Difference \\\\\n\\midrule\n")
         for k in ORDER + ["ploss"]:
             lab = LABEL.get(k, "Total")
-            f.write(f"{lab} & {ana[io][k]:.3f} & {proc[io][k]:.3f} & {fmtd(ana[io][k]-proc[io][k])} \\\\\n")
+            f.write(f"{lab} & {r3(ana[io][k])} & {r3(proc[io][k])} & {fmtd(ana[io][k]-proc[io][k])} \\\\\n")
         f.write(f"$\\eta$ (\\%) & {100*ana[io]['eta']:.2f} & {100*proc[io]['eta']:.2f} & {100*(ana[io]['eta']-proc[io]['eta']):+.2f} \\\\\n")
         f.write("\\bottomrule\n\\end{tabular}\n")
