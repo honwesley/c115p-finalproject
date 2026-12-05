@@ -30,7 +30,7 @@
 \title{\vspace{-0.7in}\textbf{ECE C115P Final Project}\\[2pt]
 \large 12\,V to 1\,V, 100\,A Point-of-Load Converter}
 \author{Wesley Hon \quad|\quad UID: 206\,657\,171 \quad|\quad honwesley@g.ucla.edu\\
-\small Group: honwesley \quad|\quad Contributions: working alone (all design, simulation and writing)}
+\small Group: honwesley \quad|\quad Contributions: working alone}
 \date{\vspace{-0.35in}}
 
 \begin{document}
@@ -79,7 +79,7 @@ capacitors and the load resistor.
 Each phase is driven by its own symmetrical (triangle-carrier) PWM block with natural sampling and a dead-time block
 set to zero, giving ideal complementary gates ($Q_{\mathrm{L}k} = \overline{Q_{\mathrm{H}k}}$). The carriers are
 shifted by 0, 0.2, 0.4, 0.6 and 0.8 of a period (72$^\circ$ steps). An earlier version used one PWM block with
-transport delays for the phase shift; the delays added nanosecond pulse-width errors that unbalanced the phases by
+transport delays for the phase shift. The delays added nanosecond pulse-width errors that unbalanced the phases by
 up to 8\,A, so separate carriers were used instead.
 \begin{figure}[!htbp]
   \centering
@@ -161,7 +161,7 @@ higher AC and core loss, and 0.7 points lower efficiency at the same cost and vo
 
 \begin{table}[!htbp]
   \centering
-  \caption{Inductor comparison at 100\,A (5 phases, 600\,kHz, EPC2067; currents per physical part, losses for all parts).}
+  \caption{Inductor comparison at 100\,A (5 phases, 600\,kHz, EPC2067, currents per physical part, losses for all parts).}
   \label{tab:inductor}
   \begin{tabular}{lcccccccc}
     \toprule
@@ -207,7 +207,7 @@ All simulations were run in PLECS Standalone 5.0.10 (64-bit), build 70561fb1 (18
 The FETs use the official EPC PLECS library, package version 1.0.0 (EPC GaN FET component, EPC2067 thermal
 description). Every FET keeps the vendor defaults: $R_{g,\mathrm{ON}}$ = 1.7\,$\Omega$, $R_{g,\mathrm{OFF}}$ =
 0.4\,$\Omega$, typical $R_\mathrm{on}$ = 1.3\,m$\Omega$, and one device per position. Its heat-sink and PCB thermal
-ports connect to a 25\,$^\circ$C constant-temperature source. Inductors are L + DCR; the capacitor bank is C + ESR.
+ports connect to a 25\,$^\circ$C constant-temperature source. Inductors are L + DCR, and the capacitor bank is C + ESR.
 The solver is variable-step with a maximum step of 10\,ns.
 
 The switching pattern repeats every $T_\mathrm{rep} = 1/f_s = 1.667\,\mu$s (all five carriers share one period).
@@ -237,7 +237,7 @@ identical apart from their $T_s/5$ shift.
   \end{minipage}
   \caption{Steady state at 100\,A. Left: load current (95.5--104.7\,A) and output voltage, 0.9973--1.0044\,V
   (average 1.001\,V, ripple 7.1\,mV p-p at 3\,MHz). Right: the five inductor (phase) currents in A, each
-  12.7--27.5\,A (14.8\,A p-p, 20.0\,A average), shifted by $T_s/5$; each L4 carries half.}
+  12.7--27.5\,A (14.8\,A p-p, 20.0\,A average), shifted by $T_s/5$. Each L4 carries half.}
   \label{fig:waves}
 \end{figure}
 
@@ -289,7 +289,7 @@ gives $E_\mathrm{on}$ = 0.46\,$\mu$J and $E_\mathrm{off}$ = 0.19\,$\mu$J per cyc
     \bottomrule
   \end{tabular}
 \end{table}
-FET losses are the probe outputs summed over all 10 FETs; the five phases read identically. Gate loss is
+FET losses are the probe outputs summed over all 10 FETs, and the five phases read identically. Gate loss is
 $10 \times 17.1\,\mathrm{nC} \times 5\,\mathrm{V} \times 600\,\mathrm{kHz}$. Inductor losses use the measured
 per-part $I_\mathrm{DC}$ and $I_\mathrm{rms}$, with $\Delta I_\mathrm{pp} = \sqrt{12(I_\mathrm{rms}^2 -
 I_\mathrm{DC}^2)}$ (7.10--7.40\,A, matching the scope). Capacitor loss is
@@ -358,8 +358,8 @@ procedure result within 0.2 points from 25 to 100\,A, which confirms that the de
     \toprule
     Part & Role & Qty & Unit price (\$) & Unit vol.\ (mm$^3$) & Subtotal (\$) \\
     \midrule
-    EPC2067 & High-side FET (1 per phase) & 5 & 2.30 & -- & 11.50 \\
-    EPC2067 & Low-side FET (1 per phase) & 5 & 2.30 & -- & 11.50 \\
+    EPC2067 & High-side FET (1 per phase) & 5 & 2.30 & n/a & 11.50 \\
+    EPC2067 & Low-side FET (1 per phase) & 5 & 2.30 & n/a & 11.50 \\
     L4 (216\,nH) & Inductor, 2 in parallel per phase & 10 & 0.90 & 57.3 & 9.00 \\
     C2 (18\,$\mu$F) & Output capacitor & 5 & 0.06 & 4.2 & 0.30 \\
     \midrule
@@ -394,7 +394,7 @@ at 200\,$\mu$s and out at 400\,$\mu$s, giving a 50\,$\rightarrow$\,100\,$\righta
   \centering
   \includegraphics[width=0.9\linewidth]{closedloop_load_step.png}
   \caption{Closed-loop response to a 50\,$\rightarrow$\,100\,$\rightarrow$\,50\,A load step at 12\,V. Top: total
-  inductor current; bottom: output voltage. Left: full run; middle: step up at 200\,$\mu$s; right: step down at
+  inductor current. Bottom: output voltage. Left: full run. Middle: step up at 200\,$\mu$s. Right: step down at
   400\,$\mu$s.}
   \label{fig:cl}
 \end{figure}
@@ -432,10 +432,10 @@ soft switching on the low side, or shedding phases at light load, would be the n
 
 % =====================================================================
 \begin{thebibliography}{9}
-\bibitem{epc2067} Efficient Power Conversion, \emph{EPC2067 -- Enhancement Mode Power Transistor}, datasheet, 2021.
-\bibitem{epc2066} Efficient Power Conversion, \emph{EPC2066 -- Enhancement Mode Power Transistor}, datasheet.
+\bibitem{epc2067} Efficient Power Conversion, \emph{EPC2067: Enhancement Mode Power Transistor}, datasheet, 2021.
+\bibitem{epc2066} Efficient Power Conversion, \emph{EPC2066: Enhancement Mode Power Transistor}, datasheet.
 \bibitem{epclib} Efficient Power Conversion, EPC native PLECS library (\texttt{EPC-plecs-library.zip}), v1.0.0.
-\bibitem{handout} ECE C115P/C215P Fall 2026, \emph{Data Center Power -- Final Project} handout and Reference Sheet.
+\bibitem{handout} ECE C115P/C215P Fall 2026, \emph{Data Center Power: Final Project} handout and Reference Sheet.
 \bibitem{plecs} Plexim, \emph{PLECS User Manual}, version 5.0.
 \end{thebibliography}
 

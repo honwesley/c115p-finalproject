@@ -1,18 +1,7 @@
-"""
-C115P Final Project -- analytical loss / cost / volume calculator
-12 V -> 1 V, 100 A, N-phase interleaved synchronous buck.
+# C115P loss / cost / volume calculator for the N-phase buck
+# python3 loss_calculator.py           -> design sweep
+# python3 loss_calculator.py --design  -> evaluate DESIGN at all loads
 
-Every formula follows the course Reference Sheet and Standard Loss-Calculation
-Procedure, except FET switching loss: that is not hand-calculable, so it uses
-per-cycle switching energies measured in PLECS with the official EPC models
-(see CAL below) and interpolated linearly in current.
-
-Usage:
-    python3 loss_calculator.py            # sweep, print best designs, write CSVs
-    python3 loss_calculator.py --design   # evaluate DESIGN (edit below) at all loads
-
-Outputs (same folder): sweep_results.csv, design_report.txt
-"""
 import argparse
 import csv
 import math
@@ -23,27 +12,26 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-# ---------------------------------------------------------------- spec
-VIN, VOUT = 12.0, 1.0
-LOADS = [10, 25, 50, 75, 100]          # A
-RIPPLE_LIMIT = 10e-3                   # V p-p at 100 A
-RIPPLE_TARGET = 8e-3                   # design margin used for sizing caps
-BUDGET = 50.0                          # $
-VGATE = 5.0                            # V, for gate loss Q_G * 5 V * f
 
-# ---------------------------------------------------------------- components
-# FETs: R_on = vendor-model typical (what PLECS uses), Q_G course value, price
+VIN, VOUT = 12.0, 1.0
+LOADS = [10, 25, 50, 75, 100]
+RIPPLE_LIMIT = 10e-3
+RIPPLE_TARGET = 8e-3
+BUDGET = 50.0
+VGATE = 5.0
+
+
 FETS = {
     "EPC2066": dict(ron=0.8e-3, qg=25.0e-9, qoss=59e-9, price=3.00),
     "EPC2067": dict(ron=1.3e-3, qg=17.1e-9, qoss=37e-9, price=2.30),
 }
-# Capacitors: C (F), ESR (ohm), volume (mm^3), price ($), voltage rating
+
 CAPS = {
     "C1": dict(c=4e-6,  esr=8.0e-3, vol=1.4,  price=0.03, vrating=6.3),
     "C2": dict(c=18e-6, esr=4.0e-3, vol=4.2,  price=0.06, vrating=6.3),
     "C3": dict(c=75e-6, esr=3.0e-3, vol=11.0, price=0.25, vrating=6.3),
 }
-# Inductors: L (H), DCR (ohm), Isat (A), volume, price, dRac (ohm), P0 (W), alpha, beta
+
 INDS = {
     "L1": dict(l=80e-9,  dcr=2.2e-3, isat=16.0, vol=27.7, price=0.70, drac=5.0e-3, p0=0.10, a=1.45, b=2.30),
     "L2": dict(l=176e-9, dcr=4.1e-3, isat=10.1, vol=27.7, price=0.70, drac=7.0e-3, p0=0.18, a=1.55, b=2.40),
@@ -52,33 +40,17 @@ INDS = {
     "L5": dict(l=36e-9,  dcr=0.8e-3, isat=30.0, vol=57.3, price=0.90, drac=1.5e-3, p0=0.03, a=1.35, b=2.20),
 }
 
-# ---------------------------------------------------------------- switching calibration
-# Per-cycle switching energy for ONE device, measured in PLECS (12 V input,
-# EPC model defaults, 25 C boundaries). Each entry: list of (current A, energy J).
-#   hs_on : high-side turn-on,  keyed to the inductor VALLEY current
-#   hs_off: high-side turn-off, keyed to the inductor PEAK current
-#   ls    : low-side switching energy (PLECS "Psw.tot" of the LS), keyed to PEAK current
-# With 1 point the energy is scaled in proportion to current; with >= 2 points a
-# straight line is fitted. ADD MORE POINTS from PLECS runs to tighten the model.
+
 CAL = {
     "EPC2067": {
-        # test1phase.plecs: 1 MHz, 12.5 A/phase, L3: valley ~7.6 A, peak ~16.5 A
-        # calibration_600k.plecs Run A: 600 kHz, Pout 20, 108 nH: valley 12.0 A, peak 26.2 A (scope)
-        #   HS Pon 0.3177 W, HS Poff 0.1507 W, LS Psw 0.2332 W
-        # calibration_600k.plecs Run C: 600 kHz, Pout 10, 108 nH: valley ~2.7 A, peak ~16.8 A
-        #   (open-loop estimate; the same estimate matched Run A's scope within 0.1 A)
-        #   HS Pon 0.2529 W, HS Poff 0.0980 W, LS Psw 0.2336 W
+
+
         "hs_on":  [(7.6, 0.4774e-6), (12.0, 0.3177 / 600e3), (2.7, 0.2529 / 600e3)],
         "hs_off": [(16.5, 0.1591e-6), (26.2, 0.1507 / 600e3), (16.8, 0.0980 / 600e3)],
         "ls":     [(16.5, 0.3893e-6), (26.2, 0.2332 / 600e3), (16.8, 0.2336 / 600e3)],
     },
-    # EPC2066: one PLECS point (calibration_600k.plecs Run B: both FETs EPC2066, 600 kHz,
-    # Pout 20, 108 nH; valley ~12.2 A, peak ~26.3 A). Each term uses the EPC2067 curve
-    # shape scaled to match this point (energies per cycle = W / 600e3).
-    #   HS Pon 0.5295 W, HS Poff 0.2325 W, LS Psw 0.3825 W
-    # NOTE: only same-part pairs were simulated; mixed pairs (e.g. 2067 HS + 2066 LS)
-    # are approximate because each device's switching energy also depends on the
-    # output charge of the opposite device.
+
+
     "EPC2066": {"scale_of": "EPC2067",
                 "hs_on":  (12.2, 0.5295 / 600e3),
                 "hs_off": (26.3, 0.2325 / 600e3),
@@ -88,7 +60,6 @@ PROVISIONAL = set()
 
 
 def _fit(points):
-    """Return E(I) from calibration points: proportional (1 pt) or linear fit (>= 2)."""
     if len(points) == 1:
         i0, e0 = points[0]
         return lambda i: e0 * max(i, 0.0) / i0
@@ -118,25 +89,20 @@ EMODEL = _energy_models()
 
 
 def e_sw(part, kind, i_total, npar):
-    """Energy per cycle for npar paralleled devices sharing current i_total."""
     return npar * EMODEL[part][kind](i_total / npar)
 
 
-# ---------------------------------------------------------------- interleaved ripple
 SAMPLES = 2400
 
 
 @lru_cache(maxsize=None)
 def ripple_shape(n_ph, d_q):
-    """Summed AC inductor-current waveform of n_ph interleaved phases, each with
-    unit peak-to-peak triangular ripple, duty d. Returns (pp, rms, pp_of_charge)
-    where pp_of_charge is the p-p of integral(i) d(t/T) (for the C term)."""
     d = d_q / 1000.0
     t = np.arange(SAMPLES) / SAMPLES
     total = np.zeros(SAMPLES)
     for k in range(n_ph):
         x = (t - k / n_ph) % 1.0
-        tri = np.where(x < d, x / d, 1.0 - (x - d) / (1.0 - d))   # 0..1
+        tri = np.where(x < d, x / d, 1.0 - (x - d) / (1.0 - d))
         total += tri
     w = total - total.mean()
     q = np.cumsum(w) / SAMPLES
@@ -155,9 +121,7 @@ def cap_current_rms(n_ph, d, di):
     return di * float(np.sqrt(np.mean(w ** 2)))
 
 
-# ---------------------------------------------------------------- one design
 def evaluate(d, io):
-    """d: design dict. Returns loss breakdown dict at output current io (A)."""
     n = d["phases_active"](io) if callable(d.get("phases_active")) else d["N"]
     ind = INDS[d["L"]]
     s, p = d["Lser"], d["Lpar"]
@@ -169,23 +133,23 @@ def evaluate(d, io):
     fs = d["fs"]
 
     iph = io / n
-    # duty including DC drops (FET R_on + inductor DCR)
+
     duty = (VOUT + iph * (ron_l + r_l)) / (VIN - iph * (ron_h - ron_l))
-    # ripple from the on-interval: (Vin - Vout - drops) * D * T / L
+
     di = (VIN - VOUT - iph * (ron_h + r_l)) * duty / (l_eff * fs)
     i_pk, i_val = iph + di / 2, iph - di / 2
     irms2 = iph ** 2 + di ** 2 / 12
 
-    # FET conduction
+
     p_cond = n * irms2 * (ron_h * duty + ron_l * (1 - duty))
-    # FET switching (PLECS-calibrated energies)
+
     e_cycle = (e_sw(d["hs"], "hs_on", i_val, nh) + e_sw(d["hs"], "hs_off", i_pk, nh)
                + e_sw(d["ls"], "ls", i_pk, nl))
     p_sw = n * e_cycle * fs
-    # gate: Q_G * 5 V * f per physical FET
+
     p_gate = n * (nh * hs["qg"] + nl * ls["qg"]) * VGATE * fs
 
-    # inductors, per physical part (parallel parts share current and ripple)
+
     i_dc_part, di_part = iph / p, di / p
     iac2_part = di_part ** 2 / 12
     irms2_part = i_dc_part ** 2 + iac2_part
@@ -195,7 +159,7 @@ def evaluate(d, io):
     p_ac = nparts * ind["drac"] * math.sqrt(f_m) * iac2_part
     p_core = nparts * ind["p0"] * f_m ** ind["a"] * (di_part / 10.0) ** ind["b"]
 
-    # output capacitor bank (balanced sharing, P = ESR <i^2> / n)
+
     cap = CAPS[d["C"]]
     nc = d["nC"]
     i_c_rms = cap_current_rms(n, duty, di)
@@ -226,9 +190,7 @@ def eff_points(eta):
     return 15 * min(1.0, max(0.0, (eta - 0.82) / 0.10))
 
 
-# ---------------------------------------------------------------- sweep
 def min_caps(base, cap_id):
-    """Smallest cap count meeting RIPPLE_TARGET at 100 A (ripple ~ 1/n)."""
     trial = dict(base, C=cap_id, nC=1)
     r1 = evaluate(trial, 100)["ripple_pp"]
     return max(1, math.ceil(r1 / RIPPLE_TARGET))
@@ -251,7 +213,7 @@ def sweep():
                                 r100 = evaluate(base, 100)
                                 if not r100["isat_ok"]:
                                     continue
-                                # all loads must respect Isat too (worst is 100 A)
+
                                 for cap_id in CAPS:
                                     nc = min_caps(base, cap_id)
                                     dsg = dict(base, C=cap_id, nC=nc)
@@ -264,7 +226,6 @@ def sweep():
 
 
 def pareto(rows):
-    """Non-dominated designs on (eta max, cost min, vol min)."""
     rows = sorted(rows, key=lambda r: (-r["eta"], r["cost"], r["vol"]))
     front = []
     for r in rows:
@@ -281,7 +242,6 @@ def label(r):
     return f'N={r["N"]:2d} {lc:11s} fs={r["fs"]/1e3:5.0f}k {fets:16s} {r["nC"]:3d}x{r["C"]}'
 
 
-# ---------------------------------------------------------------- reports
 LOSS_KEYS = ["fet_cond", "fet_sw", "gate", "cap_esr", "ind_dcr", "ind_ac", "ind_core"]
 
 
@@ -330,14 +290,11 @@ def comparison_tables(d):
     return "\n".join(out)
 
 
-# ---------------------------------------------------------------- design to evaluate
-# Edit this once you pick a design; run with --design.
 DESIGN = dict(N=5, L="L4", Lser=1, Lpar=2, fs=600e3, hs="EPC2067", ls="EPC2067",
               nhs=1, nls=1, C="C2", nC=5)
 
 
 def check_against_plecs():
-    """Single-phase sanity test conditions (test1phase.plecs)."""
     d = dict(N=1, L="L3", Lser=1, Lpar=1, fs=1e6, hs="EPC2067", ls="EPC2067",
              nhs=1, nls=1, C="C3", nC=1)
     r = evaluate(d, 12.5)

@@ -1,12 +1,13 @@
 # Fdb version 3
-["pdflatex"] 1796452705 "/Users/wesleyhon/Documents/C115P/Final Project/report/report.tex" "report.pdf" "report" 1796452706
+["pdflatex"] 1796461269 "/Users/wesleyhon/Documents/C115P/Final Project/report/report.tex" "report.pdf" "report" 1796461271
+  "../figures//closedloop_load_step.png" 1796453051 353692 591082b99cc0612d4fcc156697c9f23e ""
   "../figures//eta_vs_load.png" 1796444589 70667 00169ac8c5ba6078e0680569f3af5896 ""
   "../figures//final_100A_output.png" 1796446043 88927 e809044a96d3855782bb797913fcd9ce ""
   "../figures//final_100A_phase_currents.png" 1796446043 55809 66cdd7c30c462547b1ed6f07c113f3d0 ""
   "../figures//loss_breakdown.png" 1796444589 69648 fddb2ae776123026c2535885baf70660 ""
   "../figures//schematic.pdf" 1796447136 63896 566ef2674d8564fb8a63b688ff737b38 ""
   "../figures//switching_sequence.png" 1796447136 69621 243a1247db8bc0e7b153aafa7f3a4979 ""
-  "/Users/wesleyhon/Documents/C115P/Final Project/report/report.tex" 1796452703 23212 fd094423eb95b79bfc3edefcde57a053 ""
+  "/Users/wesleyhon/Documents/C115P/Final Project/report/report.tex" 1796461268 26524 bf3993506bfb7282b775a5f33ecc286f ""
   "/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2022/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -122,9 +123,9 @@
   "/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1647878959 4410336 7d30a02e9fa9a16d7d1f8d037ba69641 ""
   "/usr/local/texlive/2022/texmf-var/web2c/pdftex/pdflatex.fmt" 1663128935 2826441 79408cedd297a2f161bb716ced87a352 ""
   "/usr/local/texlive/2022/texmf.cnf" 1647878952 577 209b46be99c9075fd74d4c0369380e8c ""
-  "report.aux" 1796452706 8794 fa637a16da65a258bebb0252f11588b2 "pdflatex"
-  "report.out" 1796452706 4124 4dc70f8f7e6eeb9d2824856356431f11 "pdflatex"
-  "report.tex" 1796452703 23212 fd094423eb95b79bfc3edefcde57a053 ""
+  "report.aux" 1796461270 9629 5aee22c879e9474022d730c5f15ff91d "pdflatex"
+  "report.out" 1796461270 4124 4dc70f8f7e6eeb9d2824856356431f11 "pdflatex"
+  "report.tex" 1796461268 26524 bf3993506bfb7282b775a5f33ecc286f ""
   (generated)
   "report.aux"
   "report.log"
