@@ -752,6 +752,20 @@ analysis converges, using \texttt{Tavg} in every averaging block.
 All five phases give identical FET losses (HS 0.0480 / 0.3221 / 0.1578\,W, LS 0.4975 / 0.2332\,W at 100\,A),
 which confirms current sharing.
 
+\subsection{Steady-state waveforms at 100\,A}
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[b]{0.38\linewidth}
+    \centering\includegraphics[width=\linewidth]{final_100A_output.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.58\linewidth}
+    \centering\includegraphics[width=\linewidth]{final_100A_phase_currents.png}
+  \end{minipage}
+  \caption{After the steady-state analysis at 100\,A. Left: load current (95.5--104.7\,A) and voltage
+  (0.9973--1.0044\,V, $\approx$ 7.1\,mV p-p at 3\,MHz). Right: the five phase currents, each 12.7--27.5\,A and
+  shifted by $T_s/5$.}
+\end{figure}
+
 \subsection{Results at all load points}
 Every load converged in three steady-state iterations, and all five phases gave identical FET readings.
 
@@ -800,6 +814,61 @@ Every load converged in three steady-state iterations, and all five phases gave 
   \item At light load about 90\,\% of the loss is fixed: switching ($\approx$ 2.76\,W), gate drive (0.51\,W) and
         inductor core loss (0.33\,W). Turning off phases at 10 and 25\,A would cut this.
   \item All ratings hold at every load: $T_j \le$ 25.2\,$^\circ$C, L4 peak $\le$ 13.71\,A $<$ 14.4\,A, $V_\mathrm{DS} \le$ 12\,V.
+\end{itemize}
+\end{keybox}
+
+\section{Analytical Estimate vs Procedure}
+
+\subsection{Datasheet-only model}
+The comparison uses an analytical estimate built only from the EPC2067 datasheet and the course part data, with
+no PLECS-fitted energies (\texttt{calc/analytical\_datasheet.py}). Currents come from the ideal buck equations;
+conduction, gate, inductor and capacitor losses use the same formulas as the procedure. Switching uses a gate-charge
+model:
+\begin{itemize}
+  \item Datasheet values: $Q_{GS2} = Q_{GS} - Q_{G(th)}$ = 5.3 $-$ 4.2 = 1.1\,nC, $Q_{GD}$ = 2\,nC,
+        $Q_{OSS}$(12\,V) $\approx$ 25\,nC (Fig.~6), plateau $V_{pl} = V_{th} + I/g_m$ with $V_{th} \approx$ 1.82\,V
+        and $g_m \approx$ 77\,A/V read from the gate-charge curve (Fig.~7, plateau 2.3\,V at 37\,A).
+  \item Gate drive: 5\,V, $R_{g,on}$ = 1.7 + 0.4\,$\Omega$, $R_{g,off}$ = 0.4 + 0.4\,$\Omega$ (EPC model defaults plus internal $R_G$).
+  \item High-side turn-on at the valley current $I_v$:
+        $E_{on} = \tfrac12 V_{in} I_v (t_{ri} + t_{fv}) + Q_{OSS} V_{in}$, with
+        $t_{ri} = Q_{GS2} R_{g,on}/(V_{dr} - V_{pl})$ and $t_{fv} = Q_{GD} R_{g,on}/(V_{dr} - V_{pl})$.
+  \item High-side turn-off at the peak current: $E_{off} = \tfrac12 V_{in} I_{pk} (t_{rv} + t_{fi})$, with
+        $t_{rv} = Q_{GD} R_{g,off}/V_{pl}$ and $t_{fi} = Q_{GS2} R_{g,off}/\tfrac12(V_{pl}+V_{th})$.
+  \item Low side: zero-voltage turn-on and turn-off, no reverse recovery ($Q_{RR}$ = 0), no dead-time
+        conduction (dt = 0) $\Rightarrow$ $E_{LS} \approx 0$.
+\end{itemize}
+
+\subsection{Comparison}
+\begin{center}
+\small
+\input{../calc/analytical_vs_procedure.tex}
+\end{center}
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+  \toprule
+  $\eta$ (\%) & 10\,A & 25\,A & 50\,A & 75\,A & 100\,A \\
+  \midrule
+  Analytical (datasheet) & 81.05 & 90.33 & 92.87 & 92.93 & 92.42 \\
+  Procedure (PLECS) & 71.50 & 85.46 & 90.28 & 91.17 & 91.08 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}[title=Why they differ]
+\begin{itemize}
+  \item Six of the seven categories agree within 0.01\,W, because both use the same currents and formulas.
+  \item The whole gap is FET switching (1.97 vs 3.57\,W at 100\,A). Per cycle at 100\,A: HS on 0.463 vs 0.537\,$\mu$J,
+        HS off 0.193 vs 0.263\,$\mu$J, LS 0 vs 0.389\,$\mu$J.
+  \item The LS term is the largest part (1.17\,W of the 1.60\,W gap). The EPC loss tables come from hard-switched
+        measurements and are looked up with the voltage the FET blocked before switching. With dt = 0 the LS turns on
+        just as the HS turns off, so PLECS charges it a hard turn-on energy ($\approx$ the $Q_{OSS}$ energy) every
+        cycle. In a real circuit with dead time the inductor current discharges the switch node first and the LS turns
+        on at zero voltage, but conducts through its reverse path for the dead time instead.
+  \item The HS terms differ less: the measured energies include parasitic effects and the nonlinear $C_{OSS}$ that the
+        linear gate-charge model only approximates.
+  \item At light load the gap grows in relative terms because switching is a fixed cost while $P_\mathrm{out}$ falls.
 \end{itemize}
 \end{keybox}
 

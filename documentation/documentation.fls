@@ -1315,6 +1315,16 @@ INPUT ./figures//fivephase_ssa_output.png
 INPUT figures//fivephase_ssa_output.png
 INPUT ./figures//fivephase_ssa_output.png
 INPUT ./figures//fivephase_ssa_output.png
+INPUT ./figures//final_100A_output.png
+INPUT ./figures//final_100A_output.png
+INPUT figures//final_100A_output.png
+INPUT ./figures//final_100A_output.png
+INPUT ./figures//final_100A_output.png
+INPUT ./figures//final_100A_phase_currents.png
+INPUT ./figures//final_100A_phase_currents.png
+INPUT figures//final_100A_phase_currents.png
+INPUT ./figures//final_100A_phase_currents.png
+INPUT ./figures//final_100A_phase_currents.png
 INPUT ./figures//eta_vs_load.png
 INPUT ./figures//eta_vs_load.png
 INPUT figures//eta_vs_load.png
@@ -1325,6 +1335,10 @@ INPUT ./figures//loss_breakdown.png
 INPUT figures//loss_breakdown.png
 INPUT ./figures//loss_breakdown.png
 INPUT ./figures//loss_breakdown.png
+INPUT ../calc/analytical_vs_procedure.tex
+INPUT ../calc/analytical_vs_procedure.tex
+INPUT ../calc/analytical_vs_procedure.tex
+INPUT ../calc/analytical_vs_procedure.tex
 INPUT documentation.aux
 INPUT ./documentation.out
 INPUT ./documentation.out
