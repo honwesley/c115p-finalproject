@@ -80,6 +80,11 @@
   \entry{Dec 3}{Averaging window set to $T_\mathrm{avg}$ = 100\,$T_\mathrm{rep}$: init code \texttt{Tavg = 100/fsw} (166.7\,$\mu$s); every Periodic Average / Periodic Impulse Average block uses \texttt{Tavg}. Steady-State Analysis system period changed to \texttt{Tavg}, show final cycles 2. First try (tol.\ $10^{-4}$, 50 init cycles) stopped after 4 init cycles with ``converged during initialization cycles'' and $T_j$ only 25.003\,$^\circ$C: thermal drift per 166.7\,$\mu$s ($\approx 9\times10^{-5}$ relative) was below the tolerance. Fixed with tol.\ $10^{-6}$ and 5 init cycles: 3 Newton iterations, max rel.\ error $1.5\times10^{-12}$. Results at 100\,A over the 100-cycle window: $T_j$ 25.133 / 25.184\,$^\circ$C; P1 HS cond 0.0480, $P_\mathrm{on}$ 0.3221, $P_\mathrm{off}$ 0.1578\,W; LS cond 0.4975, sw 0.2332\,W; P1 FET total 1.2585\,W (same as 1-cycle window). The example's ``Efficiency'' display (1 $-$ P1 loss/$P_\mathrm{in}$) is not used: it has P1 only, and the EPC model's switching energy is thermal-only, so source power excludes switching loss.}
   \entry{Dec 4}{Loss probes extended to all 10 FETs: HS/LS Switch chains copied for P2--P5, probes re-pointed (entry 1: $T_j$, gate-on cond., gate-off cond.; entry 2: cond., $E_\mathrm{on}$, $E_\mathrm{off}$; entry 3: switching loss). All five phases read identically. Added measurements (all \texttt{Tavg}): phase-current mux $\to$ Periodic Average (I\_DC, 5 values) and Product $\to$ Periodic Average $\to$ sqrt (I\_rms); ammeter in series with Cap.\ ESR $\to$ $i^2$ $\to$ avg $\to$ sqrt (iC,rms); ammeter in series with Fixed Load $\times$ $v_o$ $\to$ avg (Pout). Steady-State Analysis at 100\,A: 3 iterations, error $1.5\times10^{-12}$, 83 states.}
   \entry{Dec 4}{\textbf{100\,A procedure result.} Per FET (every phase): HS cond 0.0480, $P_\mathrm{on}$ 0.3221, $P_\mathrm{off}$ 0.1578\,W; LS cond 0.4975, sw 0.2332\,W; $T_j$ 25.133 / 25.184\,$^\circ$C. Phase I\_DC 20.023\,A, I\_rms 20.474\,A $\Rightarrow$ $\Delta I$ = $\sqrt{12(I_\mathrm{rms}^2-I_\mathrm{DC}^2)}$ = 14.80\,A (matches scope 12.7--27.5\,A). Per L4: $I_\mathrm{DC}$ 10.011, $I_\mathrm{rms}$ 10.237, $\Delta I_\mathrm{pp}$ 7.40, $I_\mathrm{pk}$ 13.71\,A. iC,rms 2.436\,A ($\langle i_C^2\rangle$ 5.94\,A$^2$). Pout 100.229\,W. Budget (calc/procedure\_budget.py): FET cond 2.728, FET sw 3.566, gate 0.513, L DCR 2.515, L AC 0.124, L core 0.367, cap ESR 0.005; total 9.816\,W $\Rightarrow$ \textbf{$\eta$ = 91.08\%} (13.6/15 pts). Analytical calculator: 9.797\,W, 91.08\%.}
+  \entry{Dec 4}{\textbf{75\,A procedure result} (SSA 3 iterations, error $5.5\times10^{-13}$; all phases identical). Per FET: HS cond 0.0276, $P_\mathrm{on}$ 0.2870, $P_\mathrm{off}$ 0.1290\,W; LS cond 0.2893, sw 0.2334\,W; $T_j$ 25.112 / 25.132\,$^\circ$C. Phase I\_DC 15.025, I\_rms 15.608\,A; per L4 7.51 / 7.80\,A, $\Delta I$ 7.32\,A, $I_\mathrm{pk}$ 11.17\,A. iC,rms 2.477\,A. Pout 75.246\,W. Budget: FET cond 1.585, sw 3.247, gate 0.513, L DCR 1.462, L AC 0.121, L core 0.358, cap 0.005; total 7.290\,W $\Rightarrow$ \textbf{$\eta$ = 91.17\%} (calculator 91.15\%).}
+  \entry{Dec 4}{\textbf{50\,A procedure result} (SSA 3 iterations, error $3.3\times10^{-13}$; all phases identical). Per FET: HS cond 0.0132, $P_\mathrm{on}$ 0.2533, $P_\mathrm{off}$ 0.1001\,W; LS cond 0.1399, sw 0.2336\,W; $T_j$ 25.093 / 25.094\,$^\circ$C. Phase I\_DC 10.010, I\_rms 10.847\,A; per L4 5.01 / 5.42\,A, $\Delta I$ 7.24\,A, $I_\mathrm{pk}$ 8.63\,A. iC,rms 2.518\,A. Pout 50.098\,W. Budget: FET cond 0.766, sw 2.935, gate 0.513, L DCR 0.706, L AC 0.118, L core 0.348, cap 0.005; total 5.391\,W $\Rightarrow$ \textbf{$\eta$ = 90.28\%} (calculator 90.28\%).}
+  \entry{Dec 4}{\textbf{25\,A procedure result} (SSA 3 iterations, error $4.3\times10^{-13}$; all phases identical). Per FET: HS cond 0.0047, $P_\mathrm{on}$ 0.2342, $P_\mathrm{off}$ 0.0710\,W; LS cond 0.0501, $P_\mathrm{on}$ 0.2338, \textbf{$P_\mathrm{off}$ 0.0124\,W} (new: LS turns off with negative current since the valley is $\approx -2$\,A; below the $-1$\,A table edge, so PLECS extrapolates, see 7.4), LS sw 0.2462\,W; $T_j$ 25.078 / 25.075\,$^\circ$C. Phase I\_DC 5.002, I\_rms 6.487\,A; per L4 2.50 / 3.24\,A, $\Delta I$ 7.16\,A, $I_\mathrm{pk}$ 6.08\,A. iC,rms 2.560\,A. Pout 25.015\,W. Budget: FET cond 0.274, sw 2.757, gate 0.513, L DCR 0.253, L AC 0.116, L core 0.339, cap 0.005; total 4.256\,W $\Rightarrow$ \textbf{$\eta$ = 85.46\%} (calculator 85.64\%; difference mostly the LS turn-off term the calculator does not model).}
+  \entry{Dec 4}{\textbf{10\,A procedure result} (SSA 3 iterations, error $1.1\times10^{-13}$; all phases identical). Per FET: HS cond 0.0023, $P_\mathrm{on}$ 0.2341, $P_\mathrm{off}$ 0.0535\,W; LS cond 0.0248, $P_\mathrm{on}$ 0.2339, $P_\mathrm{off}$ 0.0298\,W (LS sw 0.2637\,W; valley $\approx -5$\,A, table extrapolated); $T_j$ 25.073\,$^\circ$C. Phase I\_DC 1.999, I\_rms 4.561\,A; per L4 1.00 / 2.28\,A, $\Delta I$ 7.10\,A, $I_\mathrm{pk}$ 4.55\,A. iC,rms 2.585\,A. Pout 9.988\,W. Budget: FET cond 0.136, sw 2.757, gate 0.513, L DCR 0.125, L AC 0.114, L core 0.333, cap 0.005; total 3.982\,W $\Rightarrow$ \textbf{$\eta$ = 71.50\%} (calculator 72.28\%).}
+  \entry{Dec 4}{\textbf{All five loads measured.} $\eta$ = 71.50 / 85.46 / 90.28 / 91.17 / 91.08\% at 10 / 25 / 50 / 75 / 100\,A; procedure and calculator agree within 0.2 points at $\ge$ 25\,A and 0.8 points at 10\,A (LS turn-off energy at negative current not in the calculator). Max $T_j$ 25.18\,$^\circ$C (all loads $\ll$ 150\,$^\circ$C); max L4 $I_\mathrm{pk}$ 13.71\,A $<$ 14.4\,A. Light load is dominated by fixed switching + gate + core loss ($\approx$ 3.6\,W of 4.0\,W at 10\,A). Figures: figures/eta\_vs\_load.png, figures/loss\_breakdown.png (calc/plot\_procedure.py).}
 \end{description}
 
 % =====================================================================
@@ -141,17 +146,17 @@
   \toprule
   Quantity & 10\,A & 25\,A & 50\,A & 75\,A & 100\,A \\
   \midrule
-  FET conduction, all (W)   & \tbd & \tbd & \tbd & \tbd & 2.728 \\
-  FET switching, all (W)    & \tbd & \tbd & \tbd & \tbd & 3.566 \\
-  Max $T_j$ HS ($^\circ$C)  & \tbd & \tbd & \tbd & \tbd & 25.13 \\
-  Max $T_j$ LS ($^\circ$C)  & \tbd & \tbd & \tbd & \tbd & 25.18 \\
-  Peak $V_\mathrm{DS}$ (V)  & \tbd & \tbd & \tbd & \tbd & 12 \\
-  $I_\mathrm{DC}$ per inductor (A)   & \tbd & \tbd & \tbd & \tbd & 10.011 \\
-  $I_\mathrm{rms}$ per inductor (A)  & \tbd & \tbd & \tbd & \tbd & 10.237 \\
-  $\Delta I_\mathrm{pp}$ per inductor (A) & \tbd & \tbd & \tbd & \tbd & 7.40 \\
-  $I_\mathrm{pk}$ per inductor (A)   & \tbd & \tbd & \tbd & \tbd & 13.71 \\
-  $\langle i_C^2\rangle$ bank (A$^2$) & \tbd & \tbd & \tbd & \tbd & 5.936 \\
-  $\langle v_o i_o\rangle$ (W) & \tbd & \tbd & \tbd & \tbd & 100.23 \\
+  FET conduction, all (W)   & 0.136 & 0.274 & 0.766 & 1.585 & 2.728 \\
+  FET switching, all (W)    & 2.757 & 2.757 & 2.935 & 3.247 & 3.566 \\
+  Max $T_j$ HS ($^\circ$C)  & 25.07 & 25.08 & 25.09 & 25.11 & 25.13 \\
+  Max $T_j$ LS ($^\circ$C)  & 25.07 & 25.07 & 25.09 & 25.13 & 25.18 \\
+  Peak $V_\mathrm{DS}$ (V)  & 12 & 12 & 12 & 12 & 12 \\
+  $I_\mathrm{DC}$ per inductor (A)   & 0.999 & 2.501 & 5.005 & 7.512 & 10.011 \\
+  $I_\mathrm{rms}$ per inductor (A)  & 2.281 & 3.244 & 5.424 & 7.804 & 10.237 \\
+  $\Delta I_\mathrm{pp}$ per inductor (A) & 7.10 & 7.16 & 7.24 & 7.32 & 7.40 \\
+  $I_\mathrm{pk}$ per inductor (A)   & 4.55 & 6.08 & 8.63 & 11.17 & 13.71 \\
+  $\langle i_C^2\rangle$ bank (A$^2$) & 6.681 & 6.553 & 6.342 & 6.137 & 5.936 \\
+  $\langle v_o i_o\rangle$ (W) & 9.99 & 25.02 & 50.10 & 75.25 & 100.23 \\
   \bottomrule
 \end{tabular}
 
@@ -161,9 +166,9 @@
 
 \begin{tabular}{ll}
   \toprule
-  Calculated efficiency at 100\,A (\%) & \tbd \\
-  Total component cost (USD) & \tbd \\
-  Capacitor + inductor volume (mm$^3$) & \tbd \\
+  Calculated efficiency at 100\,A (\%) & 91.08 \\
+  Total component cost (USD) & 32.30 (10$\times$EPC2067 \$23.00, 10$\times$L4 \$9.00, 5$\times$C2 \$0.30) \\
+  Capacitor + inductor volume (mm$^3$) & 594 (L4 573 + C2 21) \\
   \bottomrule
 \end{tabular}
 

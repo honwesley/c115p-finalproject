@@ -752,41 +752,55 @@ analysis converges, using \texttt{Tavg} in every averaging block.
 All five phases give identical FET losses (HS 0.0480 / 0.3221 / 0.1578\,W, LS 0.4975 / 0.2332\,W at 100\,A),
 which confirms current sharing.
 
-\subsection{Results at 100\,A}
+\subsection{Results at all load points}
+Every load converged in three steady-state iterations, and all five phases gave identical FET readings.
+
 \begin{center}
 \small
-\begin{tabular}{lr}
+\begin{tabular}{lrrrrr}
   \toprule
-  Loss category & Power (W) \\
+  Loss (W) & 10\,A & 25\,A & 50\,A & 75\,A & 100\,A \\
   \midrule
-  FET conduction (10 FETs) & 2.728 \\
-  FET switching (10 FETs) & 3.566 \\
-  Gate drive & 0.513 \\
-  Inductor DCR (10$\times$L4) & 2.515 \\
-  Inductor AC winding & 0.124 \\
-  Inductor core & 0.367 \\
-  Capacitor ESR & 0.005 \\
+  FET conduction & 0.136 & 0.274 & 0.766 & 1.585 & 2.728 \\
+  FET switching & 2.757 & 2.757 & 2.935 & 3.247 & 3.566 \\
+  Gate drive & 0.513 & 0.513 & 0.513 & 0.513 & 0.513 \\
+  Inductor DCR & 0.125 & 0.253 & 0.706 & 1.462 & 2.515 \\
+  Inductor AC winding & 0.114 & 0.116 & 0.118 & 0.121 & 0.124 \\
+  Inductor core & 0.333 & 0.339 & 0.348 & 0.358 & 0.367 \\
+  Capacitor ESR & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 \\
   \midrule
-  Total & 9.816 \\
-  $P_\mathrm{out}$ & 100.229 \\
-  $\eta = P_\mathrm{out}/(P_\mathrm{out}+P_\mathrm{loss})$ & \textbf{91.08\,\%} \\
-  \bottomrule
-\end{tabular}
-\hspace{1.5em}
-\begin{tabular}{lr}
-  \toprule
-  Measured (100\,A) & Value \\
+  Total loss & 3.982 & 4.256 & 5.391 & 7.290 & 9.816 \\
+  $P_\mathrm{out}$ & 9.988 & 25.015 & 50.098 & 75.246 & 100.229 \\
+  $\eta$ (\%) & \textbf{71.50} & \textbf{85.46} & \textbf{90.28} & \textbf{91.17} & \textbf{91.08} \\
+  Calculator $\eta$ (\%) & 72.28 & 85.64 & 90.28 & 91.15 & 91.08 \\
   \midrule
-  Phase $I_\mathrm{DC}$ / $I_\mathrm{rms}$ & 20.023 / 20.474\,A \\
-  Per L4 $I_\mathrm{DC}$ / $I_\mathrm{rms}$ & 10.011 / 10.237\,A \\
-  Per L4 $\Delta I_\mathrm{pp}$ / $I_\mathrm{pk}$ & 7.40 / 13.71\,A \\
-  Cap bank $i_{C,\mathrm{rms}}$ & 2.436\,A \\
-  $T_j$ HS / LS & 25.13 / 25.18\,$^\circ$C \\
+  Per L4 $I_\mathrm{DC}$ / $I_\mathrm{rms}$ (A) & 1.00 / 2.28 & 2.50 / 3.24 & 5.01 / 5.42 & 7.51 / 7.80 & 10.01 / 10.24 \\
+  Per L4 $\Delta I_\mathrm{pp}$ / $I_\mathrm{pk}$ (A) & 7.10 / 4.55 & 7.16 / 6.08 & 7.24 / 8.63 & 7.32 / 11.17 & 7.40 / 13.71 \\
+  Cap bank $i_{C,\mathrm{rms}}$ (A) & 2.585 & 2.560 & 2.518 & 2.477 & 2.436 \\
+  Max $T_j$ ($^\circ$C) & 25.07 & 25.08 & 25.09 & 25.13 & 25.18 \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-The analytical calculator predicted 9.797\,W and 91.08\,\%, within 0.2\,\% of the procedure total. FET switching
-(36\,\%) and FET conduction plus inductor DCR (54\,\% together) dominate; the capacitor bank is negligible.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.46\linewidth]{eta_vs_load.png}\hfill
+  \includegraphics[width=0.5\linewidth]{loss_breakdown.png}
+  \caption{Left: efficiency from the PLECS procedure and from the analytical calculator. Right: loss
+  breakdown by load.}
+\end{figure}
+
+\begin{keybox}[title=Observations]
+\begin{itemize}
+  \item Peak efficiency is 91.2\,\% at 75\,A; 91.08\,\% at 100\,A gives about 13.6 of 15 efficiency points.
+  \item Above 25\,A the procedure and the calculator agree within 0.2 points. At 10\,A the procedure is 0.8 points
+        lower: the low-side FET turns off with negative current (valley $\approx -2$\,A at 25\,A, $\approx -5$\,A at
+        10\,A), which adds a turn-off loss (0.012 and 0.030\,W per FET) that the calculator does not include.
+        That current is below the $-1$\,A edge of the EPC loss table, so PLECS extrapolates it.
+  \item At light load about 90\,\% of the loss is fixed: switching ($\approx$ 2.76\,W), gate drive (0.51\,W) and
+        inductor core loss (0.33\,W). Turning off phases at 10 and 25\,A would cut this.
+  \item All ratings hold at every load: $T_j \le$ 25.2\,$^\circ$C, L4 peak $\le$ 13.71\,A $<$ 14.4\,A, $V_\mathrm{DS} \le$ 12\,V.
+\end{itemize}
+\end{keybox}
 
 \end{document}

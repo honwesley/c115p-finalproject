@@ -23,4 +23,4 @@
 \contentsline {subsection}{\numberline {7.2}Results}{15}{subsection.7.2}%
 \contentsline {section}{\numberline {8}Loss Measurement (Standard Procedure)}{21}{section.8}%
 \contentsline {subsection}{\numberline {8.1}Measurement setup}{21}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Results at 100\,A}{22}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.2}Results at all load points}{22}{subsection.8.2}%

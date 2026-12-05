@@ -34,10 +34,18 @@ MEAS = {
     100: dict(hs_cond=0.0480, hs_on=0.3221, hs_off=0.1578, ls_cond=0.4975, ls_sw=0.2332,
               tj_hs=25.1332, tj_ls=25.1844, iph_dc=20.0229, iph_rms=20.4737,
               dI_scope=None, ic_rms=2.4363, pout=100.2293),
-    75: None,
-    50: None,
-    25: None,
-    10: None,
+    75: dict(hs_cond=0.0276, hs_on=0.2870, hs_off=0.1290, ls_cond=0.2893, ls_sw=0.2334,
+              tj_hs=25.1119, tj_ls=25.1319, iph_dc=15.0246, iph_rms=15.6083,
+              dI_scope=None, ic_rms=2.4773, pout=75.2464),
+    50: dict(hs_cond=0.0132, hs_on=0.2533, hs_off=0.1001, ls_cond=0.1399, ls_sw=0.2336,
+              tj_hs=25.0925, tj_ls=25.0942, iph_dc=10.0098, iph_rms=10.8474,
+              dI_scope=None, ic_rms=2.5184, pout=50.0979),
+    25: dict(hs_cond=0.0047, hs_on=0.2342, hs_off=0.0710, ls_cond=0.0501, ls_sw=0.2462,
+              tj_hs=25.0782, tj_ls=25.0748, iph_dc=5.0015, iph_rms=6.4870,
+              dI_scope=None, ic_rms=2.5599, pout=25.0150),   # LS sw = Pon 0.2338 + Poff 0.0124 (valley < 0 A)
+    10: dict(hs_cond=0.0023, hs_on=0.2341, hs_off=0.0535, ls_cond=0.0248, ls_sw=0.2637,
+              tj_hs=25.0731, tj_ls=25.0728, iph_dc=1.9988, iph_rms=4.5613,
+              dI_scope=None, ic_rms=2.5848, pout=9.9881),    # LS sw = Pon 0.2339 + Poff 0.0298
 }
 
 

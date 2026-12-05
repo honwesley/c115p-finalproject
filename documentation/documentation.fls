@@ -1315,6 +1315,16 @@ INPUT ./figures//fivephase_ssa_output.png
 INPUT figures//fivephase_ssa_output.png
 INPUT ./figures//fivephase_ssa_output.png
 INPUT ./figures//fivephase_ssa_output.png
+INPUT ./figures//eta_vs_load.png
+INPUT ./figures//eta_vs_load.png
+INPUT figures//eta_vs_load.png
+INPUT ./figures//eta_vs_load.png
+INPUT ./figures//eta_vs_load.png
+INPUT ./figures//loss_breakdown.png
+INPUT ./figures//loss_breakdown.png
+INPUT figures//loss_breakdown.png
+INPUT ./figures//loss_breakdown.png
+INPUT ./figures//loss_breakdown.png
 INPUT documentation.aux
 INPUT ./documentation.out
 INPUT ./documentation.out

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.13)  4 DEC 2026 20:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.9.13)  4 DEC 2026 20:27
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -990,32 +990,33 @@ File: figures//fivephase_ssa_output.png Graphic file (type png)
 Package pdftex.def Info: figures//fivephase_ssa_output.png  used on input line 727.
 (pdftex.def)             Requested size: 234.8775pt x 275.4409pt.
  [20] [21 <./figures//fivephase_ssa_output.png>]
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\leavevmode@ifvmode' on input line 755.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                \kern 1.82538pt
-(hyperref)                removed on input line 755.
-
-[22] (./documentation.aux)
+<figures//eta_vs_load.png, id=347, 245.718pt x 173.448pt>
+File: figures//eta_vs_load.png Graphic file (type png)
+<use figures//eta_vs_load.png>
+Package pdftex.def Info: figures//eta_vs_load.png  used on input line 787.
+(pdftex.def)             Requested size: 216.09045pt x 152.54207pt.
+<figures//loss_breakdown.png, id=348, 260.172pt x 187.902pt>
+File: figures//loss_breakdown.png Graphic file (type png)
+<use figures//loss_breakdown.png>
+Package pdftex.def Info: figures//loss_breakdown.png  used on input line 788.
+(pdftex.def)             Requested size: 234.8775pt x 169.64352pt.
+ [22 <./figures//eta_vs_load.png> <./figures//loss_breakdown.png>] [23] (./documentation.aux)
 Package rerunfilecheck Info: File `documentation.out' has not changed.
-(rerunfilecheck)             Checksum: C3F0CBD9B8FEB16F13F653FB314AFD74;3348.
+(rerunfilecheck)             Checksum: 13941EFE617C288CCF67F18D799A2BCE;3409.
  ) 
 Here is how much of TeX's memory you used:
- 35310 strings out of 478268
- 737608 string characters out of 5846347
+ 35337 strings out of 478268
+ 738190 string characters out of 5846347
  1036204 words of memory out of 5000000
- 52686 multiletter control sequences out of 15000+600000
- 553501 words of font info for 172 fonts, out of 8000000 for 9000
+ 52701 multiletter control sequences out of 15000+600000
+ 553833 words of font info for 176 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  90i,12n,99p,1073b,924s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}</usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmbx9.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmex10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmmi8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr12.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmr9.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmri10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmsy8.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></usr/local/texlive/2022/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on documentation.pdf (22 pages, 1824192 bytes).
+Output written on documentation.pdf (23 pages, 1931340 bytes).
 PDF statistics:
- 457 PDF objects out of 1000 (max. 8388607)
- 336 compressed objects within 4 object streams
- 81 named destinations out of 1000 (max. 500000)
- 48573 words of extra memory for PDF output out of 51595 (max. 10000000)
+ 466 PDF objects out of 1000 (max. 8388607)
+ 340 compressed objects within 4 object streams
+ 83 named destinations out of 1000 (max. 500000)
+ 48583 words of extra memory for PDF output out of 51595 (max. 10000000)
 
