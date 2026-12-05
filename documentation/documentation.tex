@@ -872,4 +872,39 @@ model:
 \end{itemize}
 \end{keybox}
 
+\section{Closed-Loop Control (Extra Credit)}
+\texttt{plecs/final5phase\_closedloop.plecs} is a copy of the final model with an output-voltage loop. The D constant is
+replaced by $d = D_0 + G_c(s)(V_\mathrm{ref} - v_o)$, limited to 0.02--0.5 and fed to all five phase-shifted PWM blocks.
+$v_o$ comes from the voltmeter through a Goto/From pair (tag \texttt{Vout}, both local).
+
+\begin{center}
+\small
+\begin{tabular}{ll}
+  \toprule
+  Compensator & type III: $G_c = K(1+s/\omega_{z1})(1+s/\omega_{z2})/[s(1+s/\omega_{p1})(1+s/\omega_{p2})]$ \\
+  Values & $K = 2\times10^4$, $f_z$ = 80, 114\,kHz, $f_p$ = 1.2, 2\,MHz, $D_0$ = 0.0855, $V_\mathrm{ref}$ = 1.0\,V \\
+  Design model & averaged buck: $L/5$, 90\,$\mu$F, 0.8\,m$\Omega$ ESR, 0.5\,m$\Omega$ series, 0.3\,$\mu$s delay \\
+  Margins & 50\,A: $f_c$ 107\,kHz, PM 87$^\circ$; 100\,A: $f_c$ 42\,kHz, PM 98$^\circ$; GM $>$ 20\,dB \\
+  Load step & Rstep = 20\,m$\Omega$ + ideal switch across the load; on at 200\,$\mu$s, off at 400\,$\mu$s; Io = 50 \\
+  Run & normal transient, stop time 600\,$\mu$s \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{closedloop_load_step.png}
+  \caption{50\,$\rightarrow$\,100\,$\rightarrow$\,50\,A load step: full run, step up and step down.}
+\end{figure}
+
+\begin{keybox}[title=Result]
+\begin{itemize}
+  \item Step up: $v_o$ dips to 0.745\,V ($-$255\,mV), overshoots to 1.068\,V, and is back within $\pm$10\,mV after $\approx$ 17\,$\mu$s.
+  \item Step down: $v_o$ peaks at 1.335\,V ($+$335\,mV), undershoots to 0.855\,V, and is back within $\pm$10\,mV after $\approx$ 17\,$\mu$s.
+  \item There is no steady-state error. The first spike is set by the 90\,$\mu$F bank. The step down is worse because the
+        inductor current can only fall at $V_o/(L/5) \approx$ 46\,A/$\mu$s.
+  \item Build issues: From/Goto visibility mismatch, off step needing $-1$, and Sum signs $-+$.
+\end{itemize}
+\end{keybox}
+
 \end{document}

@@ -88,7 +88,7 @@ Plecs {
   Schematic {
     Location      [-253, -1018; 708, -76]
     ZoomFactor    0.770502
-    SliderPosition [48, 0]
+    SliderPosition [62, 0]
     ShowBrowser   off
     BrowserWidth  100
     Component {
@@ -167,7 +167,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time (s)"
@@ -4252,7 +4252,7 @@ Plecs {
       TimeRange     "0.0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time / s"
@@ -6764,11 +6764,6 @@ Plecs {
       DstTerminal   1
     }
     Annotation {
-      Name          "<html><body>\n<p align=\"center\">Synchronous buck conver"
-"ter</p>\n<p align=\"center\">test model for EPC GaN FETs</p></body></html>"
-      Position      [150, 30]
-    } 
-    Annotation {
       Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
       Position      [1020, 160]
     } 
@@ -6795,14 +6790,6 @@ Plecs {
       Name          "<html><body>\n<p align=\"center\">Input Power (W)</p></bo"
 "dy></html>"
       Position      [1055, 1035]
-    } 
-    Annotation {
-      Name          "<html><body>\n<p align=\"center\">Model initialization co"
-"de can be accessed with Ctrl+E, </p>\n<p align=\"center\">or from the Simulat"
-"ion &gt; Simulation parameters... menu</p>\n<p align=\"center\"> </p>\n<p ali"
-"gn=\"center\">To run a Steady-State Analysis go to the</p>\n<p align=\"center"
-"\">Simulation &gt; Analysis tools... menu</p></body></html>"
-      Position      [450, 40]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"

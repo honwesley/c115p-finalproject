@@ -1,0 +1,32 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[americancurrents]{circuitikz}
+\ctikzset{bipoles/length=0.9cm}
+\begin{document}
+\begin{circuitikz}[font=\small, line width=0.6pt]
+\draw (0,0) to[V, l_={$V_\mathrm{in}=12$\,V}, invert] (0,4.4) -- (3,4.4);
+\draw[dashed, gray] (1.7,-0.45) rectangle (9.3,5.25);
+\node[gray, anchor=north west] at (1.75,5.2) {Phase $k$ ($k = 1,\ldots,5$): PWM carrier shifted $(k-1)\cdot 72^\circ$};
+\draw (3,4.4) to[Tnmos, mirror] (3,2.2) to[Tnmos, mirror] (3,0);
+\node[anchor=west, align=left] at (3.45,3.6) {$Q_{\mathrm{H}k}$: EPC2067\\[-2pt]\scriptsize $R_\mathrm{on}$ 1.3\,m$\Omega$, $Q_G$ 17.1\,nC};
+\node[anchor=west, align=left] at (3.45,0.85) {$Q_{\mathrm{L}k}$: EPC2067\\[-2pt]\scriptsize gate $= \overline{Q_{\mathrm{H}k}}$};
+\node[circ] at (3,2.2) {};
+\node[anchor=east] at (2.9,2.5) {$v_{\mathrm{sw},k}$};
+\draw (3,2.2) -- (6.0,2.2);
+\draw (6.0,2.2) -- (6.0,2.95) to[L, l={L4}] (8.2,2.95) -- (8.2,2.2);
+\draw (6.0,2.2) -- (6.0,1.45) to[L, l_={L4}] (8.2,1.45) -- (8.2,2.2);
+\node[align=center, font=\scriptsize] at (7.4,0.62) {2$\times$L4 in parallel, each\\216\,nH, 2.4\,m$\Omega$, $I_\mathrm{sat}$ 14.4\,A\\(PLECS: 108\,nH + 1.2\,m$\Omega$)};
+\draw (8.2,2.2) to[ammeter, l={$i_{L,k}$}] (10.6,2.2);
+\draw (10.6,2.2) -- (10.6,4.4) -- (14.8,4.4);
+\draw (10.6,2.2) -- (10.6,0);
+\draw (0,0) -- (14.8,0);
+\draw[<-, gray] (10.65,4.4) -- ++(0,0.55) node[above, font=\scriptsize] {phases 2--5 join here};
+\draw (12.2,4.4) to[C] (12.2,2.6) to[R] (12.2,0.6) -- (12.2,0);
+\node[anchor=west, font=\scriptsize, align=left] at (12.4,2.6) {$5\times$C2\\18\,$\mu$F, 4\,m$\Omega$ each\\bank: 90\,$\mu$F,\\0.8\,m$\Omega$};
+\draw (14.8,4.4) to[R] (14.8,0);
+\node[anchor=west, font=\scriptsize, align=left] at (15.0,2.2) {$R_\mathrm{load} = 1/I_o$\\$v_o = 1.00$\,V};
+\node[ground] at (0,0) {};
+\node[anchor=north west, font=\scriptsize, gray] at (1.7,-0.5) {All FETs: EPC PLECS model v1.0.0, HS and PCB thermal ports at 25\,$^\circ$C, $R_{g,\mathrm{on}}$ = 1.7\,$\Omega$, $R_{g,\mathrm{off}}$ = 0.4\,$\Omega$.};
+\end{circuitikz}
+\end{document}

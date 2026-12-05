@@ -17,72 +17,99 @@
 
 \graphicspath{{../figures/}}       % figures live in the project's figures folder
 \sisetup{detect-all}
-\captionsetup{font=small,labelfont=bf}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{6pt}
+\setlength{\intextsep}{6pt}
 
 % Gray italic note marking text still to be written. Search for \todo before submitting.
 \newcommand{\todo}[1]{{\color{gray}\itshape[#1]}}
-% Empty table cell to fill in later
 \newcommand{\tbd}{\textcolor{gray}{--}}
-% Placeholder box for a figure that does not exist yet
-\newcommand{\figbox}[1]{\fbox{\parbox[c][1.6in][c]{0.8\linewidth}{\centering\todo{#1}}}}
+\newcommand{\figbox}[1]{\fbox{\parbox[c][1.4in][c]{0.8\linewidth}{\centering\todo{#1}}}}
 
-\title{\vspace{-0.6in}\textbf{ECE C115P Final Project}\\[2pt]
+\title{\vspace{-0.7in}\textbf{ECE C115P Final Project}\\[2pt]
 \large 12\,V to 1\,V, 100\,A Point-of-Load Converter}
 \author{Wesley Hon \quad|\quad UID: 206\,657\,171 \quad|\quad honwesley@g.ucla.edu\\
-\small Contributions: working alone}
-\date{\vspace{-0.3in}}
+\small Group: honwesley \quad|\quad Contributions: working alone (all design, simulation and writing)}
+\date{\vspace{-0.35in}}
 
 \begin{document}
 \maketitle
 
 % =====================================================================
 \section{Introduction and Requirements}
-\todo{2--3 sentences: 12\,V $\rightarrow$ 1.00 $\pm$ 0.01\,V at 10/25/50/75/100\,A,
-$<$ 10\,mV p-p ripple at 100\,A, FETs $<$ 40\,V, inductors $<$ $I_\mathrm{sat}$, cost $\le$ \$50.
-State headline results: $\eta$ at 100\,A, cost, passive volume.}
+The converter steps an ideal 12\,V input down to $1.00 \pm 0.01$\,V at 10, 25, 50, 75 and 100\,A, with less than
+10\,mV peak-to-peak output ripple at 100\,A, every FET below its 40\,V rating, every inductor below $I_\mathrm{sat}$
+and a total component cost of at most \$50. The final design is a five-phase interleaved synchronous buck at
+600\,kHz using EPC2067 GaN FETs. Following the Standard Loss-Calculation Procedure, it reaches a calculated
+efficiency of \textbf{91.08\,\%} at 100\,A, with a total cost of \textbf{\$32.30} and a passive volume of
+\textbf{594\,mm$^3$} (168\,W/cm$^3$). All requirements are met at all five loads.
 
 % =====================================================================
 \section{Converter Architecture and Switching Scheme}
 
 \subsection{Topology Selection and Justification}
-\todo{Chosen topology (e.g.\ $N$-phase interleaved buck), phase count, $f_s$, and why:
-current sharing below $I_\mathrm{sat}$, ripple cancellation, cost limit. Mention alternatives considered.}
+A synchronous buck is the natural choice for a 12:1 non-isolated step-down. A single phase is not practical at
+100\,A: the largest inductor saturates at 30\,A, and one phase would need a very large output capacitor to stay below
+10\,mV. Splitting the current over $N$ interleaved phases keeps each inductor below $I_\mathrm{sat}$ and cancels
+much of the ripple, because the output sees an effective ripple frequency of $N f_s$.
+
+I chose the phase count, switching frequency and parts with a Python loss calculator (Section~5.1) that evaluated
+every combination of 3--12 phases, 0.2--2\,MHz, both FETs in each position (one or two low-side devices),
+all five inductors (single, two in series or two in parallel) and all three capacitors, with the capacitor count
+sized for the ripple limit. It kept the 6{,}976 designs that meet every requirement within \$50 and then
+compared efficiency, cost and volume. Five phases with two L4 inductors in parallel per phase at 600\,kHz give a good
+balance. Efficiency is high (91\,\%), each L4 carries 10\,A DC with 13.7\,A peak (below 14.4\,A), and the cost is
+low (\$32.30). Six phases at 400\,kHz would reach $\approx$ 92\,\%, but would add 20\,\% to both cost and volume,
+which lowers the overall design score.
 
 \subsection{Labeled Schematic}
-\begin{figure}[H]
+Figure~\ref{fig:schematic} shows one phase with every part labeled and the shared output stage. Each phase has
+an EPC2067 high-side and low-side FET and two L4 inductors in parallel. The five phases feed one bank of five C2
+capacitors and the load resistor.
+\begin{figure}[!htbp]
   \centering
-  \figbox{Figure 1: PLECS schematic with every part labeled (part number, value, ESR/DCR).}
-  % \includegraphics[width=\linewidth]{schematic.pdf}
-  \caption{Labeled converter schematic.}
+  \includegraphics[width=0.94\linewidth]{schematic.pdf}
+  \caption{Labeled schematic of one phase and the shared output stage. Phases 1--5 are identical and connect at
+  $V_\mathrm{in}$, ground and the output node. In PLECS each phase is a subsystem (P1--P5).}
   \label{fig:schematic}
 \end{figure}
 
 \subsection{Switching Sequence}
-\begin{figure}[H]
+Each phase is driven by its own symmetrical (triangle-carrier) PWM block with natural sampling and a dead-time block
+set to zero, giving ideal complementary gates ($Q_{\mathrm{L}k} = \overline{Q_{\mathrm{H}k}}$). The carriers are
+shifted by 0, 0.2, 0.4, 0.6 and 0.8 of a period (72$^\circ$ steps). An earlier version used one PWM block with
+transport delays for the phase shift; the delays added nanosecond pulse-width errors that unbalanced the phases by
+up to 8\,A, so separate carriers were used instead.
+\begin{figure}[!htbp]
   \centering
-  \figbox{Figure 2: gate timing for high-side/low-side of each phase, duty cycle,
-  $360^\circ/N$ phase offsets. Ideal complementary switching, no dead-time.}
-  % \includegraphics[width=\linewidth]{switching_sequence.pdf}
-  \caption{Switching sequence.}
+  \includegraphics[width=0.8\linewidth]{switching_sequence.png}
+  \caption{Gate sequence at 100\,A over two switching periods. Each low-side gate is the complement of its high-side
+  gate (only $Q_\mathrm{L1}$ shown).}
   \label{fig:switching}
 \end{figure}
 
 \subsection{Operating Settings at Each Load Point}
-\todo{Explain how $V_\mathrm{out}$ is held at 1.00 $\pm$ 0.01\,V at each load.}
+The converter runs open loop, so the duty cycle is set separately at each load. The ideal duty $V_o/V_\mathrm{in} =
+1/12$ is raised to cover the conduction drops,
+$D = \left(V_o + I_\mathrm{ph}(R_\mathrm{on} + R_\mathrm{DCR})\right)/\left(V_\mathrm{in} - I_\mathrm{ph}(R_{\mathrm{on},H} - R_{\mathrm{on},L})\right)$,
+with $I_\mathrm{ph} = I_o/5$. The load is a resistor $R_\mathrm{load} = 1/I_o$. In the model, the variable
+\texttt{Io} selects the load point and looks up both $D$ and $R_\mathrm{load}$. All five phases stay active at every
+load. Every load point lands within the $\pm$10\,mV band (Table~\ref{tab:settings}).
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{Operating settings at each load point (12\,V input).}
+  \caption{Operating settings and measured output at each load point (12\,V input, $f_s$ = 600\,kHz).}
   \label{tab:settings}
-  \begin{tabular}{ccccc}
+  \begin{tabular}{cccccc}
     \toprule
-    $I_o$ (A) & Duty cycle & Active phases & $\langle V_\mathrm{out}\rangle$ (V) & Within $\pm$10\,mV? \\
+    $I_o$ (A) & Duty cycle $D$ & Active phases & $\langle V_\mathrm{out}\rangle$ (V) & Ripple (mV p-p) & Within $\pm$10\,mV? \\
     \midrule
-    10  & \tbd & \tbd & \tbd & \tbd \\
-    25  & \tbd & \tbd & \tbd & \tbd \\
-    50  & \tbd & \tbd & \tbd & \tbd \\
-    75  & \tbd & \tbd & \tbd & \tbd \\
-    100 & \tbd & \tbd & \tbd & \tbd \\
+    10  & 0.0837 & 5 & 0.999 & 7.4 & yes \\
+    25  & 0.0844 & 5 & 1.000 & 7.3 & yes \\
+    50  & 0.0855 & 5 & 1.001 & 7.1 & yes \\
+    75  & 0.0866 & 5 & 1.001 & 7.1 & yes \\
+    100 & 0.0876 & 5 & 1.001 & 7.0 & yes \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -91,196 +118,324 @@ current sharing below $I_\mathrm{sat}$, ripple cancellation, cost limit. Mention
 \section{Component Selection}
 
 \subsection{GaN FET Comparison and Selection}
-\todo{EPC2066 vs EPC2067 at the same operating point, high side and low side.
-Chosen part per position and why.}
+Both FETs were simulated in the same single-phase PLECS test (12\,V, 600\,kHz, 108\,nH, $\approx$ 20\,A per phase,
+EPC default gate resistances, 25\,$^\circ$C ports). Table~\ref{tab:fet} gives the loss of one device in each position.
+Gate loss is $Q_G \cdot 5\,\mathrm{V} \cdot f_s$.
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{FET comparison at the same operating point (\todo{state $I_o$, $f_s$}).}
+  \caption{FET comparison at the same operating point (one phase, 20\,A, 600\,kHz, 12\,V).}
   \label{tab:fet}
   \begin{tabular}{llccccc}
     \toprule
     Position & Part & $P_\mathrm{cond}$ (W) & $P_\mathrm{sw}$ (W) & $P_\mathrm{gate}$ (W) & Total (W) & Cost (\$) \\
     \midrule
-    High side & EPC2066 & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    High side & EPC2067 & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Low side  & EPC2066 & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Low side  & EPC2067 & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    High side & EPC2066 & 0.026 & 0.762 & 0.075 & 0.863 & 3.00 \\
+    High side & \textbf{EPC2067} & 0.042 & 0.468 & 0.051 & \textbf{0.561} & \textbf{2.30} \\
+    Low side  & EPC2066 & 0.283 & 0.383 & 0.075 & 0.741 & 3.00 \\
+    Low side  & \textbf{EPC2067} & 0.452 & 0.233 & 0.051 & \textbf{0.737} & \textbf{2.30} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
+The high side conducts only 8.8\,\% of the time, so switching loss dominates. EPC2066's 1.6$\times$ larger output
+charge and switching energy outweigh its lower $R_\mathrm{on}$, and EPC2067 saves 0.30\,W per phase. On the low side,
+EPC2066's lower conduction loss is cancelled by its higher switching and gate loss, so the two parts are within
+0.004\,W of each other, and EPC2067 is \$0.70 cheaper. \textbf{EPC2067 is used in both positions}, for 10 FETs in
+total (\$23.00).
+
 \subsection{FET Rating Checks}
-\todo{Peak $V_\mathrm{DS}$ of every FET $<$ 40\,V; junction temperatures $\le$ 150\,$^\circ$C at all loads;
-currents within loss-table ranges.}
+In the ideal PLECS model $V_\mathrm{DS}$ switches cleanly between 0 and 12\,V, so the peak stress on every FET is
+12\,V, 30\,\% of the 40\,V rating. The steady-state junction temperatures are at most 25.18\,$^\circ$C
+(Table~ef{tab:losses}), far below 150\,$^\circ$C, because both thermal ports are held at 25\,$^\circ$C and each
+FET dissipates under 0.75\,W. Phase currents range from $-5$ to 27.5\,A, inside the EPC loss tables except at 10
+and 25\,A. There the inductor valley current ($-5.1$ and $-2.1$\,A) falls below the tables' $-1$\,A lower edge, and
+PLECS extrapolates the low-side turn-off energy.
 
 \subsection{Passive Component Comparison and Selection}
-\todo{At least two inductor options (and capacitor options). Chosen parts, quantities,
-series/parallel arrangement.}
+Table~\ref{tab:inductor} compares inductor options for the same five-phase, 600\,kHz, EPC2067 design at 100\,A.
+L4's high inductance keeps the ripple small, and two in parallel halve both the current and the DCR. Every
+single-part option saturates. 2$\times$L3 in parallel also passes, but it has twice the ripple (30.6\,A p-p per phase),
+higher AC and core loss, and 0.7 points lower efficiency at the same cost and volume.
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{Inductor comparison at 100\,A (\todo{state $N$, $f_s$}).}
+  \caption{Inductor comparison at 100\,A (5 phases, 600\,kHz, EPC2067; currents per physical part, losses for all parts).}
   \label{tab:inductor}
-  \begin{tabular}{lccccccc}
+  \begin{tabular}{lcccccccc}
     \toprule
-    Option & $\Delta I_\mathrm{pp}$ (A) & $I_\mathrm{pk}$ / $I_\mathrm{sat}$ (A) & $P_\mathrm{DCR}$ (W) & $P_\mathrm{ac}$ (W) & $P_\mathrm{core}$ (W) & Vol.\ (mm$^3$) & Cost (\$) \\
+    Option per phase & $L_\mathrm{eff}$ (nH) & $\Delta I_\mathrm{pp}$ (A) & $I_\mathrm{pk}$ / $I_\mathrm{sat}$ (A) & $P_\mathrm{DCR}$ (W) & $P_\mathrm{ac}$ (W) & $P_\mathrm{core}$ (W) & $\eta$ (\%) & OK? \\
     \midrule
-    \todo{Option A} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    \todo{Option B} & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    \textbf{2$\times$L4 parallel} & 108 & 7.4 & 13.7 / 14.4 & 2.51 & 0.12 & 0.37 & \textbf{91.08} & yes \\
+    2$\times$L3 parallel & 52 & 15.3 & 17.6 / 19.5 & 2.15 & 0.38 & 1.02 & 90.34 & yes \\
+    1$\times$L4 & 216 & 7.6 & 23.8 / 14.4 & 4.86 & 0.06 & 0.19 & 89.41 & sat. \\
+    2$\times$L5 series & 72 & 22.3 & 31.2 / 30.0 & 3.53 & 0.48 & 0.88 & 89.42 & sat. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+For the output capacitors (Table~\ref{tab:cap}), interleaving makes the ripple mostly resistive (ESR) at 3\,MHz, so
+the bank needs low total ESR more than large capacitance. Four C2 just meet the limit, but with little margin. I use
+\textbf{five C2} (90\,$\mu$F, 0.8\,m$\Omega$ bank). That gives 7.0\,mV in simulation, a 30\,\% margin, for \$0.30 and
+21\,mm$^3$. No input capacitors are used because the source is ideal.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Output capacitor comparison (fewest parts meeting $<$ 10\,mV at 100\,A, and the chosen bank).}
+  \label{tab:cap}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Option & Bank $C$ ($\mu$F) & Bank ESR (m$\Omega$) & Ripple (mV) & ESR loss (mW) & Volume (mm$^3$) & Cost (\$) \\
+    \midrule
+    11$\times$C1 & 44 & 0.73 & 9.9 & 5.0 & 15.4 & 0.33 \\
+    4$\times$C2 & 72 & 1.00 & 9.3 & 6.9 & 16.8 & 0.24 \\
+    3$\times$C3 & 225 & 1.00 & 9.1 & 6.9 & 33.0 & 0.75 \\
+    \textbf{5$\times$C2} & 90 & 0.80 & 7.0 (PLECS) & 4.7 & 21.0 & 0.30 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Passive Rating Checks}
-\todo{Every inductor $I_\mathrm{pk} = I_\mathrm{DC} + \Delta I_\mathrm{pp}/2 < I_\mathrm{sat}$ at every load.
-Output ripple result. Capacitor voltage ratings.}
+The peak current in each L4 is $I_\mathrm{DC} + \Delta I_\mathrm{pp}/2$ = 4.55, 6.08, 8.63, 11.17 and 13.71\,A at 10,
+25, 50, 75 and 100\,A, all below $I_\mathrm{sat}$ = 14.4\,A (4.8\,\% margin at full load). The output ripple at
+100\,A is 7.0--7.1\,mV p-p (Fig.~\ref{fig:waves}), below 10\,mV. The capacitors see 1\,V against a 6.3\,V rating.
 
 % =====================================================================
 \section{Simulation Setup}
-All simulations were run in PLECS Standalone version 5.0.10 (64-bit), build 70561fb1 (18.11.2026),
-with a student license. The FETs use the official EPC PLECS library (\texttt{EPC-plecs-library.zip}, package version 1.0.0), EPC GaN FET component with the EPC2066/EPC2067 thermal descriptions.
+All simulations were run in PLECS Standalone 5.0.10 (64-bit), build 70561fb1 (18.11.2026), with a student license.
+The FETs use the official EPC PLECS library, package version 1.0.0 (EPC GaN FET component, EPC2067 thermal
+description). Every FET keeps the vendor defaults: $R_{g,\mathrm{ON}}$ = 1.7\,$\Omega$, $R_{g,\mathrm{OFF}}$ =
+0.4\,$\Omega$, typical $R_\mathrm{on}$ = 1.3\,m$\Omega$, and one device per position. Its heat-sink and PCB thermal
+ports connect to a 25\,$^\circ$C constant-temperature source. Inductors are L + DCR; the capacitor bank is C + ESR.
+The solver is variable-step with a maximum step of 10\,ns.
 
-\todo{HS and PCB thermal ports at 25\,$^\circ$C. Default
-$R_{g,\mathrm{ON}} = 1.7\,\Omega$, $R_{g,\mathrm{OFF}} = 0.4\,\Omega$. Averaging window
-$T_\mathrm{avg} = 100\,T_\mathrm{rep}$ (state $T_\mathrm{rep}$ and offset). Switch Loss Calculator settings.}
+The switching pattern repeats every $T_\mathrm{rep} = 1/f_s = 1.667\,\mu$s (all five carriers share one period).
+Losses are averaged over $T_\mathrm{avg} = 100\,T_\mathrm{rep} = 166.7\,\mu$s (\texttt{Tavg = 100/fsw}). Electrical
+and thermal steady state are reached with PLECS Steady-State Analysis: periodic, system period \texttt{Tavg},
+5 initialization periods, relative tolerance $10^{-6}$, final 2 periods shown. The default tolerance of $10^{-4}$
+stopped too early, because the junction temperature moves only $\sim\!10^{-4}$ (relative) per period. Every load
+converged in three iterations (relative error $< 2\times10^{-12}$), and the averages are read from the last complete window.
+
+FET losses are measured with the probe method in the procedure. One probe per FET (all 10) feeds a Periodic
+Average for conduction power and a Periodic Impulse Average for switching energy, both over \texttt{Tavg}.
+Inductor $I_\mathrm{DC}$ and $I_\mathrm{rms}$ are averaged per phase (each L4 carries half). The capacitor bank
+current and $\langle v_o i_o\rangle$ use the same window.
 
 % =====================================================================
 \section{Steady-State Results}
-\todo{Short captions with measured values.}
-
-\begin{figure}[H]
+Figure~\ref{fig:waves} shows the output voltage, its ripple and the inductor currents at 100\,A, after the
+steady-state analysis. The ripple is 7.1\,mV p-p at 3\,MHz (five times $f_s$), and the five phase currents are
+identical apart from their $T_s/5$ shift.
+\begin{figure}[!htbp]
   \centering
-  \figbox{Figure 3: output voltage.}
-  % \includegraphics[width=0.9\linewidth]{vout.pdf}
-  \caption{Output voltage at 100\,A.}
-  \label{fig:vout}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \figbox{Figure 4: output ripple at 100\,A ($<$ 10\,mV p-p).}
-  % \includegraphics[width=0.9\linewidth]{ripple.pdf}
-  \caption{Output voltage ripple at 100\,A.}
-  \label{fig:ripple}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \figbox{Figure 5: inductor currents.}
-  % \includegraphics[width=0.9\linewidth]{inductor_currents.pdf}
-  \caption{Inductor currents at 100\,A.}
-  \label{fig:il}
+  \begin{minipage}[b]{0.36\linewidth}
+    \centering\includegraphics[width=\linewidth]{final_100A_output.png}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.61\linewidth}
+    \centering\includegraphics[width=\linewidth]{final_100A_phase_currents.png}
+  \end{minipage}
+  \caption{Steady state at 100\,A. Left: load current (95.5--104.7\,A) and output voltage, 0.9973--1.0044\,V
+  (average 1.001\,V, ripple 7.1\,mV p-p at 3\,MHz). Right: the five inductor (phase) currents in A, each
+  12.7--27.5\,A (14.8\,A p-p, 20.0\,A average), shifted by $T_s/5$; each L4 carries half.}
+  \label{fig:waves}
 \end{figure}
 
 % =====================================================================
 \section{Loss Analysis}
 
 \subsection{Analytical Loss Estimate}
-\todo{Equations and hand-calculated values for each loss category at 100\,A (and other loads).}
-
-Inductor losses follow the course-assigned model:
-\begin{align}
+The analytical estimate uses only datasheet and Reference Sheet values, with currents from the ideal buck
+equations ($\Delta I = (V_\mathrm{in}-V_o)D/(L_\mathrm{eff} f_s)$, $I_\mathrm{rms}^2 = I_\mathrm{DC}^2 +
+\Delta I^2/12$, interleaved capacitor ripple):
+\begin{align*}
+  P_\mathrm{cond} &= N I_\mathrm{rms}^2\left(R_{\mathrm{on},H} D + R_{\mathrm{on},L}(1-D)\right), &
+  P_\mathrm{gate} &= 2N\,Q_G\,(5\,\mathrm{V})\,f_s, &
+  P_\mathrm{cap} &= \mathrm{ESR}\,\langle i_C^2\rangle/n,\\
   P_\mathrm{DCR} &= R_\mathrm{DC} I_\mathrm{rms}^2, &
-  P_\mathrm{ac} &= \Delta R_\mathrm{ac}\sqrt{\frac{f_s}{1\,\mathrm{MHz}}}\, I_\mathrm{ac}^2, &
-  P_\mathrm{core} &= P_0 \left(\frac{f_s}{1\,\mathrm{MHz}}\right)^{\alpha}\left(\frac{\Delta I_\mathrm{pp}}{10\,\mathrm{A}}\right)^{\beta}.
-\end{align}
+  P_\mathrm{ac} &= \Delta R_\mathrm{ac}\sqrt{f_s/1\,\mathrm{MHz}}\; I_\mathrm{ac}^2, &
+  P_\mathrm{core} &= P_0 (f_s/1\,\mathrm{MHz})^{\alpha}(\Delta I_\mathrm{pp}/10\,\mathrm{A})^{\beta}.
+\end{align*}
+Switching loss uses a gate-charge model from the EPC2067 datasheet: $Q_{GS2} = Q_{GS}-Q_{G(th)}$ = 1.1\,nC,
+$Q_{GD}$ = 2\,nC, $Q_\mathrm{OSS}(12\,\mathrm{V}) \approx$ 25\,nC, plateau $V_{pl} = V_{th} + I/g_m$
+($V_{th}\approx$ 1.82\,V, $g_m \approx$ 77\,A/V from the gate-charge curve), 5\,V drive and $R_{g}$ = 2.1\,$\Omega$
+on / 0.8\,$\Omega$ off including the internal 0.4\,$\Omega$. The high side turns on hard at the valley current,
+$E_\mathrm{on} = \tfrac12 V_\mathrm{in} I_v (t_{ri}+t_{fv}) + Q_\mathrm{OSS}V_\mathrm{in}$, and turns off at the
+peak, $E_\mathrm{off} = \tfrac12 V_\mathrm{in} I_{pk}(t_{rv}+t_{fi})$, where each $t = Q R_g/\Delta V_{gate}$. With
+ideal complementary switching the low side switches at zero voltage, so $E_\mathrm{L}\approx 0$. At 100\,A this
+gives $E_\mathrm{on}$ = 0.46\,$\mu$J and $E_\mathrm{off}$ = 0.19\,$\mu$J per cycle.
 
 \subsection{Standard Loss-Calculation Procedure Results}
-
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{Loss budget from the Standard Loss-Calculation Procedure (12\,V input).}
+  \caption{Loss budget from the Standard Loss-Calculation Procedure (12\,V input, all 10 FETs, 10 L4, 5 C2).}
   \label{tab:losses}
   \begin{tabular}{lccccc}
     \toprule
     Quantity & 10\,A & 25\,A & 50\,A & 75\,A & 100\,A \\
     \midrule
-    FET conduction (W)  & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    FET switching (W)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Gate (W)            & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Capacitor ESR (W)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Inductor DCR (W)    & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Inductor AC (W)     & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Inductor core (W)   & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    FET conduction (W)  & 0.136 & 0.274 & 0.766 & 1.585 & 2.728 \\
+    FET switching (W)   & 2.757 & 2.757 & 2.935 & 3.247 & 3.566 \\
+    Gate (W)            & 0.513 & 0.513 & 0.513 & 0.513 & 0.513 \\
+    Capacitor ESR (W)   & 0.005 & 0.005 & 0.005 & 0.005 & 0.005 \\
+    Inductor DCR (W)    & 0.125 & 0.253 & 0.706 & 1.462 & 2.515 \\
+    Inductor AC (W)     & 0.114 & 0.116 & 0.118 & 0.121 & 0.124 \\
+    Inductor core (W)   & 0.333 & 0.339 & 0.348 & 0.358 & 0.367 \\
     \midrule
-    Total loss (W)      & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    $P_\mathrm{out}$ (W) & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    $\eta$ (\%)         & \tbd & \tbd & \tbd & \tbd & \tbd \\
-    Max $T_j$ ($^\circ$C) & \tbd & \tbd & \tbd & \tbd & \tbd \\
+    Total loss (W)      & 3.982 & 4.256 & 5.391 & 7.290 & 9.816 \\
+    $P_\mathrm{out} = \langle v_o i_o\rangle$ (W) & 9.988 & 25.015 & 50.098 & 75.246 & 100.229 \\
+    $\eta$ (\%)         & 71.50 & 85.46 & 90.28 & 91.17 & \textbf{91.08} \\
+    Max $T_j$ HS / LS ($^\circ$C) & 25.07 / 25.07 & 25.08 / 25.07 & 25.09 / 25.09 & 25.11 / 25.13 & 25.13 / 25.18 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+FET losses are the probe outputs summed over all 10 FETs; the five phases read identically. Gate loss is
+$10 \times 17.1\,\mathrm{nC} \times 5\,\mathrm{V} \times 600\,\mathrm{kHz}$. Inductor losses use the measured
+per-part $I_\mathrm{DC}$ and $I_\mathrm{rms}$, with $\Delta I_\mathrm{pp} = \sqrt{12(I_\mathrm{rms}^2 -
+I_\mathrm{DC}^2)}$ (7.10--7.40\,A, matching the scope). Capacitor loss is
+$\mathrm{ESR}_\mathrm{C2}\langle i_\mathrm{bank}^2\rangle/5$ with $n = 5$ balanced parts (bank rms current
+2.44--2.58\,A). Each term is counted once, and efficiency is
+$\eta = \langle v_o i_o\rangle / (\langle v_o i_o\rangle + P_\mathrm{loss})$.
+
+\subsection{Comparison and Discussion}
+\begin{table}[!htbp]
+  \centering
+  \caption{Analytical estimate vs procedure result at 100\,A, and efficiency at every load.}
+  \label{tab:compare}
+  \begin{tabular}{lrrr@{\hspace{2.2em}}lrr}
+    \toprule
+    Loss at 100\,A (W) & Analytical & Procedure & Diff. & Load & $\eta_\mathrm{ana}$ (\%) & $\eta_\mathrm{proc}$ (\%) \\
+    \midrule
+    FET conduction & 2.718 & 2.728 & $-$0.009 & 10\,A & 81.05 & 71.50 \\
+    FET switching & 1.970 & 3.565 & $-$1.596 & 25\,A & 90.33 & 85.46 \\
+    Gate drive & 0.513 & 0.513 & 0.000 & 50\,A & 92.87 & 90.28 \\
+    Inductor DCR & 2.509 & 2.515 & $-$0.006 & 75\,A & 92.93 & 91.17 \\
+    Inductor AC & 0.123 & 0.124 & 0.000 & 100\,A & 92.42 & 91.08 \\
+    Inductor core & 0.366 & 0.367 & $-$0.001 & & & \\
+    Capacitor ESR & 0.005 & 0.005 & $+$0.001 & & & \\
+    \midrule
+    Total & 8.205 & 9.816 & $-$1.611 & & & \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Efficiency is calculated from the complete loss budget,
-$\eta = \langle v_o i_o\rangle / (\langle v_o i_o\rangle + P_\mathrm{loss})$.
-
-\subsection{Comparison and Discussion}
-\todo{Side-by-side analytical vs procedure values; explain where and why they differ.}
+Six of the seven categories agree within 0.01\,W, because the measured currents match the ideal buck equations.
+The whole gap is FET switching (1.97 vs 3.57\,W). Per cycle at 100\,A the procedure gives high-side turn-on
+0.537\,$\mu$J, turn-off 0.263\,$\mu$J and low side 0.389\,$\mu$J, against 0.46, 0.19 and 0 analytically. The
+low-side term explains 1.17\,W of the 1.60\,W gap. The EPC loss tables come from hard-switched measurements and are
+looked up with the voltage the FET blocked just before it turned on. With zero dead time the low side turns on at
+the instant the high side turns off, so PLECS charges it a turn-on energy close to the $Q_\mathrm{OSS}$ energy every
+cycle. In a real circuit with dead time the inductor current would first discharge the switch node, and the low side
+would turn on at zero voltage. That loss would mostly disappear, replaced by a smaller reverse-conduction loss
+during the dead time. The remaining high-side gap comes from the nonlinear $C_\mathrm{OSS}$ and the measured
+switching transients, which the linear gate-charge model only approximates. Because switching loss barely changes
+with load, the gap matters most at light load (9.6 points at 10\,A). That is also why the calculated efficiency drops
+to 71.5\,\% at 10\,A, where 3.6\,W of the 4.0\,W loss is switching, gate and core loss. Shedding phases at light load
+would recover much of it, but all phases were kept on for simplicity.
 
 % =====================================================================
 \section{Efficiency, Volume and Cost}
 
 \subsection{Calculated Efficiency vs Load}
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \figbox{Figure 6: $\eta = P_\mathrm{out}/(P_\mathrm{out} + P_\mathrm{loss})$ at 10, 25, 50, 75, 100\,A.}
-  % \includegraphics[width=0.8\linewidth]{efficiency.pdf}
-  \caption{Calculated efficiency versus load current.}
+  \includegraphics[width=0.48\linewidth]{eta_vs_load.png}\hfill
+  \includegraphics[width=0.5\linewidth]{loss_breakdown.png}
+  \caption{Left: calculated efficiency $\eta = P_\mathrm{out}/(P_\mathrm{out}+P_\mathrm{loss})$ from the procedure
+  (solid) and the analytical calculator calibrated to PLECS (dashed). Right: procedure loss breakdown by load.}
   \label{fig:eff}
 \end{figure}
-\todo{State $\eta$ at 100\,A.}
+The calculated efficiency peaks at 91.17\,\% at 75\,A and is \textbf{91.08\,\% at 100\,A}. The dashed curve
+is the design calculator, whose switching energies were fitted to single-phase PLECS runs. It predicted the
+procedure result within 0.2 points from 25 to 100\,A, which confirms that the design sweep was reliable.
 
 \subsection{Design Summary}
-\todo{Values must match the Google Form exactly (same units and rounding).}
-
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
-  \caption{Bill of materials.}
-  \label{tab:bom}
+  \caption{Bill of materials and design summary (the efficiency, cost and volume are the Google Form values).}
+  \label{tab:summary}
   \begin{tabular}{llcccc}
     \toprule
     Part & Role & Qty & Unit price (\$) & Unit vol.\ (mm$^3$) & Subtotal (\$) \\
     \midrule
-    \todo{EPC20xx} & High-side FET & \tbd & \tbd & -- & \tbd \\
-    \todo{EPC20xx} & Low-side FET  & \tbd & \tbd & -- & \tbd \\
-    \todo{L\#}     & Inductor      & \tbd & \tbd & \tbd & \tbd \\
-    \todo{C\#}     & Output cap    & \tbd & \tbd & \tbd & \tbd \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[H]
-  \centering
-  \caption{Design summary.}
-  \label{tab:summary}
-  \begin{tabular}{lc}
-    \toprule
-    Switching frequency $f_s$ & \tbd \\
-    Calculated efficiency at 100\,A & \tbd\,\% \\
-    Passive volume $V_\mathrm{passive}$ & \tbd\,mm$^3$ \\
-    Passive power density $\rho_\mathrm{passive}$ & \tbd\,W/cm$^3$ \\
-    Total component cost $C_\mathrm{total}$ & \$\tbd \\
+    EPC2067 & High-side FET (1 per phase) & 5 & 2.30 & -- & 11.50 \\
+    EPC2067 & Low-side FET (1 per phase) & 5 & 2.30 & -- & 11.50 \\
+    L4 (216\,nH) & Inductor, 2 in parallel per phase & 10 & 0.90 & 57.3 & 9.00 \\
+    C2 (18\,$\mu$F) & Output capacitor & 5 & 0.06 & 4.2 & 0.30 \\
+    \midrule
+    \multicolumn{6}{l}{Topology: 5-phase interleaved synchronous buck \quad $f_s$ = 600\,kHz (3\,MHz effective ripple)} \\
+    \multicolumn{6}{l}{\textbf{Calculated efficiency at 100\,A: 91.08\,\%} \quad
+      \textbf{Total cost $C_\mathrm{total}$: \$32.30}} \\
+    \multicolumn{6}{l}{\textbf{Passive volume $V_\mathrm{passive}$: 594\,mm$^3$} \quad
+      Passive power density $\rho_\mathrm{passive}$: 168\,W/cm$^3$} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 % =====================================================================
 \section{Closed-Loop Control (Extra Credit)}
-\todo{Optional. Controller structure and gains. Figure: $V_\mathrm{out}$ during
-50 $\rightarrow$ 100 $\rightarrow$ 50\,A load step at 12\,V. Overshoot and settling time.}
+A copy of the model (\texttt{final5phase\_closedloop.plecs}) closes an output-voltage loop around the same converter.
+The output voltage is subtracted from $V_\mathrm{ref}$ = 1.00\,V and passed through a type-III compensator. A
+feedforward duty $D_0$ = 0.0855 (the open-loop 50\,A value) is added, and the result is limited to $0.02 \le d \le 0.5$:
+\[
+  d = D_0 + G_c(s)\,(V_\mathrm{ref} - v_o), \qquad
+  G_c(s) = \frac{K\,(1 + s/\omega_{z1})(1 + s/\omega_{z2})}{s\,(1 + s/\omega_{p1})(1 + s/\omega_{p2})},
+\]
+with $K = 2\times10^4\,\mathrm{s}^{-1}$, zeros at 80 and 114\,kHz (near the LC resonance,
+$1/2\pi\sqrt{(L/5)C}$ = 114\,kHz) and poles at 1.2 and 2\,MHz to roll off the 3\,MHz ripple. The same $d$ drives all
+five phase-shifted carriers, so interleaving is kept. The gains were chosen on an averaged model ($L/5$, 90\,$\mu$F,
+0.8\,m$\Omega$ ESR, 0.5\,m$\Omega$ series resistance, 0.3\,$\mu$s modulator delay). It crosses over at 107\,kHz with
+87$^\circ$ phase margin at 50\,A and at 42\,kHz with 98$^\circ$ at 100\,A, with gain margin above 20\,dB at both loads.
+The load starts at 50\,A ($R_\mathrm{load}$ = 20\,m$\Omega$). A second 20\,m$\Omega$ resistor is switched in parallel
+at 200\,$\mu$s and out at 400\,$\mu$s, giving a 50\,$\rightarrow$\,100\,$\rightarrow$\,50\,A step at 12\,V
+(Fig.~\ref{fig:cl}).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{closedloop_load_step.png}
+  \caption{Closed-loop response to a 50\,$\rightarrow$\,100\,$\rightarrow$\,50\,A load step at 12\,V. Top: total
+  inductor current; bottom: output voltage. Left: full run; middle: step up at 200\,$\mu$s; right: step down at
+  400\,$\mu$s.}
+  \label{fig:cl}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Load-step response (read from Fig.~\ref{fig:cl}).}
+  \label{tab:cl}
+  \begin{tabular}{lccc}
+    \toprule
+    Step & First peak & Second peak & Back within $\pm$10\,mV \\
+    \midrule
+    50\,$\rightarrow$\,100\,A & 0.745\,V ($-$255\,mV) & 1.068\,V ($+$68\,mV) & $\approx$ 17\,$\mu$s \\
+    100\,$\rightarrow$\,50\,A & 1.335\,V ($+$335\,mV) & 0.855\,V ($-$145\,mV) & $\approx$ 17\,$\mu$s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The loop is stable at both loads, and the integrator removes the steady-state error: $v_o$ returns to 1.00\,V
+after each step. The first spike is set mainly by the output capacitance, not the controller. With only 90\,$\mu$F
+(sized for ripple and cost), a 50\,A step discharges the bank by $\approx$ 0.3\,V before the inductor current can
+catch up. The response is also asymmetric. On a step up, the duty can rise to 0.5, so the total inductor current
+ramps at up to $(V_\mathrm{in}/2 - V_o)/(L/5) \approx$ 230\,A/$\mu$s. On a step down, the duty can only fall to its
+lower limit, so the current falls at about $V_o/(L/5) \approx$ 46\,A/$\mu$s and the overshoot is larger. Keeping the
+deviation within a few tens of mV would need several hundred $\mu$F more output capacitance. That would increase
+cost and volume, which are scored, so the open-loop design was left unchanged.
 
 % =====================================================================
 \section{Conclusion}
-\todo{2--3 sentences summarizing performance against requirements.}
+The five-phase, 600\,kHz interleaved GaN buck meets every requirement: $1.00 \pm 0.01$\,V at all five loads,
+7.0\,mV ripple at 100\,A, 12\,V peak FET stress, 13.7\,A peak inductor current against 14.4\,A, and junction
+temperatures near 25\,$^\circ$C. The Standard Loss-Calculation Procedure gives a calculated efficiency of 91.08\,\% at
+100\,A, for \$32.30 and 594\,mm$^3$ of passives. The main remaining loss is switching. Adding dead-time-aware
+soft switching on the low side, or shedding phases at light load, would be the next improvements.
 
 % =====================================================================
 \begin{thebibliography}{9}
-\bibitem{epc2066} \todo{EPC2066 datasheet, Efficient Power Conversion.}
-\bibitem{epc2067} \todo{EPC2067 datasheet, Efficient Power Conversion.}
-\bibitem{coilcraft} \todo{Coilcraft XGL4015 and XGL4030 datasheets.}
-\bibitem{handout} \todo{ECE C115P/C215P Fall 2026 Final Project handout.}
-\bibitem{vicor} \todo{Vicor, data-center power distribution (background reading).}
+\bibitem{epc2067} Efficient Power Conversion, \emph{EPC2067 -- Enhancement Mode Power Transistor}, datasheet, 2021.
+\bibitem{epc2066} Efficient Power Conversion, \emph{EPC2066 -- Enhancement Mode Power Transistor}, datasheet.
+\bibitem{epclib} Efficient Power Conversion, EPC native PLECS library (\texttt{EPC-plecs-library.zip}), v1.0.0.
+\bibitem{handout} ECE C115P/C215P Fall 2026, \emph{Data Center Power -- Final Project} handout and Reference Sheet.
+\bibitem{plecs} Plexim, \emph{PLECS User Manual}, version 5.0.
 \end{thebibliography}
 
 \end{document}
