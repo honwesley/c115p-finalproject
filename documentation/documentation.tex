@@ -729,4 +729,64 @@ hand estimate from the two thermal paths.
   0.9973--1.0044\,V ($\approx$ 7.1\,mV p-p, average $\approx$ 1.001\,V).}
 \end{figure}
 
+\section{Loss Measurement (Standard Procedure)}
+
+\subsection{Measurement setup}
+Every quantity is averaged over $T_\mathrm{avg}$ = 100\,$T_\mathrm{rep}$ = 166.7\,$\mu$s after the steady-state
+analysis converges, using \texttt{Tavg} in every averaging block.
+\begin{itemize}
+  \item \textbf{FETs:} the EPC HS/LS loss chain is copied once per phase (10 FETs). Each probe lists the FET three
+        times: entry 1 = junction temperature, gate-on and gate-off conduction loss; entry 2 = conduction loss,
+        $E_\mathrm{on}$, $E_\mathrm{off}$; entry 3 = switching loss. Periodic Average gives conduction power and Periodic
+        Impulse Average turns switching energy into power.
+  \item \textbf{Inductors:} the 5-phase current vector feeds a Periodic Average ($I_\mathrm{DC}$) and a
+        square $\to$ average $\to$ sqrt chain ($I_\mathrm{rms}$). Each phase is 2$\times$L4 in parallel, so each part
+        carries half. Ripple: $\Delta I = \sqrt{12\,(I_\mathrm{rms}^2 - I_\mathrm{DC}^2)}$ (triangular current), checked
+        against the scope.
+  \item \textbf{Capacitors:} an ammeter in series with the bank gives $i_C$; square $\to$ average $\to$ sqrt gives
+        its rms value. With 5 equal C2 parts, $P = \mathrm{ESR}_\mathrm{C2}\langle i_C^2\rangle/5$.
+  \item \textbf{Output power:} an ammeter in series with the load times $v_o$, averaged: $P_\mathrm{out} = \langle v_o i_o\rangle$.
+  \item \textbf{Analytical parts:} gate loss $Q_G \cdot 5\,\mathrm{V} \cdot f_s$ per FET; inductor DCR, AC winding and core
+        loss from the course model using the measured currents (\texttt{calc/procedure\_budget.py}).
+\end{itemize}
+All five phases give identical FET losses (HS 0.0480 / 0.3221 / 0.1578\,W, LS 0.4975 / 0.2332\,W at 100\,A),
+which confirms current sharing.
+
+\subsection{Results at 100\,A}
+\begin{center}
+\small
+\begin{tabular}{lr}
+  \toprule
+  Loss category & Power (W) \\
+  \midrule
+  FET conduction (10 FETs) & 2.728 \\
+  FET switching (10 FETs) & 3.566 \\
+  Gate drive & 0.513 \\
+  Inductor DCR (10$\times$L4) & 2.515 \\
+  Inductor AC winding & 0.124 \\
+  Inductor core & 0.367 \\
+  Capacitor ESR & 0.005 \\
+  \midrule
+  Total & 9.816 \\
+  $P_\mathrm{out}$ & 100.229 \\
+  $\eta = P_\mathrm{out}/(P_\mathrm{out}+P_\mathrm{loss})$ & \textbf{91.08\,\%} \\
+  \bottomrule
+\end{tabular}
+\hspace{1.5em}
+\begin{tabular}{lr}
+  \toprule
+  Measured (100\,A) & Value \\
+  \midrule
+  Phase $I_\mathrm{DC}$ / $I_\mathrm{rms}$ & 20.023 / 20.474\,A \\
+  Per L4 $I_\mathrm{DC}$ / $I_\mathrm{rms}$ & 10.011 / 10.237\,A \\
+  Per L4 $\Delta I_\mathrm{pp}$ / $I_\mathrm{pk}$ & 7.40 / 13.71\,A \\
+  Cap bank $i_{C,\mathrm{rms}}$ & 2.436\,A \\
+  $T_j$ HS / LS & 25.13 / 25.18\,$^\circ$C \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+The analytical calculator predicted 9.797\,W and 91.08\,\%, within 0.2\,\% of the procedure total. FET switching
+(36\,\%) and FET conduction plus inductor DCR (54\,\% together) dominate; the capacitor bank is negligible.
+
 \end{document}
