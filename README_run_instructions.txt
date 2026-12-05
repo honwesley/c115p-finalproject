@@ -16,6 +16,7 @@ FILES
   calc/loss_calculator.py            Design sweep / calibrated calculator (used to pick the design).
   calc/plot_procedure.py, calc/plot_switching_sequence.py   Report figures.
   report/report.pdf                  Report.
+  figures/                           Measured waveforms (100 A steady state, load step) and report figures.
 
 1) STEADY STATE + LOSS PROCEDURE (plecs/final5phase.plecs)
   a. Simulation > Simulation parameters > Initialization: set Io to 10, 25, 50, 75 or 100.
