@@ -43,7 +43,8 @@ Plecs {
 "t at steady state\nsimtype = 2;\nif (simtype == 1)\n    load = 1;\n    iLinit"
 " = 0;\n    vloadinit = 0;\nelse\n    load = 2;                % fixed load on"
 "ly\n    iLinit = Vout/Rload/5;   % each phase starts at Io/5\n    vloadinit ="
-" Vout;        % output starts at 1 V\nend"
+" Vout;        % output starts at 1 V\nend\n\nTavg = 100/fsw;   % averaging wi"
+"ndow = 100*T_rep = 166.7 us"
   InitialState  "1"
   SystemState   ""
   JacobianComputation "2"
@@ -85,9 +86,9 @@ Plecs {
   InvalidNetlistFunctionEvaluationMsg "1"
   IncompatibleInitialConditionMsg "2"
   Schematic {
-    Location      [-253, -1018; 1667, -27]
-    ZoomFactor    1.40723
-    SliderPosition [0, -1]
+    Location      [0, 62; 1440, 824]
+    ZoomFactor    2.15685
+    SliderPosition [594, 233]
     ShowBrowser   off
     BrowserWidth  100
     Component {
@@ -150,7 +151,7 @@ Plecs {
       Flipped       off
       LabelPosition south
       Frame         [-15, -15; 15, 15]
-      Location      [981, -977; 1431, -452]
+      Location      [958, 62; 1408, 587]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAB4AAADpvwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAAFwA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAHAAAA6YAAABmAP///wAAAAMAAAGQAAAAXPw"
@@ -166,7 +167,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time (s)"
@@ -322,7 +323,7 @@ Plecs {
       Type          PlecsProbe
       Name          "Temperatures"
       Show          on
-      Position      [610, 270]
+      Position      [810, 245]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -405,7 +406,7 @@ Plecs {
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -477,7 +478,7 @@ Plecs {
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -597,7 +598,7 @@ Plecs {
       Type          Scope
       Name          "Tj"
       Show          on
-      Position      [690, 270]
+      Position      [890, 245]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -679,7 +680,7 @@ Plecs {
       Type          SignalDemux
       Name          "Demux"
       Show          off
-      Position      [655, 270]
+      Position      [855, 245]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -700,7 +701,7 @@ Plecs {
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -714,7 +715,7 @@ Plecs {
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -728,7 +729,7 @@ Plecs {
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -1012,9 +1013,9 @@ Plecs {
     }
     Component {
       Type          Display
-      Name          "LS Switch"
+      Name          "LS Switch P1"
       Show          on
-      Position      [1040, 875]
+      Position      [1225, 140]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1032,9 +1033,9 @@ Plecs {
     }
     Component {
       Type          Display
-      Name          "HS Switch"
+      Name          "HS Switch P1"
       Show          on
-      Position      [785, 875]
+      Position      [970, 140]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1111,7 +1112,7 @@ Plecs {
       Type          Scope
       Name          "Q1 Electrical\nSignals"
       Show          on
-      Position      [650, 50]
+      Position      [690, 50]
       Direction     up
       Flipped       off
       LabelPosition south
@@ -1234,7 +1235,7 @@ Plecs {
       Type          SignalDemux
       Name          "Demux1"
       Show          off
-      Position      [615, 50]
+      Position      [655, 50]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -1432,7 +1433,7 @@ Plecs {
       Type          SignalDemux
       Name          "Demux5"
       Show          off
-      Position      [665, 875]
+      Position      [850, 140]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -1447,13 +1448,13 @@ Plecs {
       Type          PeriodicAverage
       Name          "Periodic Average 4"
       Show          off
-      Position      [700, 875]
+      Position      [885, 140]
       Direction     up
       Flipped       off
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -1461,13 +1462,13 @@ Plecs {
       Type          PeriodicImpulseAverage
       Name          "Periodic Impulse Average 3"
       Show          off
-      Position      [700, 905]
+      Position      [885, 170]
       Direction     up
       Flipped       off
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -1475,7 +1476,7 @@ Plecs {
       Type          SignalMux
       Name          "Mux1"
       Show          off
-      Position      [735, 875]
+      Position      [920, 140]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -1490,7 +1491,7 @@ Plecs {
       Type          SignalDemux
       Name          "Demux6"
       Show          off
-      Position      [920, 875]
+      Position      [1105, 140]
       Direction     right
       Flipped       on
       LabelPosition south
@@ -1505,13 +1506,13 @@ Plecs {
       Type          PeriodicAverage
       Name          "Periodic Average 5"
       Show          off
-      Position      [955, 875]
+      Position      [1140, 140]
       Direction     up
       Flipped       off
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -1519,13 +1520,13 @@ Plecs {
       Type          PeriodicImpulseAverage
       Name          "Periodic Impulse Average 4"
       Show          off
-      Position      [955, 905]
+      Position      [1140, 170]
       Direction     up
       Flipped       off
       LabelPosition south
       Parameter {
         Variable      "T_average"
-        Value         "1/fsw"
+        Value         "Tavg"
         Show          off
       }
     }
@@ -1533,7 +1534,7 @@ Plecs {
       Type          SignalMux
       Name          "Mux4"
       Show          off
-      Position      [990, 875]
+      Position      [1175, 140]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -1546,23 +1547,23 @@ Plecs {
     }
     Component {
       Type          PlecsProbe
-      Name          "HS"
+      Name          "P1 HS"
       Show          on
-      Position      [625, 875]
+      Position      [810, 140]
       Direction     right
       Flipped       off
       LabelPosition south
       Probe {
         Component     "EPC GaN FET1"
         Path          "P1(0)"
-        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
-" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+        Signals       {"FET gate-off (virtual body diode) conduction loss (W)", ""
+"FET junction temperature (C)", "FET gate-on conduction loss (W)"}
       }
       Probe {
         Component     "EPC GaN FET1"
         Path          "P1(0)"
-        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
-"FET turn-off (Eoff) loss (J)"}
+        Signals       {"FET turn-off (Eoff) loss (J)", "FET conduction loss (W"
+")", "FET turn-on (Eon) loss (J)"}
       }
       Probe {
         Component     "EPC GaN FET1"
@@ -1572,9 +1573,9 @@ Plecs {
     }
     Component {
       Type          PlecsProbe
-      Name          "LS"
+      Name          "P1 LS"
       Show          on
-      Position      [880, 875]
+      Position      [1065, 140]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -2127,7 +2128,7 @@ Plecs {
         Direction     up
       }
       Schematic {
-        Location      [400, 201; 735, 480]
+        Location      [277, -504; 612, -225]
         ZoomFactor    0.932699
         SliderPosition [0, 0]
         ShowBrowser   off
@@ -2576,9 +2577,9 @@ Plecs {
         Direction     up
       }
       Schematic {
-        Location      [400, 201; 735, 480]
-        ZoomFactor    3.29097
-        SliderPosition [394, 171]
+        Location      [214, -680; 549, -401]
+        ZoomFactor    1.2187
+        SliderPosition [41, 13]
         ShowBrowser   off
         BrowserWidth  100
         Component {
@@ -4231,16 +4232,16 @@ Plecs {
       Type          Scope
       Name          "Phase Currents"
       Show          on
-      Position      [670, 350]
+      Position      [740, 350]
       Direction     up
       Flipped       off
       LabelPosition south
       Frame         [-15, -15; 15, 15]
-      Location      [919, -419; 1530, -60]
+      Location      [387, 62; 775, 290]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAADQA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGYA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABmAP///wAAAAMAAAAAAAAAAPw"
-"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAP////8AAABFAP///wAAAmMAAAFLAAAA"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAP////8AAABFAP///wAAAYQAAADIAAAA"
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
@@ -4251,7 +4252,7 @@ Plecs {
       TimeRange     "0.0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "1"
+      Open          "0"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time / s"
@@ -4285,74 +4286,1174 @@ Plecs {
         }
       }
     }
+    Component {
+      Type          Display
+      Name          "LS Switch P2"
+      Show          on
+      Position      [1225, 310]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -71; 31, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "HS Switch P2"
+      Show          on
+      Position      [970, 310]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -71; 31, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux7"
+      Show          off
+      Position      [850, 310]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 6"
+      Show          off
+      Position      [885, 310]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicImpulseAverage
+      Name          "Periodic Impulse Average 5"
+      Show          off
+      Position      [885, 340]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux5"
+      Show          off
+      Position      [920, 310]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-2, -15; 7, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux8"
+      Show          off
+      Position      [1105, 310]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 7"
+      Show          off
+      Position      [1140, 310]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicImpulseAverage
+      Name          "Periodic Impulse Average 6"
+      Show          off
+      Position      [1140, 340]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux6"
+      Show          off
+      Position      [1175, 310]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-2, -15; 7, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "P2 HS"
+      Show          on
+      Position      [810, 310]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P2 (72)"
+        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
+" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+      }
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P2 (72)"
+        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
+"FET turn-off (Eoff) loss (J)"}
+      }
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P2 (72)"
+        Signals       {"FET switching loss (J)"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "P2 LS"
+      Show          on
+      Position      [1065, 310]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
+" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+      }
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
+"FET turn-off (Eoff) loss (J)"}
+      }
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET switching loss (J)"}
+      }
+    }
+    Component {
+      Type          Display
+      Name          "LS Switch P3"
+      Show          on
+      Position      [1225, 480]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -71; 31, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "HS Switch P3"
+      Show          on
+      Position      [970, 480]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -71; 31, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux9"
+      Show          off
+      Position      [850, 480]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 8"
+      Show          off
+      Position      [885, 480]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicImpulseAverage
+      Name          "Periodic Impulse Average 7"
+      Show          off
+      Position      [885, 510]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux7"
+      Show          off
+      Position      [920, 480]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-2, -15; 7, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux10"
+      Show          off
+      Position      [1105, 480]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 9"
+      Show          off
+      Position      [1140, 480]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicImpulseAverage
+      Name          "Periodic Impulse Average 8"
+      Show          off
+      Position      [1140, 510]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux8"
+      Show          off
+      Position      [1175, 480]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-2, -15; 7, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "P3 HS"
+      Show          on
+      Position      [810, 480]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P3 (144)"
+        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
+" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+      }
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P3 (144)"
+        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
+"FET turn-off (Eoff) loss (J)"}
+      }
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P3 (144)"
+        Signals       {"FET switching loss (J)"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "P3 LS"
+      Show          on
+      Position      [1065, 480]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
+" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+      }
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
+"FET turn-off (Eoff) loss (J)"}
+      }
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET switching loss (J)"}
+      }
+    }
+    Component {
+      Type          Display
+      Name          "LS Switch P4"
+      Show          on
+      Position      [1225, 650]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -71; 31, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "HS Switch P4"
+      Show          on
+      Position      [970, 650]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -71; 31, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux11"
+      Show          off
+      Position      [850, 650]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 10"
+      Show          off
+      Position      [885, 650]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicImpulseAverage
+      Name          "Periodic Impulse Average 9"
+      Show          off
+      Position      [885, 680]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux9"
+      Show          off
+      Position      [920, 650]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-2, -15; 7, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux12"
+      Show          off
+      Position      [1105, 650]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 11"
+      Show          off
+      Position      [1140, 650]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicImpulseAverage
+      Name          "Periodic Impulse Average 10"
+      Show          off
+      Position      [1140, 680]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux10"
+      Show          off
+      Position      [1175, 650]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-2, -15; 7, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "P4 HS"
+      Show          on
+      Position      [810, 650]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P4 (216)"
+        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
+" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+      }
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P4 (216)"
+        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
+"FET turn-off (Eoff) loss (J)"}
+      }
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P4 (216)"
+        Signals       {"FET switching loss (J)"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "P4 LS"
+      Show          on
+      Position      [1065, 650]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
+" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+      }
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
+"FET turn-off (Eoff) loss (J)"}
+      }
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET switching loss (J)"}
+      }
+    }
+    Component {
+      Type          Display
+      Name          "LS Switch P5"
+      Show          on
+      Position      [1225, 815]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -71; 31, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "HS Switch P5"
+      Show          on
+      Position      [970, 815]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -71; 31, 71]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux13"
+      Show          off
+      Position      [850, 815]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 12"
+      Show          off
+      Position      [885, 815]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicImpulseAverage
+      Name          "Periodic Impulse Average 11"
+      Show          off
+      Position      [885, 845]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux11"
+      Show          off
+      Position      [920, 815]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-2, -15; 7, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalDemux
+      Name          "Demux14"
+      Show          off
+      Position      [1105, 815]
+      Direction     right
+      Flipped       on
+      LabelPosition south
+      Frame         [-7, -15; 2, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 13"
+      Show          off
+      Position      [1140, 815]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicImpulseAverage
+      Name          "Periodic Impulse Average 12"
+      Show          off
+      Position      [1140, 845]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          SignalMux
+      Name          "Mux12"
+      Show          off
+      Position      [1175, 815]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Frame         [-2, -15; 7, 15]
+      Parameter {
+        Variable      "Width"
+        Value         "[1 3 3]"
+        Show          off
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "P5 HS"
+      Show          on
+      Position      [810, 815]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P5 (288)"
+        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
+" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+      }
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P5 (288)"
+        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
+"FET turn-off (Eoff) loss (J)"}
+      }
+      Probe {
+        Component     "EPC GaN FET1"
+        Path          "P5 (288)"
+        Signals       {"FET switching loss (J)"}
+      }
+    }
+    Component {
+      Type          PlecsProbe
+      Name          "P5 LS"
+      Show          on
+      Position      [1065, 815]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET junction temperature (C)", "FET gate-on conduction"
+" loss (W)", "FET gate-off (virtual body diode) conduction loss (W)"}
+      }
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET conduction loss (W)", "FET turn-on (Eon) loss (J)", ""
+"FET turn-off (Eoff) loss (J)"}
+      }
+      Probe {
+        Component     "EPC GaN FET2"
+        Path          "P1(0)"
+        Signals       {"FET switching loss (J)"}
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 14"
+      Show          off
+      Position      [655, 395]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "I_DC (A)"
+      Show          on
+      Position      [730, 395]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -11; 31, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 15"
+      Show          off
+      Position      [690, 550]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          Product
+      Name          "Product"
+      Show          off
+      Position      [645, 550]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "IconShape"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Inputs"
+        Value         "**"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Math
+      Name          "Math"
+      Show          on
+      Position      [740, 550]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Operator"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "I_rms (A)"
+      Show          on
+      Position      [810, 550]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -11; 31, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ammeter
+      Name          "Am7"
+      Show          off
+      Position      [390, 605]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 16"
+      Show          off
+      Position      [510, 610]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          Product
+      Name          "Product1"
+      Show          off
+      Position      [455, 610]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "IconShape"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Inputs"
+        Value         "**"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Math
+      Name          "Math1"
+      Show          on
+      Position      [560, 610]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Operator"
+        Value         "2"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "iC,rms (A)"
+      Show          on
+      Position      [630, 610]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -11; 31, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
+    Component {
+      Type          Ammeter
+      Name          "Am8"
+      Show          off
+      Position      [425, 270]
+      Direction     up
+      Flipped       off
+      LabelPosition west
+    }
+    Component {
+      Type          Product
+      Name          "Product2"
+      Show          off
+      Position      [615, 275]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "IconShape"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Inputs"
+        Value         "**"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataType"
+        Value         "11"
+        Show          off
+      }
+      Parameter {
+        Variable      "DataTypeOverflowMode"
+        Value         "1"
+        Show          off
+      }
+    }
+    Component {
+      Type          PeriodicAverage
+      Name          "Periodic Average 17"
+      Show          off
+      Position      [665, 275]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "T_average"
+        Value         "Tavg"
+        Show          off
+      }
+    }
+    Component {
+      Type          Display
+      Name          "Pout (W)"
+      Show          on
+      Position      [730, 275]
+      Direction     up
+      Flipped       off
+      LabelPosition south
+      Frame         [-31, -11; 31, 11]
+      Parameter {
+        Variable      "Notation"
+        Value         "1"
+        Show          off
+      }
+      Parameter {
+        Variable      "Precision"
+        Value         "4"
+        Show          off
+      }
+    }
     Connection {
       Type          Wire
-      SrcComponent  "Cout"
+      SrcComponent  "Vm1"
       SrcTerminal   2
-      Points        [390, 670]
+      Points        [560, 670; 480, 670]
       Branch {
         Points        [425, 670]
         Branch {
-          DstComponent  "Fixed\nLoad"
-          DstTerminal   2
-        }
-        Branch {
-          Points        [480, 670]
+          Points        [390, 670]
           Branch {
-            Points        [560, 670]
-            DstComponent  "Vm1"
+            DstComponent  "Am7"
             DstTerminal   2
           }
           Branch {
-            DstComponent  "switched\nload"
-            DstTerminal   1
-          }
-        }
-      }
-      Branch {
-        Points        [245, 670]
-        Branch {
-          Points        [60, 670]
-          DstComponent  "Vin"
-          DstTerminal   2
-        }
-        Branch {
-          Points        [245, 630]
-          Branch {
-            Points        [245, 520]
+            Points        [245, 670]
             Branch {
-              Points        [245, 420]
+              Points        [60, 670]
+              DstComponent  "Vin"
+              DstTerminal   2
+            }
+            Branch {
+              Points        [245, 630]
               Branch {
-                Points        [245, 310]
+                Points        [245, 520]
                 Branch {
-                  Points        [245, 200]
-                  DstComponent  "P1(0)"
-                  DstTerminal   4
+                  Points        [245, 420]
+                  Branch {
+                    Points        [245, 310]
+                    Branch {
+                      Points        [245, 200]
+                      DstComponent  "P1(0)"
+                      DstTerminal   4
+                    }
+                    Branch {
+                      Points        [200, 310]
+                      DstComponent  "P2 (72)"
+                      DstTerminal   4
+                    }
+                  }
+                  Branch {
+                    Points        [200, 420]
+                    DstComponent  "P3 (144)"
+                    DstTerminal   4
+                  }
                 }
                 Branch {
-                  Points        [200, 310]
-                  DstComponent  "P2 (72)"
+                  Points        [200, 520]
+                  DstComponent  "P4 (216)"
                   DstTerminal   4
                 }
               }
               Branch {
-                Points        [200, 420]
-                DstComponent  "P3 (144)"
+                Points        [200, 630]
+                DstComponent  "P5 (288)"
                 DstTerminal   4
               }
             }
-            Branch {
-              Points        [200, 520]
-              DstComponent  "P4 (216)"
-              DstTerminal   4
-            }
-          }
-          Branch {
-            Points        [200, 630]
-            DstComponent  "P5 (288)"
-            DstTerminal   4
           }
         }
+        Branch {
+          DstComponent  "Am8"
+          DstTerminal   2
+        }
+      }
+      Branch {
+        DstComponent  "switched\nload"
+        DstTerminal   1
       }
     }
     Connection {
@@ -4402,8 +5503,15 @@ Plecs {
       }
       Branch {
         Points        [580, 240]
-        DstComponent  "Goto2"
-        DstTerminal   1
+        Branch {
+          DstComponent  "Goto2"
+          DstTerminal   1
+        }
+        Branch {
+          Points        [580, 270]
+          DstComponent  "Product2"
+          DstTerminal   2
+        }
       }
     }
     Connection {
@@ -4610,7 +5718,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Demux4"
       SrcTerminal   2
-      Points        [625, 75; 595, 75]
+      Points        [630, 100; 630, 50]
       DstComponent  "Demux1"
       DstTerminal   1
     }
@@ -4626,7 +5734,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Mux1"
       SrcTerminal   1
-      DstComponent  "HS Switch"
+      DstComponent  "HS Switch P1"
       DstTerminal   1
     }
     Connection {
@@ -4647,7 +5755,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Mux4"
       SrcTerminal   1
-      DstComponent  "LS Switch"
+      DstComponent  "LS Switch P1"
       DstTerminal   1
     }
     Connection {
@@ -4708,14 +5816,14 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "LS"
+      SrcComponent  "P1 LS"
       SrcTerminal   1
       DstComponent  "Demux6"
       DstTerminal   1
     }
     Connection {
       Type          Signal
-      SrcComponent  "HS"
+      SrcComponent  "P1 HS"
       SrcTerminal   1
       DstComponent  "Demux5"
       DstTerminal   1
@@ -4752,7 +5860,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Demux5"
       SrcTerminal   2
-      Points        [670, 845; 720, 845]
+      Points        [855, 110; 905, 110]
       DstComponent  "Mux1"
       DstTerminal   2
     }
@@ -4774,7 +5882,7 @@ Plecs {
       Type          Signal
       SrcComponent  "Demux6"
       SrcTerminal   2
-      Points        [925, 845; 975, 845]
+      Points        [1110, 110; 1160, 110]
       DstComponent  "Mux4"
       DstTerminal   2
     }
@@ -5129,9 +6237,530 @@ Plecs {
     }
     Connection {
       Type          Signal
+      SrcComponent  "Mux5"
+      SrcTerminal   1
+      DstComponent  "HS Switch P2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux8"
+      SrcTerminal   3
+      DstComponent  "Periodic Average 7"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 7"
+      SrcTerminal   1
+      DstComponent  "Mux6"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux6"
+      SrcTerminal   1
+      DstComponent  "LS Switch P2"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "P2 LS"
+      SrcTerminal   1
+      DstComponent  "Demux8"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "P2 HS"
+      SrcTerminal   1
+      DstComponent  "Demux7"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux7"
+      SrcTerminal   4
+      DstComponent  "Periodic Impulse Average 5"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Impulse Average 5"
+      SrcTerminal   1
+      DstComponent  "Mux5"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux7"
+      SrcTerminal   3
+      DstComponent  "Periodic Average 6"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 6"
+      SrcTerminal   1
+      DstComponent  "Mux5"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux7"
+      SrcTerminal   2
+      Points        [855, 280; 905, 280]
+      DstComponent  "Mux5"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux8"
+      SrcTerminal   4
+      DstComponent  "Periodic Impulse Average 6"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Impulse Average 6"
+      SrcTerminal   1
+      DstComponent  "Mux6"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux8"
+      SrcTerminal   2
+      Points        [1110, 280; 1160, 280]
+      DstComponent  "Mux6"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux7"
+      SrcTerminal   1
+      DstComponent  "HS Switch P3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux10"
+      SrcTerminal   3
+      DstComponent  "Periodic Average 9"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 9"
+      SrcTerminal   1
+      DstComponent  "Mux8"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux8"
+      SrcTerminal   1
+      DstComponent  "LS Switch P3"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "P3 LS"
+      SrcTerminal   1
+      DstComponent  "Demux10"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "P3 HS"
+      SrcTerminal   1
+      DstComponent  "Demux9"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux9"
+      SrcTerminal   4
+      DstComponent  "Periodic Impulse Average 7"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Impulse Average 7"
+      SrcTerminal   1
+      DstComponent  "Mux7"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux9"
+      SrcTerminal   3
+      DstComponent  "Periodic Average 8"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 8"
+      SrcTerminal   1
+      DstComponent  "Mux7"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux9"
+      SrcTerminal   2
+      Points        [855, 450; 905, 450]
+      DstComponent  "Mux7"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux10"
+      SrcTerminal   4
+      DstComponent  "Periodic Impulse Average 8"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Impulse Average 8"
+      SrcTerminal   1
+      DstComponent  "Mux8"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux10"
+      SrcTerminal   2
+      Points        [1110, 450; 1160, 450]
+      DstComponent  "Mux8"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux9"
+      SrcTerminal   1
+      DstComponent  "HS Switch P4"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux12"
+      SrcTerminal   3
+      DstComponent  "Periodic Average 11"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 11"
+      SrcTerminal   1
+      DstComponent  "Mux10"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux10"
+      SrcTerminal   1
+      DstComponent  "LS Switch P4"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "P4 LS"
+      SrcTerminal   1
+      DstComponent  "Demux12"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "P4 HS"
+      SrcTerminal   1
+      DstComponent  "Demux11"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux11"
+      SrcTerminal   4
+      DstComponent  "Periodic Impulse Average 9"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Impulse Average 9"
+      SrcTerminal   1
+      DstComponent  "Mux9"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux11"
+      SrcTerminal   3
+      DstComponent  "Periodic Average 10"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 10"
+      SrcTerminal   1
+      DstComponent  "Mux9"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux11"
+      SrcTerminal   2
+      Points        [855, 620; 905, 620]
+      DstComponent  "Mux9"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux12"
+      SrcTerminal   4
+      DstComponent  "Periodic Impulse Average 10"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Impulse Average 10"
+      SrcTerminal   1
+      DstComponent  "Mux10"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux12"
+      SrcTerminal   2
+      Points        [1110, 620; 1160, 620]
+      DstComponent  "Mux10"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux11"
+      SrcTerminal   1
+      DstComponent  "HS Switch P5"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux14"
+      SrcTerminal   3
+      DstComponent  "Periodic Average 13"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 13"
+      SrcTerminal   1
+      DstComponent  "Mux12"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Mux12"
+      SrcTerminal   1
+      DstComponent  "LS Switch P5"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "P5 LS"
+      SrcTerminal   1
+      DstComponent  "Demux14"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "P5 HS"
+      SrcTerminal   1
+      DstComponent  "Demux13"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux13"
+      SrcTerminal   4
+      DstComponent  "Periodic Impulse Average 11"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Impulse Average 11"
+      SrcTerminal   1
+      DstComponent  "Mux11"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux13"
+      SrcTerminal   3
+      DstComponent  "Periodic Average 12"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 12"
+      SrcTerminal   1
+      DstComponent  "Mux11"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux13"
+      SrcTerminal   2
+      Points        [855, 785; 905, 785]
+      DstComponent  "Mux11"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux14"
+      SrcTerminal   4
+      DstComponent  "Periodic Impulse Average 12"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Impulse Average 12"
+      SrcTerminal   1
+      DstComponent  "Mux12"
+      DstTerminal   4
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Demux14"
+      SrcTerminal   2
+      Points        [1110, 785; 1160, 785]
+      DstComponent  "Mux12"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
       SrcComponent  "Mux2"
       SrcTerminal   1
-      DstComponent  "Phase Currents"
+      Points        [620, 350]
+      Branch {
+        Points        [620, 395]
+        Branch {
+          DstComponent  "Periodic Average 14"
+          DstTerminal   2
+        }
+        Branch {
+          Points        [615, 395; 615, 545]
+          Branch {
+            DstComponent  "Product"
+            DstTerminal   2
+          }
+          Branch {
+            DstComponent  "Product"
+            DstTerminal   3
+          }
+        }
+      }
+      Branch {
+        DstComponent  "Phase Currents"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 14"
+      SrcTerminal   1
+      DstComponent  "I_DC (A)"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Product"
+      SrcTerminal   1
+      DstComponent  "Periodic Average 15"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 15"
+      SrcTerminal   1
+      DstComponent  "Math"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Math"
+      SrcTerminal   1
+      DstComponent  "I_rms (A)"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Cout"
+      SrcTerminal   2
+      DstComponent  "Am7"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Product1"
+      SrcTerminal   1
+      DstComponent  "Periodic Average 16"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 16"
+      SrcTerminal   1
+      DstComponent  "Math1"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Math1"
+      SrcTerminal   1
+      DstComponent  "iC,rms (A)"
+      DstTerminal   1
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Am7"
+      SrcTerminal   3
+      Points        [415, 605]
+      Branch {
+        DstComponent  "Product1"
+        DstTerminal   2
+      }
+      Branch {
+        Points        [415, 615]
+        DstComponent  "Product1"
+        DstTerminal   3
+      }
+    }
+    Connection {
+      Type          Wire
+      SrcComponent  "Am8"
+      SrcTerminal   1
+      DstComponent  "Fixed\nLoad"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Am8"
+      SrcTerminal   3
+      Points        [440, 275; 445, 275; 445, 280]
+      DstComponent  "Product2"
+      DstTerminal   3
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Product2"
+      SrcTerminal   1
+      DstComponent  "Periodic Average 17"
+      DstTerminal   2
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Periodic Average 17"
+      SrcTerminal   1
+      DstComponent  "Pout (W)"
       DstTerminal   1
     }
     Annotation {
@@ -5141,26 +6770,21 @@ Plecs {
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
-      Position      [835, 895]
+      Position      [1020, 160]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
-      Position      [835, 915]
+      Position      [1020, 180]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
 "l>"
-      Position      [840, 935]
+      Position      [1025, 200]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
 ">"
-      Position      [835, 815]
-    } 
-    Annotation {
-      Name          "<html><body>\n<p align=\"center\">These measurements are "
-"embedded</p>\n<p align=\"center\">in the FET subsystems:</p></body></html>"
-      Position      [730, 770]
+      Position      [1020, 80]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Efficiency (%)</p></bod"
@@ -5180,73 +6804,310 @@ Plecs {
 "\">Simulation &gt; Analysis tools... menu</p></body></html>"
       Position      [450, 40]
     } 
-    ArrowAnnotation {
-      Position  [710, 800]
-      Width     60
-      Height    20
-      LineStyle 0
-      Thickness 2
-      Style     1
-      HeadSize  4
-      PenColor  10642217
-      PenAlpha  1
-    } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
 ">"
-      Position      [840, 875]
+      Position      [1025, 140]
     } 
     Annotation {
       Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
-      Position      [850, 835]
+      Position      [1035, 100]
     } 
     Annotation {
       Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
-      Position      [840, 855]
+      Position      [1025, 120]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
-      Position      [1090, 895]
+      Position      [1275, 160]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
-      Position      [1090, 915]
+      Position      [1275, 180]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
 "l>"
-      Position      [1095, 935]
+      Position      [1280, 200]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
 ">"
-      Position      [1090, 815]
+      Position      [1275, 80]
     } 
     Annotation {
       Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
 ">"
-      Position      [1095, 875]
+      Position      [1280, 140]
     } 
     Annotation {
       Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
-      Position      [1105, 835]
+      Position      [1290, 100]
     } 
     Annotation {
       Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
-      Position      [1095, 855]
+      Position      [1280, 120]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
+      Position      [1020, 330]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
+      Position      [1020, 350]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
+"l>"
+      Position      [1025, 370]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
+">"
+      Position      [1020, 250]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
+">"
+      Position      [1025, 310]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
+      Position      [1035, 270]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
+      Position      [1025, 290]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
+      Position      [1275, 330]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
+      Position      [1275, 350]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
+"l>"
+      Position      [1280, 370]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
+">"
+      Position      [1275, 250]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
+">"
+      Position      [1280, 310]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
+      Position      [1290, 270]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
+      Position      [1280, 290]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
+      Position      [1020, 500]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
+      Position      [1020, 520]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
+"l>"
+      Position      [1025, 540]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
+">"
+      Position      [1020, 420]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
+">"
+      Position      [1025, 480]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
+      Position      [1035, 440]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
+      Position      [1025, 460]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
+      Position      [1275, 500]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
+      Position      [1275, 520]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
+"l>"
+      Position      [1280, 540]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
+">"
+      Position      [1275, 420]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
+">"
+      Position      [1280, 480]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
+      Position      [1290, 440]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
+      Position      [1280, 460]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
+      Position      [1020, 670]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
+      Position      [1020, 690]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
+"l>"
+      Position      [1025, 710]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
+">"
+      Position      [1020, 590]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
+">"
+      Position      [1025, 650]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
+      Position      [1035, 610]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
+      Position      [1025, 630]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
+      Position      [1275, 670]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
+      Position      [1275, 690]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
+"l>"
+      Position      [1280, 710]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
+">"
+      Position      [1275, 590]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
+">"
+      Position      [1280, 650]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
+      Position      [1290, 610]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
+      Position      [1280, 630]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
+      Position      [1020, 835]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
+      Position      [1020, 855]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
+"l>"
+      Position      [1025, 875]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
+">"
+      Position      [1020, 755]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
+">"
+      Position      [1025, 815]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
+      Position      [1035, 775]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
+      Position      [1025, 795]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pon</p></body></html>"
+      Position      [1275, 835]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Poff</p></body></html>"
+      Position      [1275, 855]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Psw.tot</p></body></htm"
+"l>"
+      Position      [1280, 875]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Tj (C)</p></body></html"
+">"
+      Position      [1275, 755]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p align=\"center\">Pc.tot</p></body></html"
+">"
+      Position      [1280, 815]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Gon (W)</p></body></html>"
+      Position      [1290, 775]
+    } 
+    Annotation {
+      Name          "<html><body>\n<p>Pc.Goff</p></body></html>"
+      Position      [1280, 795]
     } 
   }
   Analysis {
     Type          SteadyStateAnalysis
     Name          "Steady-State Analysis"
     OperatingPoint "1"
-    TimeSpan      "-1"
+    TimeSpan      "Tavg"
     StartTime     "0"
-    Tolerance     "1e-4"
+    Tolerance     "1e-6"
     MaxIter       "20"
     JacobianPerturbation "1e-2"
     JacobianCalculation "2"
-    InitCycles    "50"
+    InitCycles    "5"
     ShowCycles    "2"
     MaxNumberOfThreads "-1"
   }

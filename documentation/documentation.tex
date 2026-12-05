@@ -684,16 +684,26 @@ solution with period $1/f_s$ by the shooting method and includes the thermal cap
   \toprule
   Setting & Value \\
   \midrule
-  Analysis type / system period & periodic, $1/f_s$ = 1.667\,$\mu$s \\
-  Initialization cycles & 50 \\
-  Relative tolerance / max iterations & $10^{-4}$ / 20 \\
+  Analysis type / system period & periodic, \texttt{Tavg} = 100/$f_s$ = 166.7\,$\mu$s \\
+  Initialization cycles & 5 \\
+  Relative tolerance / max iterations & $10^{-6}$ / 20 \\
   Jacobian calculation & fast, perturbation $10^{-2}$ \\
-  Final cycles shown & 100 ($= T_\mathrm{avg}$ = 166.7\,$\mu$s) \\
+  Final periods shown & 2 (each = 100 switching cycles) \\
   \bottomrule
 \end{tabular}
 \end{center}
 
 At 100\,A the analysis converged in two iterations (max relative error $2.9\times10^{-11}$, 23 states).
+
+\begin{notebox}
+\textbf{Averaging window.} The loss procedure averages over $T_\mathrm{avg}$ = 100\,$T_\mathrm{rep}$. The init code
+defines \texttt{Tavg = 100/fsw} (166.7\,$\mu$s), every Periodic Average and Periodic Impulse Average block uses it, and
+the steady-state analysis period is set to \texttt{Tavg} (final 2 periods shown). With the default tolerance of
+$10^{-4}$ the analysis stopped during its initialization cycles with $T_j$ still at 25.003\,$^\circ$C: over one
+166.7\,$\mu$s period the temperature moves by only $\approx 9\times10^{-5}$ in relative terms. A tolerance of
+$10^{-6}$ with 5 initialization cycles fixes this (3 iterations, error $1.5\times10^{-12}$). The final settings are
+5 init cycles, tolerance $10^{-6}$, 20 iterations max, Jacobian $10^{-2}$ fast.
+\end{notebox}
 
 \begin{center}
 \small

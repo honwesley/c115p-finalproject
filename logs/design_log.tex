@@ -77,6 +77,7 @@
   \entry{Dec 3}{Init code rewritten: \texttt{Io} (10/25/50/75/100) selects the load point; \texttt{Pout = Vout*Io}, \texttt{D = Dtab(loads == Io)} with Dtab = [0.0837 0.0844 0.0855 0.0866 0.0876]; unused $R_{th}$ variables removed. Rerun at Io = 100 reproduces 95.6--104.7\,A and $V_\mathrm{out}$ 0.997--1.004\,V. Saved with Io = 100.}
   \entry{Dec 3}{FET voltage check at 100\,A (Q1 Electrical Signals, P1 high side): $V_\mathrm{DS}$ switches 0--12\,V, period 1.67\,$\mu$s; peak 12\,V $\ll$ 40\,V (\checkmark). Ideal model has no parasitic inductance, so no ringing; low side also sees at most $V_\mathrm{in}$ = 12\,V. Phase current peak $\approx$ 27.5\,A. Thermal: EPC2067 network (Cauer chains in EPCComponent.plecs) $R_{th,J\mbox{-}top}$ = 0.311 + 0.0615 + 0.0196 = 0.392\,K/W, $R_{th,J\mbox{-}PCB}$ = 1.25 + 0.101 + 0.0218 = 1.373\,K/W; both ends at 25\,$^\circ$C $\Rightarrow$ 0.305\,K/W, so steady $T_j \approx$ 25.2\,$^\circ$C (HS) / 25.2\,$^\circ$C (LS). Largest time constant $\approx$ 1.25\,K/W $\times$ 7.6\,mJ/K $\approx$ 9.5\,ms $\Rightarrow$ 2\,ms runs are not thermally settled. Loss-table current axis starts at $-$1\,A: at 10 and 25\,A loads the inductor valley ($-$5.1 / $-$2.1\,A) is below the table (check 7.4).}
   \entry{Dec 3}{Thermal + electrical steady state at 100\,A with PLECS Steady-State Analysis (Simulation $\to$ Analysis Tools; periodic, system period $1/f_s$, 50 init cycles, rel.\ tol.\ $10^{-4}$, max 20 iterations, Jacobian $10^{-2}$ fast, show final 100 cycles). Converged in 2 iterations: max rel.\ change $1.9\times10^{-5}$, max rel.\ error $2.9\times10^{-11}$; 23 Jacobian states (electrical + thermal capacitors). Results: $T_j$ HS 25.133\,$^\circ$C, LS 25.184\,$^\circ$C ($\ll$ 150\,$^\circ$C, \checkmark); rise 0.133 / 0.184\,K for 0.528 / 0.731\,W $\Rightarrow$ $\approx$ 0.25\,K/W effective, a little below the 0.305\,K/W hand estimate. P1 losses unchanged vs 2\,ms run (HS cond 0.0480, $P_\mathrm{on}$ 0.3221, $P_\mathrm{off}$ 0.1578; LS cond 0.4975, LS sw 0.2332; P1 total 1.2585\,W) since $R_\mathrm{on}$ barely moves at 25.2\,$^\circ$C. Output over final cycles: $V_\mathrm{out}$ 0.9973--1.0044\,V (avg $\approx$ 1.001\,V, ripple $\approx$ 7.1\,mV p-p), load current 95.5--104.7\,A. This setup gives the steady-state window for the loss procedure ($T_\mathrm{avg}$ = 100\,$T_\mathrm{rep}$).}
+  \entry{Dec 3}{Averaging window set to $T_\mathrm{avg}$ = 100\,$T_\mathrm{rep}$: init code \texttt{Tavg = 100/fsw} (166.7\,$\mu$s); every Periodic Average / Periodic Impulse Average block uses \texttt{Tavg}. Steady-State Analysis system period changed to \texttt{Tavg}, show final cycles 2. First try (tol.\ $10^{-4}$, 50 init cycles) stopped after 4 init cycles with ``converged during initialization cycles'' and $T_j$ only 25.003\,$^\circ$C: thermal drift per 166.7\,$\mu$s ($\approx 9\times10^{-5}$ relative) was below the tolerance. Fixed with tol.\ $10^{-6}$ and 5 init cycles: 3 Newton iterations, max rel.\ error $1.5\times10^{-12}$. Results at 100\,A over the 100-cycle window: $T_j$ 25.133 / 25.184\,$^\circ$C; P1 HS cond 0.0480, $P_\mathrm{on}$ 0.3221, $P_\mathrm{off}$ 0.1578\,W; LS cond 0.4975, sw 0.2332\,W; P1 FET total 1.2585\,W (same as 1-cycle window). The example's ``Efficiency'' display (1 $-$ P1 loss/$P_\mathrm{in}$) is not used: it has P1 only, and the EPC model's switching energy is thermal-only, so source power excludes switching loss.}
 \end{description}
 
 % =====================================================================
@@ -105,13 +106,13 @@
 \begin{tabular}{ll}
   \toprule
   Model file & plecs/final5phase.plecs \\
-  Solver / max step / tolerances & variable step, max step $10^{-8}$\,s \\ Steady-State Analysis & periodic, $1/f_s$, 50 init cycles, tol.\ $10^{-4}$ \\
+  Solver / max step / tolerances & variable step, max step $10^{-8}$\,s \\ Steady-State Analysis & periodic, period \texttt{Tavg}, 5 init cycles, tol.\ $10^{-6}$, final 2 \\
   Stop time & 2\,ms (transient); SSA shows final 100 cycles \\
   Initial conditions & iLinit = Vout/Rload/5, $v_o$ = 1\,V \\
   $T_\mathrm{rep}$ & $1/f_s$ = 1.667\,$\mu$s \\
   $T_\mathrm{avg} = 100\,T_\mathrm{rep}$ & 166.7\,$\mu$s \\
-  Window offset (start time) & \tbd \\
-  Switch Loss Calculator settings & \tbd \\
+  Window offset (start time) & last full \texttt{Tavg} after SSA converges \\
+  Loss averaging & Periodic (Impulse) Average, \texttt{Tavg} = 100/fsw \\
   Thermal steady state reached at & SSA converged, 2 iterations (100\,A) \\
   \bottomrule
 \end{tabular}
